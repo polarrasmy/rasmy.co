@@ -18,7 +18,7 @@
 <meta name="twitter:description" content="Films that make brands impossible to ignore — led from brief to delivery between Egypt, China and worldwide.">
 <meta name="twitter:image" content="https://rasmy.co/section1-image.webp">
 <link rel="preload" as="font" href="fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="section1-image.webp" type="image/webp">
+<link rel="preload" as="image" href="fendi-card.webp" type="image/webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RASMY","url":"https://rasmy.co/","email":"pola@rasmy.co","description":"Independent creative film production company working between Egypt, China and worldwide.","sameAs":["https://www.instagram.com/polarasmy/","https://www.behance.net/PolaRasmy","https://vimeo.com/polarasmy"],"founder":{"@type":"Person","name":"Pola Rasmy","alternateName":["Pola Raafat Rasmy Gindy","بولا رسمي"],"jobTitle":"Director and Founder","url":"https://rasmy.co/","sameAs":["https://www.instagram.com/polarasmy/","https://vimeo.com/polarasmy","https://www.behance.net/PolaRasmy"]}}</script>
 <style>
 @font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2")}
@@ -56,7 +56,7 @@ button{cursor:pointer}
 body.menu-open .menu span:first-child{top:22px;transform:rotate(45deg)}body.menu-open .menu span:last-child{top:22px;transform:rotate(-45deg)}
 
 .hero{min-height:100svh;padding:clamp(8.5rem,12vw,11rem) var(--pad) clamp(4rem,7vw,6rem);display:flex;align-items:center}
-.hero-grid{width:min(1450px,100%);margin:auto;display:grid;grid-template-columns:minmax(380px,.78fr) minmax(500px,1.22fr);gap:clamp(2.5rem,6vw,6rem);align-items:center}
+.hero-grid{width:min(1450px,100%);margin:auto;display:grid;grid-template-columns:minmax(420px,.95fr) minmax(480px,1.05fr);gap:clamp(2.5rem,6vw,6rem);align-items:center}
 .micro{display:inline-flex;align-items:center;gap:.65rem;margin-bottom:1.4rem;color:var(--blue);font-size:.69rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
 .micro::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px rgba(21,87,213,.1)}
 h1{max-width:700px;font-size:clamp(3.6rem,6.4vw,6.5rem);font-weight:620;line-height:.92;letter-spacing:-.065em}
@@ -72,6 +72,10 @@ h1{max-width:700px;font-size:clamp(3.6rem,6.4vw,6.5rem);font-weight:620;line-hei
 .hero-visual{position:relative}
 .hero-card{position:relative;height:min(70svh,720px);min-height:520px;overflow:hidden;border-radius:var(--radius);background:#dfe1e4;box-shadow:0 28px 80px rgba(25,31,44,.15);animation:cardIn .85s .08s var(--ease) both}
 .hero-card img{height:100%;object-fit:cover;object-position:center top;filter:brightness(.93) saturate(.82)}
+.hero-slides{position:absolute;inset:0}.hero-slides .slide{position:absolute;inset:0;width:100%;height:100%;object-position:center;filter:none;opacity:0;animation:heroSlide 20s infinite}
+.hero-slides .slide:nth-child(1){animation-delay:0s}.hero-slides .slide:nth-child(2){animation-delay:5s}.hero-slides .slide:nth-child(3){animation-delay:10s}.hero-slides .slide:nth-child(4){animation-delay:15s}
+@keyframes heroSlide{0%{opacity:0;transform:scale(1.04)}4%{opacity:1}25%{opacity:1}29%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-slides .slide{animation:none}.hero-slides .slide:first-child{opacity:1}}
 .hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 50%)}
 .reel-button{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 12px 35px rgba(0,0,0,.22);transition:transform .3s var(--ease)}
 .reel-button:hover{transform:translate(-50%,-50%) scale(1.07)}.reel-button svg{width:20px;margin-left:4px}
@@ -253,7 +257,12 @@ h2{font-size:clamp(3rem,6.3vw,6.3rem);font-weight:620;line-height:.92;letter-spa
       </div>
       <div class="hero-visual">
         <div class="hero-card">
-          <img src="section1-image.webp" width="1920" height="1280" alt="RASMY film production on set in China">
+          <div class="hero-slides" aria-hidden="false">
+            <img class="slide" src="fendi-card.webp" width="960" height="540" alt="Diriyah heritage film for DAR Global">
+            <img class="slide" src="haval-card.webp" width="720" height="450" alt="HAVAL commercial frame" loading="lazy">
+            <img class="slide" src="6月19日-20日游览泉州.webp" width="800" height="450" alt="Quanzhou destination film, China" loading="lazy">
+            <img class="slide" src="shkoon.webp" width="800" height="450" alt="Shkoon live concert film" loading="lazy">
+          </div>
           <a class="reel-button" href="#work" aria-label="Explore selected RASMY productions"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#121316" d="M6 3.8v12.4L16 10 6 3.8Z"/></svg></a>
           <div class="hero-card-copy"><strong>Selected productions</strong><span>Commercial · Automotive · Destination</span></div>
         </div>
@@ -305,8 +314,6 @@ h2{font-size:clamp(3rem,6.3vw,6.3rem);font-weight:620;line-height:.92;letter-spa
   <section class="world" id="world"><div class="world-inner"><div class="world-copy"><h2>Two markets. One production partner.</h2><p>Local knowledge in Egypt and China, with one creative standard from treatment to delivery. RASMY connects crews, locations and brands without losing the idea in translation.</p></div><div class="world-grid"><div class="world-card"><img src="cairo.webp" width="1280" height="853" loading="lazy" alt="Cairo production location"><span>Cairo<small>MENA base · Regional production</small></span></div><div class="world-card"><img src="shangai.webp" width="1280" height="853" loading="lazy" alt="Shanghai production location"><span>Shanghai<small>China network · On-the-ground access</small></span></div></div></div></section>
 
   <section class="network" id="network"><div class="network-inner"><div class="network-copy"><span class="micro">RASMY Network</span><h2>One brief.<br>The right team.</h2><p>We build each production around what the idea actually needs. RASMY draws on real working relationships with independent creatives and production specialists in Egypt and China, then leads the project through one accountable production partner.</p><p class="founder-note">Founded and creatively led by Pola Rasmy — a director and filmmaker working between Egypt and China.</p></div><div class="network-panel"><div class="network-stat"><strong>1 lead</strong><span>One accountable creative lead on every project, with a crew of independent specialists curated for the brief — never one-size-fits-all.</span></div><div class="network-list"><div class="network-row"><span>01</span><strong>Direction & camera</strong><span>Directors · DOPs · Operators</span></div><div class="network-row"><span>02</span><strong>Production</strong><span>Producers · PMs · Crews</span></div><div class="network-row"><span>03</span><strong>Art & talent</strong><span>Design · Styling · Casting</span></div><div class="network-row"><span>04</span><strong>Post-production</strong><span>Edit · Color · Sound · VFX</span></div></div></div></div></section>
-
-  <section class="capabilities" id="capabilities"><div class="cap-inner"><div><span class="micro">Capabilities</span><h2>Production,<br>end to end.</h2></div><div class="cap-list"><div class="cap-row"><span class="cap-no">01</span><span class="cap-name">Creative development</span><span class="cap-note">Concept · Treatment · Visual language</span></div><div class="cap-row"><span class="cap-no">02</span><span class="cap-name">Direction & production</span><span class="cap-note">Commercial · Automotive · Destination</span></div><div class="cap-row"><span class="cap-no">03</span><span class="cap-name">International production services</span><span class="cap-note">Crews · Locations · Permits · Logistics</span></div><div class="cap-row"><span class="cap-no">04</span><span class="cap-name">Creative AI & hybrid production</span><span class="cap-note">Concept frames · Previz · AI-assisted post</span></div><div class="cap-row"><span class="cap-no">05</span><span class="cap-name">Project-specific crew building</span><span class="cap-note">The right specialists around each brief</span></div><div class="cap-row"><span class="cap-no">06</span><span class="cap-name">Post-production</span><span class="cap-note">Edit · Color · Sound · Delivery</span></div></div></div></section>
 
   <section class="leadership" id="leadership"><div class="leadership-inner"><div class="leadership-image"><img src="about.webp" width="1024" height="1024" loading="lazy" alt="Pola Rasmy, founder and creative lead of RASMY"></div><div class="leadership-copy"><span class="micro">Founder-led production</span><h2>The person you meet stays close to the work.</h2><p>RASMY is founded and creatively led by Pola Rasmy, a director and filmmaker working between Egypt and China. The company stays intentionally founder-led: clear creative decisions, a crew built around the brief and one accountable point of contact from treatment to delivery.</p><div class="leadership-values"><div class="leadership-value">Direct creative leadership</div><div class="leadership-value">Project-built specialist crews</div><div class="leadership-value">One accountable production partner</div></div><div class="leadership-signoff"><div><strong>Pola Rasmy</strong><span>Founder · Director · Filmmaker</span></div><p class="leadership-principle">One idea. One standard. One accountable lead.</p></div></div></div></section>
 
