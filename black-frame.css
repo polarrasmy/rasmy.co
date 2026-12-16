@@ -1,0 +1,103 @@
+/* RASMY · Black Frame design system (16 Dec 2026)
+   One rule: no colour in the interface, the films bring the colour.
+   Canvas #0A0A0A · Ink #F4F4F2 · Mute #8C8C8C · Line #262626 · 0px corners.
+   Loaded after each page's own <style>, so it restyles without touching content.
+   To go back to the earlier look, remove the <link> to this file from the pages. */
+
+@font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url("fonts/inter-latin.woff2") format("woff2")}
+:root{
+  --canvas:#0A0A0A;--white:#0A0A0A;--ink:#F4F4F2;--muted:#8C8C8C;--line:#262626;
+  --blue:#F4F4F2;--blue-dark:#8C8C8C;--radius:0px;
+  --font-head:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+html{background:#0A0A0A;color-scheme:dark}
+body{background:#0A0A0A;color:#F4F4F2;font-family:var(--font-body);font-size:18px;line-height:1.55}
+*,*::before,*::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+::selection{background:#F4F4F2;color:#0A0A0A}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid #F4F4F2!important;outline-offset:2px!important}
+
+/* Type: Inter Tight 600 headlines, sentence case, no all-caps labels */
+h1,h2,h3,h4,.project-title,.pkg-price,.network-stat strong,.hero-card-copy strong,.lab-frame strong,.cap-name,.credit-value,.side-value{font-family:var(--font-head);font-weight:600}
+h1{font-size:clamp(2.5rem,5.4vw,4rem);line-height:1.02;letter-spacing:-.02em}
+h2,.lab-copy h2,.world h2,.network-copy h2,.leadership-copy h2{font-size:clamp(2.125rem,4.2vw,3rem);line-height:1.05;letter-spacing:-.02em}
+h3,.work-proof-head h3,.credit-copy h3{letter-spacing:-.01em;line-height:1.1}
+.work-proof-head h3,.credit-copy h3{font-size:clamp(1.625rem,3vw,2rem)}
+.proof-card h4,.process-step h3,.pkg h3{font-size:1.375rem;line-height:1.2;letter-spacing:0}
+.project-title{font-size:clamp(1.375rem,2.2vw,2rem);letter-spacing:-.01em}
+.cap-name{font-size:1.375rem;letter-spacing:0}
+.pkg-price{letter-spacing:-.01em}
+.network-stat strong{letter-spacing:-.02em;line-height:.9;color:#F4F4F2}
+.brand{font-family:var(--font-head);font-weight:600;letter-spacing:.2em}
+.micro,.overline,.section-heading .overline,.trust-label,.project-type,.proof-card-top,.lab-frame span,.credit-copy .label,.pkg-tag,.credit-label,.side-label,.code,.process-no{
+  color:#8C8C8C!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:400!important}
+.micro::before{display:none}
+.hero-copy>p,.section-heading>p,.process-head>p,.packages-head>p,.lead,.story-copy p,.body p{font-size:18px;line-height:1.55}
+.hero-copy>p,.section-heading>p,.work-proof-head p,.process-head>p,.process-step p,.proof-card p,.project-meta,.lab-copy>p,.world-copy>p,.network-copy>p,.network-stat span,.cap-note,.leadership-copy>p,.leadership-signoff span,.credit-copy p,.packages-head>p,.pkg ul,.pkg-price small,.pkg-foot p,.contact p,.lead,.story-copy p,.cta p,.meta,.body p,.proof-item span,.hero-card-copy span,.world-card small,.lab-disclosure,.brand-row,.footer,.network-row span:first-child,.network-row span:last-child,.cap-no{color:#8C8C8C!important}
+.story-copy p strong,.body p strong,.leadership-principle{color:#F4F4F2!important}
+
+/* Nav */
+.nav{background:rgba(10,10,10,.86);border:1px solid #262626;color:#F4F4F2}
+.nav-links a:hover,.nav-links a.active{color:#8C8C8C}
+.nav-cta{background:#F4F4F2!important;color:#0A0A0A!important}
+.nav-cta:hover{background:#8C8C8C!important}
+.menu span{background:#F4F4F2}
+.skip{background:#F4F4F2;color:#0A0A0A}
+@media(max-width:720px){.nav-links{background:#0A0A0A}}
+
+/* Buttons: one Ink primary, outlined secondary, underlined text links */
+.btn{min-height:48px;padding:0 24px;font-family:var(--font-body);font-size:16px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{transform:none!important}
+.btn.primary,.lab-copy .btn,.contact .btn,.pkg.star .btn,.cta .btn{background:#F4F4F2;color:#0A0A0A;border:1px solid #F4F4F2}
+.btn.primary:hover,.lab-copy .btn:hover,.contact .btn:hover,.pkg.star .btn:hover,.cta .btn:hover{background:#8C8C8C;border-color:#8C8C8C;color:#0A0A0A}
+.btn.secondary,.pkg .btn,.contact .wa-btn{background:transparent;color:#F4F4F2;border:1px solid #F4F4F2}
+.btn.secondary:hover,.pkg .btn:hover,.contact .wa-btn:hover{background:transparent;color:#8C8C8C;border-color:#8C8C8C}
+.pkg.star .btn{background:#F4F4F2;color:#0A0A0A}
+.proof-link,.credit-copy a,.work-archive a,.brief-note a,.back{color:#F4F4F2!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.proof-link:hover,.credit-copy a:hover,.work-archive a:hover,.back:hover{color:#8C8C8C!important}
+.wa-float{background:#0A0A0A;color:#F4F4F2;border:1px solid #F4F4F2}
+.wa-float:hover{background:#F4F4F2;color:#0A0A0A;transform:none}
+.wf,.filter{background:transparent;color:#F4F4F2;border:1px solid #262626}
+.wf:hover,.filter:hover{background:transparent;border-color:#F4F4F2}
+.wf.active,.filter.active{background:#F4F4F2;color:#0A0A0A;border-color:#F4F4F2}
+.pkg-cards a{border:1px solid #262626}.pkg-cards a:hover{background:transparent;border-color:#F4F4F2}
+
+/* Sections: all on Canvas, separated by space */
+.work,.process,.lab,.world,.network,.capabilities,.leadership,.credit,.packages,.contact,.footer{background:#0A0A0A;color:#F4F4F2}
+.footer{border-top:1px solid #262626}
+.trust-inner,.hero-proof,.proof-item,.work-proof,.proof-grid,.proof-card,.process-grid,.process-step,.cap-list,.cap-row,.leadership-signoff,.leadership-values,.leadership-value,.pkg-foot,.credits,.side,.meta span,.network-copy .founder-note{border-color:#262626!important}
+
+/* Frames: square, ungraded by CSS, empty frames in Line */
+.hero-card,.project-media,.lab-visual,.leadership-image,.story-visual,.hero-img,.credit-image{background:#262626}
+.hero-card img,.credit-image img,.lab-visual img,.project-media img{filter:none!important}
+.hero-card-copy{color:#F4F4F2}
+.reel-button,.project-play{background:#F4F4F2}
+.location-chip{background:#0A0A0A;color:#F4F4F2;border:1px solid #262626}
+.project{background:transparent}
+.project:hover{transform:none}.project:hover img{transform:none}
+.project-copy{padding:16px 0 8px}
+
+/* Dark panels become framed Canvas panels */
+.lab-inner,.world-inner,.network-inner,.leadership-inner,.credit-inner,.cta{background:#0A0A0A;color:#F4F4F2;border:1px solid #262626}
+.network-copy,.network-panel{background:#0A0A0A;color:#F4F4F2}
+.network-panel{border-left:1px solid #262626}
+.lab-services,.lab-service,.lab-service:nth-child(odd),.network-list,.network-row{border-color:#262626!important}
+.cap-row:hover{background:transparent;padding:0}
+
+/* Packages */
+.pkg{background:#0A0A0A;border:1px solid #262626;color:#F4F4F2}
+.pkg.star{background:#0A0A0A;border-color:#F4F4F2;color:#F4F4F2}
+.pkg li::before,.pkg.star li::before{background:#8C8C8C}
+
+/* Contact form */
+.contact h2 span{color:#8C8C8C}
+.brief label{color:#8C8C8C}
+.brief input,.brief select,.brief textarea{background:#0A0A0A;border:1px solid #262626;color:#F4F4F2}
+.brief input::placeholder,.brief textarea::placeholder{color:#8C8C8C}
+.brief input:focus-visible,.brief select:focus-visible,.brief textarea:focus-visible{border-color:#F4F4F2}
+.contact .brief-error{color:#F4F4F2;font-weight:600}
+
+
+
+.modal{background:rgba(10,10,10,.96)}
+.video{background:#000}
