@@ -228,6 +228,72 @@ h2{font-size:clamp(3rem,6.3vw,6.3rem);font-weight:620;line-height:.92;letter-spa
 .project[hidden]{display:none}
 .work-archive{width:min(1450px,100%);margin:1.6rem auto 0;font-size:.8rem;font-weight:600}.work-archive a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.project-grid .project{grid-column:span 12}.project-grid .project.vert{grid-column:span 6}}
+
+/* Finish layer: lessons from askstudio.ai (Dec 2026) */
+:root{--tone:#84868d;--ease-out:cubic-bezier(.2,.8,.2,1)}
+.tone{color:var(--tone)}
+.lab .tone,.contact .tone{color:#8a8d95}
+h1 .tone,h2 .tone{transition:color .3s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.rv :is(.section-heading,.process-head,.packages-head,.work-proof-head,.project,.proof-card,.process-step,.pkg,.lab-inner,.world-inner,.network-inner,.leadership-inner,.credit-inner,.ea-intro,.ea):not(.in){opacity:0;filter:blur(10px);translate:0 18px}
+html.rv :is(.section-heading,.process-head,.packages-head,.work-proof-head,.project,.proof-card,.process-step,.pkg,.lab-inner,.world-inner,.network-inner,.leadership-inner,.credit-inner,.ea-intro,.ea){transition:opacity .8s var(--ease-out),filter .8s var(--ease-out),translate .8s var(--ease-out),transform .35s var(--ease),box-shadow .35s}
+.hero-copy h1,.hero-copy>p,.hero-copy .actions,.hero-copy .hero-proof,.hero-copy .micro{animation:heroIn .9s var(--ease-out) both}
+.hero-copy h1{animation-delay:.05s}.hero-copy>p{animation-delay:.15s}.hero-copy .actions{animation-delay:.25s}.hero-copy .hero-proof{animation-delay:.35s}
+@keyframes heroIn{from{opacity:0;filter:blur(10px);translate:0 14px}to{opacity:1;filter:none;translate:0 0}}
+/* Early access */
+.contact{padding-top:clamp(6rem,10vw,10rem)}
+.contact-inner{grid-template-columns:1fr minmax(320px,560px);align-items:center}
+.ea-micro{color:#7fa8ff}.ea-micro::before{box-shadow:0 0 0 5px rgba(127,168,255,.14)}
+.ea-intro>p{max-width:520px}
+.ea-existing{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;margin-top:1.6rem;color:#fff;font-size:.82rem;font-weight:600;border-bottom:1px solid rgba(255,255,255,.3)}
+.ea-existing:hover{border-color:#fff}
+.ea{position:relative;padding:clamp(1.4rem,3vw,2.2rem);border-radius:var(--radius);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 30px 80px rgba(0,0,0,.35);backdrop-filter:blur(34px) saturate(1.35);-webkit-backdrop-filter:blur(34px) saturate(1.35);min-height:420px;display:flex;flex-direction:column}
+.ea-top{display:flex;justify-content:space-between;align-items:center;color:#9a9da5;font-size:.68rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.ea-count{letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.ea-bar{height:2px;margin:.9rem 0 1.6rem;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.ea-bar span{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(.14);transition:transform .6s cubic-bezier(.3,1.16,.4,1)}
+.ea fieldset{border:0;min-width:0}
+.ea-step.cur{animation:stepIn .5s var(--ease-out)}
+@keyframes stepIn{from{opacity:0;filter:blur(8px);translate:0 10px}to{opacity:1;filter:none;translate:0 0}}
+.ea-q{display:block;padding:0;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:600;line-height:1.08;letter-spacing:-.04em;color:#fff;margin-bottom:1.5rem}
+.ea-field{display:block}
+.ea-small{display:block;margin-bottom:.4rem;color:#9a9da5;font-size:.72rem;font-weight:600}
+.ea input:not([type=radio]),.ea textarea{width:100%;min-height:54px;padding:.85rem 1rem;border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-size:1rem;font-weight:450;transition:border-color .2s,background .2s}
+.ea textarea{resize:vertical;line-height:1.5;min-height:110px}
+.ea input::placeholder,.ea textarea::placeholder{color:#7b7e86}
+.ea input:focus-visible,.ea textarea:focus-visible{outline:none;border-color:#7fa8ff;background:rgba(0,0,0,.4)}
+.ea-two{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.ea-hint{margin-top:.8rem!important;color:#8a8d95!important;font-size:.72rem!important;line-height:1.5}
+.ea-chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.ea-chips label{position:relative}
+.ea-chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ea-chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 1rem;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:.82rem;font-weight:550;color:#d9dbe0;transition:background .2s,color .2s,border-color .2s,transform .3s cubic-bezier(.3,1.16,.4,1)}
+.ea-chips label:hover span{border-color:rgba(255,255,255,.45)}
+.ea-chips input:checked+span{background:#fff;color:var(--ink);border-color:#fff;transform:scale(1.03)}
+.ea-chips input:focus-visible+span{outline:3px solid #7fa8ff;outline-offset:2px}
+.ea-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:auto;padding-top:1.6rem}
+.ea-back{min-height:44px;border:0;background:none;color:#9a9da5;font-size:.8rem;font-weight:600}
+.ea-back:disabled{visibility:hidden}
+.ea-next{background:#fff;color:var(--ink);min-width:130px}
+.ea-next:hover{transform:translateY(-2px)}
+.ea-send{display:grid;gap:.7rem}
+.ea-send .btn{width:100%;min-height:54px;border:0;font-size:.86rem}
+.ea-wa{background:#25d366;color:#08301a}.ea-mail{background:#fff;color:var(--ink)}
+.ea-send .btn:hover{transform:translateY(-2px)}
+.contact .brief-error{margin-top:1rem;color:#ff9d9d;font-size:.75rem}
+.ea-done{outline:none;animation:stepIn .6s var(--ease-out)}
+.ea-pass{margin-top:1.4rem;padding:1.4rem;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);display:grid;gap:.35rem}
+.ea-pass-brand{font-size:.78rem;font-weight:750;letter-spacing:.2em}
+.ea-pass-label{color:#9a9da5;font-size:.68rem;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+.ea-pass-name{margin-top:1.4rem;font-size:1.6rem;font-weight:600;letter-spacing:-.03em}
+.ea-pass-type{color:#b6b8be;font-size:.8rem}
+.ea-again{min-height:44px;margin-top:1.2rem;border:0;background:none;color:#fff;font-size:.8rem;font-weight:600;border-bottom:1px solid rgba(255,255,255,.3)}
+.ea:not(.on) .ea-nav,.ea:not(.on) .ea-top,.ea:not(.on) .ea-bar{display:none}
+.ea:not(.on) .ea-step{margin-bottom:1.5rem}
+.contact .ea-q{color:#fff;margin-top:0;line-height:1.08}.contact .ea-q .tone,.contact h2 .tone{color:#8a8d95}.contact .ea-wa{background:#25d366;color:#08301a}.contact .ea-mail{background:#fff;color:var(--ink)}.contact .ea-next{min-width:130px}
+@media(max-width:980px){.contact-inner{grid-template-columns:1fr}.ea{min-height:0}}
+@media(max-width:520px){.ea-two{grid-template-columns:1fr}.ea-q{font-size:1.6rem}.ea-chips span{min-height:44px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.hero-copy *{animation:none!important}.ea-step.cur,.ea-done{animation:none}}
 </style>
 </head>
 <body id="top">
@@ -237,7 +303,7 @@ h2{font-size:clamp(3rem,6.3vw,6.3rem);font-weight:620;line-height:.92;letter-spa
   <button class="menu" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   <div class="nav-links">
     <a href="#work">Work</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#lab">AI Lab</a><a href="#network">Network</a>
-    <a class="nav-cta" href="#contact">Start a project</a>
+    <a class="nav-cta" href="#contact">Request a slot</a>
   </div>
 </nav>
 
@@ -246,9 +312,9 @@ h2{font-size:clamp(3rem,6.3vw,6.3rem);font-weight:620;line-height:.92;letter-spa
     <div class="hero-grid">
       <div class="hero-copy">
         <span class="micro">Creative production partner · Cairo × China</span>
-        <h1>Films that make brands impossible to ignore.</h1>
+        <h1>Films that make brands <span class="tone">impossible to ignore.</span></h1>
         <p>RASMY directs and produces cinematic commercials with one accountable creative lead, the right crew for every brief and a clear path from idea to final delivery.</p>
-        <div class="actions"><a class="btn primary" href="#work">Watch the work →</a><a class="btn secondary" href="#contact">Send a brief</a></div>
+        <div class="actions"><a class="btn primary" href="#work">Watch the work →</a><a class="btn secondary" href="#contact">Request a slot</a></div>
         <div class="hero-proof">
           <div class="proof-item"><strong>Apple TV+</strong><span>Camera crew · Fountain of Youth</span></div>
           <div class="proof-item"><strong>12 films</strong><span>Watch selected work</span></div>
@@ -276,7 +342,7 @@ h2{font-size:clamp(3rem,6.3vw,6.3rem);font-weight:620;line-height:.92;letter-spa
   </section>
 
   <section class="work" id="work">
-    <header class="section-heading"><div><p class="overline">Featured productions</p><h2>Watch the work.</h2></div><p>Twelve selected films across automotive, luxury real estate, brands and China. Filter by sector, press play.</p></header>
+    <header class="section-heading"><div><p class="overline">Featured productions</p><h2>Watch the work.<br><span class="tone">Press play.</span></h2></div><p>Twelve selected films across automotive, luxury real estate, brands and China. Filter by sector, press play.</p></header>
     <div class="work-filters" role="group" aria-label="Filter films">
       <button type="button" class="wf active" data-filter="all" aria-pressed="true">All</button><button type="button" class="wf" data-filter="automotive" aria-pressed="false">Automotive</button><button type="button" class="wf" data-filter="realestate" aria-pressed="false">Real estate</button><button type="button" class="wf" data-filter="brands" aria-pressed="false">Brands &amp; events</button><button type="button" class="wf" data-filter="china" aria-pressed="false">China</button>
     </div>
@@ -305,28 +371,64 @@ h2{font-size:clamp(3rem,6.3vw,6.3rem);font-weight:620;line-height:.92;letter-spa
     </div>
   </section>
 
-  <section class="process" id="process"><div class="process-inner"><header class="process-head"><div><span class="micro">From brief to delivery</span><h2>Clear decisions.<br>Better films.</h2></div><p>You always know what is being made, who is making it and what happens next. One RASMY lead stays accountable from the first call to final delivery.</p></header><div class="process-grid"><article class="process-step"><span class="process-no">01 · ALIGN</span><div><h3>Brief & scope</h3><p>Goal · Audience · Market · Timeline · Budget range</p></div></article><article class="process-step"><span class="process-no">02 · CREATE</span><div><h3>Treatment & plan</h3><p>Creative route · References · Scope · Production plan</p></div></article><article class="process-step"><span class="process-no">03 · MAKE</span><div><h3>Crew & shoot</h3><p>Talent · Locations · Logistics · Production</p></div></article><article class="process-step"><span class="process-no">04 · FINISH</span><div><h3>Post & delivery</h3><p>Edit · Color · Sound · Versions · Final masters</p></div></article></div></div></section>
+  <section class="process" id="process"><div class="process-inner"><header class="process-head"><div><span class="micro">From brief to delivery</span><h2>Clear decisions.<br><span class="tone">Better films.</span></h2></div><p>You always know what is being made, who is making it and what happens next. One RASMY lead stays accountable from the first call to final delivery.</p></header><div class="process-grid"><article class="process-step"><span class="process-no">01 · ALIGN</span><div><h3>Brief & scope</h3><p>Goal · Audience · Market · Timeline · Budget range</p></div></article><article class="process-step"><span class="process-no">02 · CREATE</span><div><h3>Treatment & plan</h3><p>Creative route · References · Scope · Production plan</p></div></article><article class="process-step"><span class="process-no">03 · MAKE</span><div><h3>Crew & shoot</h3><p>Talent · Locations · Logistics · Production</p></div></article><article class="process-step"><span class="process-no">04 · FINISH</span><div><h3>Post & delivery</h3><p>Edit · Color · Sound · Versions · Final masters</p></div></article></div></div></section>
 
-  <section class="packages" id="packages"><div class="packages-inner"><header class="packages-head"><div><span class="micro">2026 packages · USD</span><h2>Fixed scope.<br>Clear price.</h2></div><p>Start with a defined package or ask for a custom quote. Every price below is the production fee; third-party costs are quoted separately at cost.</p></header><div class="pkg-grid"><article class="pkg star"><span class="pkg-tag">Best place to start</span><h3>Product Film Sprint</h3><p class="pkg-price">$1,200<small>First collaboration: $1,000</small></p><ul><li>One shoot day (up to 10 hours), studio or one location</li><li>30–45s hero film (16:9) + 3 vertical cutdowns (9:16)</li><li>Colour grade, sound design, licensed music</li><li>Delivered in 7 working days</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=Product%20Film%20Sprint&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Book a Sprint →</a></article><article class="pkg"><span class="pkg-tag">Ongoing content</span><h3>Social Content Monthly</h3><p class="pkg-price">$900<small>Per month · 3-month commitment</small></p><ul><li>One shoot day every month</li><li>6 ready-to-post short videos</li><li>Monthly content plan and scripts</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=Social%20Content%20Monthly&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Ask about Monthly →</a></article><article class="pkg"><span class="pkg-tag">Egypt ↔ China</span><h3>Cairo × China Production Service</h3><p class="pkg-price">From $450<small>Per day · crew and equipment at cost</small></p><ul><li>Locations, permits, crew, equipment, logistics, translation</li><li>Director or DOP on request</li><li>For brands and productions shooting in Egypt or China</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=Cairo%20x%20China%20Production%20Service&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Plan a shoot →</a></article><article class="pkg"><span class="pkg-tag">RASMY LAB</span><h3>AI Concept Film</h3><p class="pkg-price">From $800<small>Per concept</small></p><ul><li>20–40s human-directed, AI-enabled concept film</li><li>Or a full storyboard and previz for a campaign</li><li>Show the idea before it is built or shot</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=AI%20Concept%20Film&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Discuss a concept →</a></article></div><div class="pkg-foot"><p><strong>Hero commercials</strong> with multiple shoot days, cast and locations start from $5,000 and are quoted per brief. Payment: 60% on signing, 20% before the shoot, 20% before final delivery. Two revision rounds included. Prices exclude VAT, travel outside Greater Cairo and Shanghai, and third-party costs.</p><div class="pkg-cards"><a href="RASMY-Rate-Card.pdf" download>Rate card · EN</a><a href="RASMY-Rate-Card-AR.pdf" download lang="ar">الأسعار · عربي</a><a href="RASMY-Rate-Card-ZH.pdf" download lang="zh-Hans">报价单 · 中文</a></div></div></div></section>
+  <section class="packages" id="packages"><div class="packages-inner"><header class="packages-head"><div><span class="micro">2026 packages · USD</span><h2>Fixed scope.<br><span class="tone">Clear price.</span></h2></div><p>Start with a defined package or ask for a custom quote. Every price below is the production fee; third-party costs are quoted separately at cost.</p></header><div class="pkg-grid"><article class="pkg star"><span class="pkg-tag">Best place to start</span><h3>Product Film Sprint</h3><p class="pkg-price">$1,200<small>First collaboration: $1,000</small></p><ul><li>One shoot day (up to 10 hours), studio or one location</li><li>30–45s hero film (16:9) + 3 vertical cutdowns (9:16)</li><li>Colour grade, sound design, licensed music</li><li>Delivered in 7 working days</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=Product%20Film%20Sprint&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Book a Sprint →</a></article><article class="pkg"><span class="pkg-tag">Ongoing content</span><h3>Social Content Monthly</h3><p class="pkg-price">$900<small>Per month · 3-month commitment</small></p><ul><li>One shoot day every month</li><li>6 ready-to-post short videos</li><li>Monthly content plan and scripts</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=Social%20Content%20Monthly&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Ask about Monthly →</a></article><article class="pkg"><span class="pkg-tag">Egypt ↔ China</span><h3>Cairo × China Production Service</h3><p class="pkg-price">From $450<small>Per day · crew and equipment at cost</small></p><ul><li>Locations, permits, crew, equipment, logistics, translation</li><li>Director or DOP on request</li><li>For brands and productions shooting in Egypt or China</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=Cairo%20x%20China%20Production%20Service&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Plan a shoot →</a></article><article class="pkg"><span class="pkg-tag">RASMY LAB</span><h3>AI Concept Film</h3><p class="pkg-price">From $800<small>Per concept</small></p><ul><li>20–40s human-directed, AI-enabled concept film</li><li>Or a full storyboard and previz for a campaign</li><li>Show the idea before it is built or shot</li></ul><a class="btn" href="mailto:pola@rasmy.co?subject=AI%20Concept%20Film&amp;body=Company%3A%0AProduct%20or%20project%3A%0AGoal%20and%20audience%3A%0AMarket%20or%20location%3A%0APreferred%20dates%3A%0ANotes%3A%0A">Discuss a concept →</a></article></div><div class="pkg-foot"><p><strong>Hero commercials</strong> with multiple shoot days, cast and locations start from $5,000 and are quoted per brief. Payment: 60% on signing, 20% before the shoot, 20% before final delivery. Two revision rounds included. Prices exclude VAT, travel outside Greater Cairo and Shanghai, and third-party costs.</p><div class="pkg-cards"><a href="RASMY-Rate-Card.pdf" download>Rate card · EN</a><a href="RASMY-Rate-Card-AR.pdf" download lang="ar">الأسعار · عربي</a><a href="RASMY-Rate-Card-ZH.pdf" download lang="zh-Hans">报价单 · 中文</a></div></div></div></section>
 
-  <section class="lab" id="lab"><div class="lab-inner"><div class="lab-visual"><img src="rasmy-lab-ai-film-001.webp" width="1586" height="992" loading="lazy" alt="Original RASMY AI concept frame imagining an automotive film between Cairo and Shanghai"><div class="lab-frame"><div><span>AI Film 001 · Original concept frame</span><strong>Cairo × Shanghai 2050</strong></div><span>RASMY R&amp;D · 2026</span></div></div><div class="lab-copy"><span class="micro">RASMY LAB · Creative AI</span><h2>Human-directed.<br>AI-enabled.</h2><p>A new production lane for ideas that need impossible worlds, faster visual exploration or hybrid workflows. We combine filmmaking judgment with generative tools from development through post.</p><div class="lab-services"><div class="lab-service">Concept &amp; visual development</div><div class="lab-service">Storyboards &amp; previsualization</div><div class="lab-service">Generative &amp; hybrid film</div><div class="lab-service">AI-assisted VFX &amp; versions</div></div><p class="lab-disclosure">Original RASMY research concept — not client work. AI use is disclosed and creatively supervised.</p><a class="btn" href="mailto:pola@rasmy.co?subject=AI%20or%20Hybrid%20Production%20Brief&amp;body=Company%3A%0AGoal%20and%20audience%3A%0AWhat%20should%20AI%20make%20possible%3F%3A%0ADeliverables%3A%0ATimeline%3A%0ABudget%20range%3A%0AProject%20details%3A%0A">Develop an AI brief →</a></div></div></section>
+  <section class="lab" id="lab"><div class="lab-inner"><div class="lab-visual"><img src="rasmy-lab-ai-film-001.webp" width="1586" height="992" loading="lazy" alt="Original RASMY AI concept frame imagining an automotive film between Cairo and Shanghai"><div class="lab-frame"><div><span>AI Film 001 · Original concept frame</span><strong>Cairo × Shanghai 2050</strong></div><span>RASMY R&amp;D · 2026</span></div></div><div class="lab-copy"><span class="micro">RASMY LAB · Creative AI</span><h2>Human-directed.<br><span class="tone">AI-enabled.</span></h2><p>A new production lane for ideas that need impossible worlds, faster visual exploration or hybrid workflows. We combine filmmaking judgment with generative tools from development through post.</p><div class="lab-services"><div class="lab-service">Concept &amp; visual development</div><div class="lab-service">Storyboards &amp; previsualization</div><div class="lab-service">Generative &amp; hybrid film</div><div class="lab-service">AI-assisted VFX &amp; versions</div></div><p class="lab-disclosure">Original RASMY research concept — not client work. AI use is disclosed and creatively supervised.</p><a class="btn" href="mailto:pola@rasmy.co?subject=AI%20or%20Hybrid%20Production%20Brief&amp;body=Company%3A%0AGoal%20and%20audience%3A%0AWhat%20should%20AI%20make%20possible%3F%3A%0ADeliverables%3A%0ATimeline%3A%0ABudget%20range%3A%0AProject%20details%3A%0A">Develop an AI brief →</a></div></div></section>
 
-  <section class="world" id="world"><div class="world-inner"><div class="world-copy"><h2>Two markets. One production partner.</h2><p>Local knowledge in Egypt and China, with one creative standard from treatment to delivery. RASMY connects crews, locations and brands without losing the idea in translation.</p></div><div class="world-grid"><div class="world-card"><img src="cairo.webp" width="1280" height="853" loading="lazy" alt="Cairo production location"><span>Cairo<small>MENA base · Regional production</small></span></div><div class="world-card"><img src="shangai.webp" width="1280" height="853" loading="lazy" alt="Shanghai production location"><span>Shanghai<small>China network · On-the-ground access</small></span></div></div></div></section>
+  <section class="world" id="world"><div class="world-inner"><div class="world-copy"><h2>Two markets.<br><span class="tone">One production partner.</span></h2><p>Local knowledge in Egypt and China, with one creative standard from treatment to delivery. RASMY connects crews, locations and brands without losing the idea in translation.</p></div><div class="world-grid"><div class="world-card"><img src="cairo.webp" width="1280" height="853" loading="lazy" alt="Cairo production location"><span>Cairo<small>MENA base · Regional production</small></span></div><div class="world-card"><img src="shangai.webp" width="1280" height="853" loading="lazy" alt="Shanghai production location"><span>Shanghai<small>China network · On-the-ground access</small></span></div></div></div></section>
 
-  <section class="network" id="network"><div class="network-inner"><div class="network-copy"><span class="micro">RASMY Network</span><h2>One brief.<br>The right team.</h2><p>We build each production around what the idea actually needs. RASMY draws on real working relationships with independent creatives and production specialists in Egypt and China, then leads the project through one accountable production partner.</p><p class="founder-note">Founded and creatively led by Pola Rasmy — a director and filmmaker working between Egypt and China.</p></div><div class="network-panel"><div class="network-stat"><strong>1 lead</strong><span>One accountable creative lead on every project, with a crew of independent specialists curated for the brief — never one-size-fits-all.</span></div><div class="network-list"><div class="network-row"><span>01</span><strong>Direction & camera</strong><span>Directors · DOPs · Operators</span></div><div class="network-row"><span>02</span><strong>Production</strong><span>Producers · PMs · Crews</span></div><div class="network-row"><span>03</span><strong>Art & talent</strong><span>Design · Styling · Casting</span></div><div class="network-row"><span>04</span><strong>Post-production</strong><span>Edit · Color · Sound · VFX</span></div></div></div></div></section>
+  <section class="network" id="network"><div class="network-inner"><div class="network-copy"><span class="micro">RASMY Network</span><h2>One brief.<br><span class="tone">The right team.</span></h2><p>We build each production around what the idea actually needs. RASMY draws on real working relationships with independent creatives and production specialists in Egypt and China, then leads the project through one accountable production partner.</p><p class="founder-note">Founded and creatively led by Pola Rasmy — a director and filmmaker working between Egypt and China.</p></div><div class="network-panel"><div class="network-stat"><strong>1 lead</strong><span>One accountable creative lead on every project, with a crew of independent specialists curated for the brief — never one-size-fits-all.</span></div><div class="network-list"><div class="network-row"><span>01</span><strong>Direction & camera</strong><span>Directors · DOPs · Operators</span></div><div class="network-row"><span>02</span><strong>Production</strong><span>Producers · PMs · Crews</span></div><div class="network-row"><span>03</span><strong>Art & talent</strong><span>Design · Styling · Casting</span></div><div class="network-row"><span>04</span><strong>Post-production</strong><span>Edit · Color · Sound · VFX</span></div></div></div></div></section>
 
-  <section class="leadership" id="leadership"><div class="leadership-inner"><div class="leadership-image"><img src="about.webp" width="1024" height="1024" loading="lazy" alt="Pola Rasmy, founder and creative lead of RASMY"></div><div class="leadership-copy"><span class="micro">Founder-led production</span><h2>The person you meet stays close to the work.</h2><p>RASMY is founded and creatively led by Pola Rasmy, a director and filmmaker working between Egypt and China. The company stays intentionally founder-led: clear creative decisions, a crew built around the brief and one accountable point of contact from treatment to delivery.</p><div class="leadership-values"><div class="leadership-value">Direct creative leadership</div><div class="leadership-value">Project-built specialist crews</div><div class="leadership-value">One accountable production partner</div></div><div class="leadership-signoff"><div><strong>Pola Rasmy</strong><span>Founder · Director · Filmmaker</span></div><p class="leadership-principle">One idea. One standard. One accountable lead.</p></div></div></div></section>
+  <section class="leadership" id="leadership"><div class="leadership-inner"><div class="leadership-image"><img src="about.webp" width="1024" height="1024" loading="lazy" alt="Pola Rasmy, founder and creative lead of RASMY"></div><div class="leadership-copy"><span class="micro">Founder-led production</span><h2>The person you meet<br><span class="tone">stays close to the work.</span></h2><p>RASMY is founded and creatively led by Pola Rasmy, a director and filmmaker working between Egypt and China. The company stays intentionally founder-led: clear creative decisions, a crew built around the brief and one accountable point of contact from treatment to delivery.</p><div class="leadership-values"><div class="leadership-value">Direct creative leadership</div><div class="leadership-value">Project-built specialist crews</div><div class="leadership-value">One accountable production partner</div></div><div class="leadership-signoff"><div><strong>Pola Rasmy</strong><span>Founder · Director · Filmmaker</span></div><p class="leadership-principle">One idea. One standard. One accountable lead.</p></div></div></div></section>
 
   <section class="credit"><div class="credit-inner"><div class="credit-image"><img src="fountainofyouth.webp" width="1280" height="719" loading="lazy" alt="Fountain of Youth — Apple TV+ film"></div><div class="credit-copy"><span class="label">Camera crew · Apple TV+ feature</span><h3>Fountain<br>of Youth</h3><p>Camera department credit on Guy Ritchie’s 2025 Apple Original Film — a global production spanning locations, crews and cultures.</p><a href="https://tv.apple.com/us/movie/fountain-of-youth/umc.cmc.z5xrwbjg3gergiowhrzg61tq" target="_blank" rel="noopener">View the credit ↗</a></div></div></section>
 
-  <section class="contact" id="contact"><div class="contact-inner"><div><h2>Bring the brief.<br>We’ll build <span>the team.</span></h2><p>Tell us the goal, audience, market, deliverables, timeline and budget range. One accountable production partner takes it from there.</p></div><form class="brief" id="brief" novalidate>
-<div class="brief-row"><label>Name<input name="name" autocomplete="name" required></label><label>Company<input name="company" autocomplete="organization"></label></div>
-<div class="brief-row"><label>Project type<select name="type"><option>Commercial or brand film</option><option>Automotive film</option><option>Property or destination film</option><option>Production in Egypt or China</option><option>Social content</option><option>AI concept film</option><option>Something else</option></select></label><label>Budget range (USD)<select name="budget"><option>Not sure yet</option><option>Under 1,500</option><option>1,500 – 5,000</option><option>5,000 – 15,000</option><option>15,000+</option></select></label></div>
-<div class="brief-row"><label>Location<input name="location" placeholder="Cairo, Shanghai…"></label><label>Timeline<input name="timeline" placeholder="e.g. shoot in March"></label></div>
-<label>What do you need?<textarea name="details" rows="4" required placeholder="Goal, audience and deliverables"></textarea></label>
-<p class="brief-error" role="alert" hidden>Add your name and a few words about the project.</p>
-<div class="brief-actions"><button class="btn" type="submit" data-send="email">Send by email →</button><button class="btn wa-btn" type="submit" data-send="whatsapp">Send on WhatsApp</button></div>
-<p class="brief-note">This opens your email or WhatsApp with the brief filled in. Or write to <a href="mailto:pola@rasmy.co">pola@rasmy.co</a>.</p>
+  <section class="contact" id="contact"><div class="contact-inner">
+<div class="ea-intro">
+<span class="micro ea-micro">Early access · Limited production slots</span>
+<h2>Bring the brief.<br><span class="tone">Get on the list.</span></h2>
+<p>RASMY takes on a few productions at a time, so every film keeps its lead close to the work. Tell us about yours in about 30 seconds and it goes straight to Pola.</p>
+<a class="ea-existing" href="https://wa.me/201222207815?text=Hi%20Pola%2C%20it%27s%20about%20our%20current%20project%3A%20" target="_blank" rel="noopener">Already working with RASMY? Message Pola directly <span aria-hidden="true">→</span></a>
+</div>
+<form class="ea" id="brief" novalidate>
+<div class="ea-top"><span class="ea-label">Early access</span><span class="ea-count" aria-live="polite"><span class="ea-now">1</span> / <span class="ea-total">7</span></span></div>
+<div class="ea-bar" aria-hidden="true"><span></span></div>
+<fieldset class="ea-step" data-step="1"><legend class="ea-q">Let's get you in.<br><span class="tone">What should we call you?</span></legend>
+<label class="ea-field"><span class="sr">Your name</span><input name="name" autocomplete="name" placeholder="Your name" required></label></fieldset>
+<fieldset class="ea-step" data-step="2"><legend class="ea-q"><span class="ea-hi">Nice to meet you.</span><br><span class="tone">Which brand or company?</span></legend>
+<label class="ea-field"><span class="sr">Brand or company</span><input name="company" autocomplete="organization" placeholder="Brand or company"></label><p class="ea-hint">Optional. Press Next to skip.</p></fieldset>
+<fieldset class="ea-step" data-step="3"><legend class="ea-q">What do you want to make?</legend>
+<div class="ea-chips" role="radiogroup">
+<label><input type="radio" name="type" value="Commercial or brand film" checked><span>Commercial or brand film</span></label>
+<label><input type="radio" name="type" value="Automotive film"><span>Automotive film</span></label>
+<label><input type="radio" name="type" value="Property or destination film"><span>Property or destination film</span></label>
+<label><input type="radio" name="type" value="Production in Egypt or China"><span>Production in Egypt or China</span></label>
+<label><input type="radio" name="type" value="Social content"><span>Social content</span></label>
+<label><input type="radio" name="type" value="AI concept film"><span>AI concept film</span></label>
+<label><input type="radio" name="type" value="Something else"><span>Something else</span></label>
+</div></fieldset>
+<fieldset class="ea-step" data-step="4"><legend class="ea-q">Roughly what budget?<br><span class="tone">In US dollars.</span></legend>
+<div class="ea-chips" role="radiogroup">
+<label><input type="radio" name="budget" value="Not sure yet" checked><span>Not sure yet</span></label>
+<label><input type="radio" name="budget" value="Under 1,500"><span>Under 1,500</span></label>
+<label><input type="radio" name="budget" value="1,500 – 5,000"><span>1,500 – 5,000</span></label>
+<label><input type="radio" name="budget" value="5,000 – 15,000"><span>5,000 – 15,000</span></label>
+<label><input type="radio" name="budget" value="15,000+"><span>15,000+</span></label>
+</div></fieldset>
+<fieldset class="ea-step" data-step="5"><legend class="ea-q">When and where?</legend>
+<div class="ea-two"><label class="ea-field"><span class="ea-small">Timeline</span><input name="timeline" placeholder="e.g. shoot in March"></label><label class="ea-field"><span class="ea-small">Location</span><input name="location" placeholder="Cairo, Shanghai…"></label></div><p class="ea-hint">Both optional.</p></fieldset>
+<fieldset class="ea-step" data-step="6"><legend class="ea-q">The idea in a sentence or two.</legend>
+<label class="ea-field"><span class="sr">Your idea</span><textarea name="details" rows="3" required placeholder="Goal, audience and what you need delivered"></textarea></label></fieldset>
+<fieldset class="ea-step" data-step="7"><legend class="ea-q">Last thing.<br><span class="tone">Where should Pola reply?</span></legend>
+<div class="ea-send"><button class="btn ea-wa" type="submit" data-send="whatsapp">Send on WhatsApp</button><button class="btn ea-mail" type="submit" data-send="email">Send by email</button></div>
+<p class="ea-hint">This opens WhatsApp or your email with the brief filled in. Nothing is sent until you press send there.</p></fieldset>
+<div class="ea-done" hidden tabindex="-1"><p class="ea-q">You're in.<br><span class="tone">Press send in the window that opened.</span></p>
+<div class="ea-pass"><span class="ea-pass-brand">RASMY</span><span class="ea-pass-label">Early access</span><strong class="ea-pass-name"></strong><span class="ea-pass-type"></span></div>
+<button class="ea-again" type="button">Start a new brief</button></div>
+<p class="brief-error" role="alert" hidden>Add a few words so we can continue.</p>
+<div class="ea-nav"><button class="ea-back" type="button">Back</button><button class="btn ea-next" type="button">Next <span aria-hidden="true">→</span></button></div>
 </form></div></section>
 </main>
 
@@ -350,13 +452,32 @@ closeButton.addEventListener('click',closeModal);modal.addEventListener('click',
 document.querySelectorAll('.wf').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;document.querySelectorAll('.wf').forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-pressed',on)});document.querySelectorAll('.project-grid .project').forEach(p=>{p.hidden=!(f==='all'||p.dataset.cat===f)})}));
 </script>
 <script>
-(()=>{const f=document.getElementById('brief');if(!f)return;const err=f.querySelector('.brief-error');
-f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),v=k=>(d.get(k)||'').toString().trim();
-if(!v('name')||!v('details')){err.hidden=false;(v('name')?f.elements.details:f.elements.name).focus();return}err.hidden=true;
-const lines=['Name: '+v('name'),'Company: '+v('company'),'Project type: '+v('type'),'Location: '+v('location'),'Timeline: '+v('timeline'),'Budget range (USD): '+v('budget'),'','Brief:',v('details')].join('\n');
-const how=(e.submitter&&e.submitter.dataset.send)||'email';
-const url=how==='whatsapp'?'https://wa.me/201222207815?text='+encodeURIComponent('New production brief\n\n'+lines):'mailto:pola@rasmy.co?subject='+encodeURIComponent('New Production Brief: '+(v('company')||v('name')))+'&body='+encodeURIComponent(lines);
-if(how==='whatsapp')window.open(url,'_blank','noopener');else location.href=url})})();
+(()=>{const f=document.getElementById('brief');if(!f)return;
+const steps=[...f.querySelectorAll('.ea-step')],err=f.querySelector('.brief-error'),next=f.querySelector('.ea-next'),back=f.querySelector('.ea-back'),now=f.querySelector('.ea-now'),bar=f.querySelector('.ea-bar span'),done=f.querySelector('.ea-done'),nav=f.querySelector('.ea-nav'),top=f.querySelector('.ea-top');
+f.querySelector('.ea-total').textContent=steps.length;f.classList.add('on');let i=0;
+const val=k=>((new FormData(f)).get(k)||'').toString().trim();
+function show(n,focus){i=n;steps.forEach((st,k)=>{st.hidden=k!==i;st.classList.toggle('cur',k===i)});now.textContent=i+1;bar.style.transform='scaleX('+((i+1)/steps.length)+')';back.disabled=i===0;next.hidden=i===steps.length-1;err.hidden=true;
+if(i===1){const n=val('name').split(/\s+/)[0];f.querySelector('.ea-hi').textContent=n?'Nice to meet you, '+n+'.':'Nice to meet you.'}
+if(focus!==false){const el=steps[i].querySelector('input:not([type=radio]),textarea,input:checked,button');if(el)el.focus({preventScroll:true})}}
+function ok(){const req=steps[i].querySelector('[required]');if(req&&!req.value.trim()){err.hidden=false;req.focus();return false}return true}
+next.addEventListener('click',()=>{if(ok())show(i+1)});back.addEventListener('click',()=>{if(i>0)show(i-1)});
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&e.target.tagName!=='BUTTON'&&i<steps.length-1){e.preventDefault();next.click()}});
+f.addEventListener('submit',e=>{e.preventDefault();if(!val('name')){show(0);err.hidden=false;return}if(!val('details')){show(5);err.hidden=false;return}
+const lines=['Name: '+val('name'),'Company: '+val('company'),'Project type: '+val('type'),'Location: '+val('location'),'Timeline: '+val('timeline'),'Budget range (USD): '+val('budget'),'','Brief:',val('details')].join('\n');
+const how=(e.submitter&&e.submitter.dataset.send)||'whatsapp';
+const url=how==='whatsapp'?'https://wa.me/201222207815?text='+encodeURIComponent('Early access request\n\n'+lines):'mailto:pola@rasmy.co?subject='+encodeURIComponent('Early access request: '+(val('company')||val('name')))+'&body='+encodeURIComponent(lines);
+if(how==='whatsapp')window.open(url,'_blank','noopener');else location.href=url;
+steps.forEach(st=>st.hidden=true);nav.hidden=true;top.hidden=true;f.querySelector('.ea-bar').hidden=true;done.hidden=false;
+done.querySelector('.ea-pass-name').textContent=val('name');done.querySelector('.ea-pass-type').textContent=val('type')+(val('company')?' · '+val('company'):'');done.focus()});
+f.querySelector('.ea-again').addEventListener('click',()=>{f.reset();done.hidden=true;nav.hidden=false;top.hidden=false;f.querySelector('.ea-bar').hidden=false;show(0)});
+show(0,false)})();
+</script>
+<script>
+(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!('IntersectionObserver' in window))return;
+const sel='.section-heading,.process-head,.packages-head,.work-proof-head,.project,.proof-card,.process-step,.pkg,.lab-inner,.world-inner,.network-inner,.leadership-inner,.credit-inner,.ea-intro,.ea';
+const els=[...document.querySelectorAll(sel)];document.documentElement.classList.add('rv');
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;const sib=[...el.parentElement.children].filter(c=>c.matches(sel));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*70+'ms';el.classList.add('in');io.unobserve(el)})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.92)el.classList.add('in');else io.observe(el)})})();
 </script>
 </body>
 </html>
