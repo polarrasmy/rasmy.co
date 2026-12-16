@@ -59,16 +59,20 @@ h1{max-width:900px;font-size:clamp(3rem,6vw,5.5rem);font-weight:620;line-height:
 .footer-links a:hover{color:var(--ink)}
 @media(max-width:900px){.nav-links{display:none}.story{grid-template-columns:1fr}.credits{grid-template-columns:1fr}.cta{grid-template-columns:1fr}}
 </style>
+<style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Main">
   <a class="brand" href="/">RASMY</a>
   <div class="nav-links">
+    <a href="/services.html">Services</a>
     <a href="/works.html">Works</a>
+    <a href="/digital.html">Digital</a>
+    <a href="/labs.html">Labs</a>
     <a class="active" href="/about.html">About</a>
     <a href="/jarvis/">Jarvis</a>
-    <a class="nav-cta" href="https://wa.me/201000000000" target="_blank" rel="noreferrer">Contact</a>
+    <a class="nav-cta" href="/index.html#contact">Request a slot</a>
   </div>
 </nav>
 <main id="main" class="page">
