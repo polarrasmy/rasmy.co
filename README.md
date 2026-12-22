@@ -1,24 +1,15 @@
 # rasmy.co
 
-The RASMY company site: film production between Cairo and China, led by Pola Rasmy.
-Live at https://rasmy.co (GitHub Pages, deployed from `main`).
+Independent film direction and production. The current website is static. GitHub Pages publishes from main. A review branch is not a launch.
 
-## What is here
-- `index.html` — the whole site: one page, inline CSS and JS, no build step.
-- `404.html`, `robots.txt`, `sitemap.xml`, `CNAME` — hosting and SEO files.
-- `*.webp` — the images the page uses. `fonts/inter-latin.woff2` — the only font.
-- `RASMY-Rate-Card*.pdf` — rate cards in English, Arabic and Chinese, linked from the Packages section.
-- `Pola-Rasmy-QR.png` — QR code used outside the site; keep it.
+## Editing
 
-## Changing the site
-Edit `index.html`, open it in a browser to check, then merge to `main`. Pages publishes within a minute.
-Prices live in two places that must match: the Packages section in `index.html` and the rate card PDFs
-(their sources are in the `Pola` repo under `sales/`).
+Open index.html, works.html and about.html through a local HTTP server. The homepage loads studio.css, brief.js, local stills and the bundled Inter font. The old credit URL is retained as an unindexed archive page. Check the sitemap and 404 page when changing paths. Keep Pola-Rasmy-QR.png in place.
 
-## Older versions
-Earlier RASMY sites were separate repos. Their full history is kept here as branches:
-- `archive/rasmy-films` — "Cinematic Car & Product Films" landing page (June 2026)
-- `archive/rasmy-studio`, `archive/rasmy-studio--fix-studio-conversion` — "Cinematic AI Ad Films" landing page (June–July 2026)
+Edit the six amounts once in PRICES in tools/rates.py. Run python tools/rates.py to regenerate the homepage amounts and three PDF files, followed by python tools/rates.py --check. See the script for local dependencies. If scope or terms change, review all three translations. Use only approved public rates and credits.
 
-Nothing from them was carried into the current site: their positioning and credits were replaced by the
-audited claims on the current page.
+## Contact and review
+
+Direct submission is limited to the two HTTPS production origins and needs a separately enabled receiver. The request contains project details, contact preferences, an ephemeral request ID, timing and consent. Confirm host ownership, retention, abuse controls and a successful isolated integration check before release. A confirmation requires a valid server receipt. Copy, email and WhatsApp remain available for manual contact. Opening a draft does not send a message.
+
+Before publication, verify each role, still, video and usage permission, test playback and captions, check touch and keyboard navigation, review rate cards and retest the live destination. Keep confidential proposals, credentials, client data and costing models outside this repo.
