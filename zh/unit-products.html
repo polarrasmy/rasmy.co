@@ -2,13 +2,58 @@
 <html lang="zh-Hans" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RASMY 软件产品 — RASMY</title><meta name="description" content="围绕团队每天重复的工作开发软件，从课程准备到诊后跟进。">
-<link rel="canonical" href="https://rasmy.co/zh/unit-products.html"><link rel="alternate" hreflang="en" href="https://rasmy.co/unit-products.html"><link rel="alternate" hreflang="ar" href="https://rasmy.co/ar/unit-products.html"><link rel="alternate" hreflang="zh-Hans" href="https://rasmy.co/zh/unit-products.html"><link rel="alternate" hreflang="x-default" href="https://rasmy.co/unit-products.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="RASMY 软件产品 — RASMY"><meta property="og:description" content="围绕团队每天重复的工作开发软件，从课程准备到诊后跟进。"><meta property="og:url" content="https://rasmy.co/zh/unit-products.html"><meta property="og:image" content="https://rasmy.co/section1-image.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rasmy.co/zh/unit-products.html">
+<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="RASMY 软件产品 — RASMY"><meta property="og:description" content="围绕团队每天重复的工作开发软件，从课程准备到诊后跟进。"><meta property="og:url" content="https://rasmy.co/zh/unit-products.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="../fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../studio.css?v=4"><script defer src="../studio.js?v=4"></script><link rel="stylesheet" href="../units.css">
-<meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css?v=1"><script defer src="../motion.js?v=1"></script>
+<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../units.css"><script defer src="../units.js"></script>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css"><script defer src="../motion.js"></script>
 <link rel="stylesheet" href="../group.css"><script defer src="../group.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "RASMY", "alternateName": "رسمي", "url": "https://rasmy.co/", "email": "pola@rasmy.co", "sameAs": ["https://vimeo.com/polarasmy", "https://www.instagram.com/polarasmy/"], "founder": {"@type": "Person", "name": "Pola Rasmy", "alternateName": "Pola Raafat Rasmy Gindy", "jobTitle": "Founder and Director"}}</script>
+<link rel="stylesheet" href="../story.css"><script>(()=>{
+  'use strict';
+  const root=document.documentElement;
+  const quiet=()=>root.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slug(url){
+    const part=new URL(url,location.href).pathname.split('/').pop();
+    return part?.replace(/\.html$/,'')||'index';
+  }
+  function route(start,end){
+    const a=slug(start), b=slug(end), all=[a,b];
+    const detail=all.find(s=>s.startsWith('case-'));
+    const unit=all.find(s=>s.startsWith('unit-'));
+    const film=all.find(s=>s.startsWith('film-'));
+    if(detail&&all.some(s=>s==='projects'||s==='index'))return detail.replace('case-','').replace('king-long','king');
+    if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
+    if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
+    if(film&&all.some(s=>s==='index'||s==='projects'||s==='about'))return film;
+    return '';
+  }
+  function prepare(event,from,to){
+    const vt=event.viewTransition;
+    if(!vt)return;
+    if(quiet()){vt.skipTransition();return}
+    const match=route(from,to);
+    const backwards=window.navigation?.activation?.navigationType==='traverse';
+    if(event.type==='pagereveal'){
+      root.dataset.arrival=backwards?'back':slug(to).startsWith('case-')?'focus':slug(to)==='works'?'shelf':slug(to)==='plan'||slug(to)==='contact'?'brief':'turn';
+    }
+    const enabled=[];
+    if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      const name=node.style.viewTransitionName||node.dataset.shot;
+      if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
+        node.classList.add('on-track');
+        enabled.push(node);
+      }
+    });
+    const clear=()=>{
+      for(const el of enabled)el.classList.remove('on-track');
+      delete root.dataset.arrival;
+    };
+    vt.finished.then(clear,clear);
+  }
+  addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
+  addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
+})();</script><script defer src="../story.js"></script>
+
 </head><body class="inside unit-products"><a class="skip" href="#main">跳至正文</a>
  <header class="head"><a class="brand" href="index.html" aria-label="RASMY 首页"><img class="logo" src="../RASMY.svg" alt="RASMY"><span class="gr-micro" dir="ltr">GROUP</span></a>
  <nav id="nav" aria-label="主导航"><a href="projects.html">案例</a><a href="group.html">团队</a><a href="works.html">影片</a><a href="about.html">关于我们</a><a class="navbrief" href="plan.html">发起项目 <span class="icon out" aria-hidden="true"></span></a></nav>
@@ -16,14 +61,16 @@
  <a class="ncta" href="plan.html">发起项目 <span class="arrow" aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a><button type="button" id="menu" aria-controls="nav" aria-expanded="false">菜单 <i></i></button></div></header><main id="main" tabindex="-1"><article class="ru ru-products">
           <div class="ru-wrap">
             <div class="ru-path"><a href="group.html">RASMY 集团</a></div>
-            <div class="ru-title"><h1>RASMY 软件产品</h1><p>围绕团队每天重复的工作开发软件，从课程准备到诊后跟进。</p></div>
-            <div class="ru-pair"><section class="ru-product"><div class="ru-graphic"><svg viewBox="0 0 610 306" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(0 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(5 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(10 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(15 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(20 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(25 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(30 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(35 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(40 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(45 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(50 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(55 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(60 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(65 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(70 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(75 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(80 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(85 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(90 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(95 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(100 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(105 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(110 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(115 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(120 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(125 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(130 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(135 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(140 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(145 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(150 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(155 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(160 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(165 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(170 305 154)"/><ellipse cx="305" cy="154" rx="197" ry="54" transform="rotate(175 305 154)"/></svg></div>
-        <div class="ru-kicker">教会教育 · SaaS</div><h2 dir="auto">Kenisty</h2><p>老师可以按课程大纲备课、记录出勤，并在下次上课前查看需要跟进的事项。</p><a class="ru-link" href="https://churchos-seven.vercel.app/">访问 Kenisty</a></section><section class="ru-product"><div class="ru-graphic"><svg viewBox="0 0 610 306" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M-8 -50C180 190 166 370 354 185S540 -92 634 -96"/><path d="M-8 -41C180 193 166 361 354 182S540 -82 634 -86"/><path d="M-8 -32C180 196 166 352 354 179S540 -72 634 -76"/><path d="M-8 -23C180 199 166 343 354 176S540 -62 634 -66"/><path d="M-8 -14C180 202 166 334 354 173S540 -52 634 -56"/><path d="M-8 -5C180 205 166 325 354 170S540 -42 634 -46"/><path d="M-8 4C180 208 166 316 354 167S540 -32 634 -36"/><path d="M-8 13C180 211 166 307 354 164S540 -22 634 -26"/><path d="M-8 22C180 214 166 298 354 161S540 -12 634 -16"/><path d="M-8 31C180 217 166 289 354 158S540 -2 634 -6"/><path d="M-8 40C180 220 166 280 354 155S540 8 634 4"/><path d="M-8 49C180 223 166 271 354 152S540 18 634 14"/><path d="M-8 58C180 226 166 262 354 149S540 28 634 24"/><path d="M-8 67C180 229 166 253 354 146S540 38 634 34"/><path d="M-8 76C180 232 166 244 354 143S540 48 634 44"/><path d="M-8 85C180 235 166 235 354 140S540 58 634 54"/><path d="M-8 94C180 238 166 226 354 137S540 68 634 64"/><path d="M-8 103C180 241 166 217 354 134S540 78 634 74"/><path d="M-8 112C180 244 166 208 354 131S540 88 634 84"/><path d="M-8 121C180 247 166 199 354 128S540 98 634 94"/><path d="M-8 130C180 250 166 190 354 125S540 108 634 104"/><path d="M-8 139C180 253 166 181 354 122S540 118 634 114"/><path d="M-8 148C180 256 166 172 354 119S540 128 634 124"/><path d="M-8 157C180 259 166 163 354 116S540 138 634 134"/><path d="M-8 166C180 262 166 154 354 113S540 148 634 144"/><path d="M-8 175C180 265 166 145 354 110S540 158 634 154"/><path d="M-8 184C180 268 166 136 354 107S540 168 634 164"/><path d="M-8 193C180 271 166 127 354 104S540 178 634 174"/><path d="M-8 202C180 274 166 118 354 101S540 188 634 184"/><path d="M-8 211C180 277 166 109 354 98S540 198 634 194"/><path d="M-8 220C180 280 166 100 354 95S540 208 634 204"/><path d="M-8 229C180 283 166 91 354 92S540 218 634 214"/><path d="M-8 238C180 286 166 82 354 89S540 228 634 224"/><path d="M-8 247C180 289 166 73 354 86S540 238 634 234"/><path d="M-8 256C180 292 166 64 354 83S540 248 634 244"/><path d="M-8 265C180 295 166 55 354 80S540 258 634 254"/><path d="M-8 274C180 298 166 46 354 77S540 268 634 264"/><path d="M-8 283C180 301 166 37 354 74S540 278 634 274"/><path d="M-8 292C180 304 166 28 354 71S540 288 634 284"/><path d="M-8 301C180 307 166 19 354 68S540 298 634 294"/><path d="M-8 310C180 310 166 10 354 65S540 308 634 304"/><path d="M-8 319C180 313 166 1 354 62S540 318 634 314"/></svg></div>
-        <div class="ru-kicker">医疗与酒店服务 · 运营</div><h2 dir="auto">VELTRA</h2><p>我们正在开发服务团队的协作流程。以诊所为例，流程衔接预约、前台接待与诊后跟进。</p><a class="ru-link" href="contact.html?type=product&amp;ref=unit-products">咨询 VELTRA</a></section></div>
-            <section class="ru-ai"><h2>团队如何使用 AI</h2><p>AI 可把虚构的预约转成测试场景。产品团队用模拟数据检查每个交接环节。</p></section>
+            <div class="ru-title"><h1 style="view-transition-name:unit-products">RASMY 软件产品</h1><p>围绕团队每天重复的工作开发软件，从课程准备到诊后跟进。</p></div>
+            <div class="ru-pair"><section class="ru-product">
+        <div class="ru-product-intro"><div class="ru-kicker">教会教育 · SaaS</div><h2 dir="auto">Kenisty</h2><p>老师可以按课程大纲备课、记录出勤，并在下次上课前查看需要跟进的事项。</p><a class="ru-link" href="https://churchos-seven.vercel.app/">访问 Kenisty</a></div>
+        <div class="ru-graphic"><div class="ru-flow" data-switch><div class="ru-kicker">流程示例</div><div class="ru-choose" role="group" aria-label="流程示例" hidden><button type="button" aria-pressed="true">课程</button><button type="button" aria-pressed="false">考勤</button><button type="button" aria-pressed="false">跟进</button></div><ol aria-live="polite"><li data-panel><small dir="ltr">01</small><span>课程</span><span>从大纲选择课程</span></li><li data-panel><small dir="ltr">02</small><span>考勤</span><span>记录到场情况</span></li><li data-panel><small dir="ltr">03</small><span>跟进</span><span>查看缺席和待跟进情况</span></li></ol></div></div></section><section class="ru-product">
+        <div class="ru-product-intro"><div class="ru-kicker">诊所运营 · 开发中</div><h2 dir="auto">VELTRA</h2><p>我们在开发连接预约、前台和诊后跟进的诊所系统，也在探索同类流程在酒店服务中的应用。</p><a class="ru-link" href="contact.html?type=product&amp;ref=unit-products">咨询 VELTRA</a></div>
+        <div class="ru-graphic"><div class="ru-flow" data-switch><div class="ru-kicker">流程示例</div><div class="ru-choose" role="group" aria-label="流程示例" hidden><button type="button" aria-pressed="true">预约</button><button type="button" aria-pressed="false">到访</button><button type="button" aria-pressed="false">复访</button></div><ol aria-live="polite"><li data-panel><small dir="ltr">01</small><span>预约</span><span>选择预约时间</span></li><li data-panel><small dir="ltr">02</small><span>到访</span><span>通知团队访客已到</span></li><li data-panel><small dir="ltr">03</small><span>复访</span><span>安排下次跟进</span></li></ol></div></div></section></div>
+            <section class="ru-ai"><div><h2>接下来由谁跟进？</h2><p>前台登记到访后，谁需要知道有人在等候？我们用虚构的样本逐步测试交接。</p></div></section>
             <div class="ru-exit"><a class="ru-cta" href="contact.html?type=product&amp;ref=unit-products">咨询产品</a>
                
                <a class="ru-link" href="group.html">所有团队</a></div>
           </div></article></main><footer id="contact"><div class="frow"><div><span class="tag">项目合作</span><h2><a href="contact.html">联系 Pola <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
- <div class="fnav"><a href="projects.html">案例</a><a href="group.html">团队</a><a href="works.html">影片</a><a href="about.html">关于我们</a><a href="collections.html">影单</a><a href="unit-products.html">产品</a><a href="services.html">制片</a><a href="plan.html">项目规划</a><a href="contact.html">项目需求</a><a href="privacy.html">隐私政策</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a><a hidden rel="nofollow" href="https://rasmy.co/jarvis/">团队登录</a></div></footer></body></html>
+ <div class="fnav"><a href="projects.html">案例</a><a href="group.html">团队</a><a href="works.html">影片</a><a href="about.html">关于我们</a><a href="collections.html">影单</a><a href="unit-products.html">产品</a><a href="services.html">制片</a><a href="plan.html">项目规划</a><a href="contact.html">项目需求</a><a href="privacy.html">隐私政策</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

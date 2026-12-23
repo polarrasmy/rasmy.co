@@ -2,13 +2,58 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رسمي ديجيتال — رسمي</title><meta name="description" content="بنصمّم ونبرمج مواقع وتطبيقات موبايل من الفكرة للنشر. في موقع كينج لونج مصر، خلّينا العميل يقدر يقارن عربيتين على شاشة موبايل.">
-<link rel="canonical" href="https://rasmy.co/ar/unit-digital.html"><link rel="alternate" hreflang="en" href="https://rasmy.co/unit-digital.html"><link rel="alternate" hreflang="ar" href="https://rasmy.co/ar/unit-digital.html"><link rel="alternate" hreflang="zh-Hans" href="https://rasmy.co/zh/unit-digital.html"><link rel="alternate" hreflang="x-default" href="https://rasmy.co/unit-digital.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="رسمي ديجيتال — RASMY"><meta property="og:description" content="بنصمّم ونبرمج مواقع وتطبيقات موبايل من الفكرة للنشر. في موقع كينج لونج مصر، خلّينا العميل يقدر يقارن عربيتين على شاشة موبايل."><meta property="og:url" content="https://rasmy.co/ar/unit-digital.html"><meta property="og:image" content="https://rasmy.co/king-site.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rasmy.co/ar/unit-digital.html">
+<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="رسمي ديجيتال — RASMY"><meta property="og:description" content="بنصمّم ونبرمج مواقع وتطبيقات موبايل من الفكرة للنشر. في موقع كينج لونج مصر، خلّينا العميل يقدر يقارن عربيتين على شاشة موبايل."><meta property="og:url" content="https://rasmy.co/ar/unit-digital.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="../fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../studio.css?v=4"><script defer src="../studio.js?v=4"></script><link rel="stylesheet" href="../units.css">
-<meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css?v=1"><script defer src="../motion.js?v=1"></script>
+<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../units.css"><script defer src="../units.js"></script>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css"><script defer src="../motion.js"></script>
 <link rel="stylesheet" href="../group.css"><script defer src="../group.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "RASMY", "alternateName": "رسمي", "url": "https://rasmy.co/", "email": "pola@rasmy.co", "sameAs": ["https://vimeo.com/polarasmy", "https://www.instagram.com/polarasmy/"], "founder": {"@type": "Person", "name": "Pola Rasmy", "alternateName": "Pola Raafat Rasmy Gindy", "jobTitle": "Founder and Director"}}</script>
+<link rel="stylesheet" href="../story.css"><script>(()=>{
+  'use strict';
+  const root=document.documentElement;
+  const quiet=()=>root.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slug(url){
+    const part=new URL(url,location.href).pathname.split('/').pop();
+    return part?.replace(/\.html$/,'')||'index';
+  }
+  function route(start,end){
+    const a=slug(start), b=slug(end), all=[a,b];
+    const detail=all.find(s=>s.startsWith('case-'));
+    const unit=all.find(s=>s.startsWith('unit-'));
+    const film=all.find(s=>s.startsWith('film-'));
+    if(detail&&all.some(s=>s==='projects'||s==='index'))return detail.replace('case-','').replace('king-long','king');
+    if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
+    if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
+    if(film&&all.some(s=>s==='index'||s==='projects'||s==='about'))return film;
+    return '';
+  }
+  function prepare(event,from,to){
+    const vt=event.viewTransition;
+    if(!vt)return;
+    if(quiet()){vt.skipTransition();return}
+    const match=route(from,to);
+    const backwards=window.navigation?.activation?.navigationType==='traverse';
+    if(event.type==='pagereveal'){
+      root.dataset.arrival=backwards?'back':slug(to).startsWith('case-')?'focus':slug(to)==='works'?'shelf':slug(to)==='plan'||slug(to)==='contact'?'brief':'turn';
+    }
+    const enabled=[];
+    if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      const name=node.style.viewTransitionName||node.dataset.shot;
+      if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
+        node.classList.add('on-track');
+        enabled.push(node);
+      }
+    });
+    const clear=()=>{
+      for(const el of enabled)el.classList.remove('on-track');
+      delete root.dataset.arrival;
+    };
+    vt.finished.then(clear,clear);
+  }
+  addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
+  addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
+})();</script><script defer src="../story.js"></script>
+
 </head><body class="inside unit-digital"><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
  <header class="head"><a class="brand" href="index.html" aria-label="رسمي الرئيسية"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"><span class="gr-micro" dir="ltr">GROUP</span></a>
  <nav id="nav" aria-label="القائمة الرئيسية"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a class="navbrief" href="plan.html">ابدأ مشروعك <span class="icon out" aria-hidden="true"></span></a></nav>
@@ -16,17 +61,25 @@
  <a class="ncta" href="plan.html">ابدأ مشروعك <span class="arrow" aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a><button type="button" id="menu" aria-controls="nav" aria-expanded="false">القائمة <i></i></button></div></header><main id="main" tabindex="-1"><article class="ru ru-digital">
           <div class="ru-wrap">
             <div class="ru-path"><a href="group.html">مجموعة رسمي</a></div>
-            <div class="ru-title"><h1>رسمي ديجيتال</h1><p>بنصمّم ونبرمج مواقع وتطبيقات موبايل من الفكرة للنشر. في موقع كينج لونج مصر، خلّينا العميل يقدر يقارن عربيتين على شاشة موبايل.</p></div>
-            <section class="ru-digital-work">
-      <a class="ru-screens" href="case-king-long.html">
-        <img src="../king-site.jpg" width="1440" height="900" fetchpriority="high" alt="الرئيسية لموقع كينج لونج مصر على الكمبيوتر">
-        <img src="../king-compare.jpg" width="390" height="844" alt="مقارنة الموديلات على الموبايل">
-      </a><div class="ru-more"><h2>كينج لونج مصر</h2>
-      <a class="ru-link" href="case-king-long.html">شوف رحلة العميل</a></div></section><section class="ru-index"><h2>من البحث للتواصل</h2><div><div class="ru-line"><h3>فهم قرار الشراء</h3><p>مسؤول الأسطول محتاج يقارن عدد الركاب والمحركات والتجهيزات. رتّبنا الكتالوج على أساس الاختيارات دي.</p></div><div class="ru-line"><h3>التصميم والبرمجة</h3><p>بنجرّب نموذج تفاعلي على الموبايل، وبعدها بنبرمج صفحات الويب وشاشات التطبيق والخدمات الخلفية حسب احتياج المشروع.</p></div><div class="ru-line"><h3>الإطلاق والمتابعة</h3><p>بنختبر السرعة والنماذج والتنقّل على أجهزة فعلية، وبعدها بننشر الموقع أو بنقدّم التطبيق للمتاجر ونتابع الأداء والتحديثات.</p></div></div></section>
-            <section class="ru-ai"><h2>دور الذكاء الاصطناعي</h2><p>الذكاء الاصطناعي يقدر يقترح حالات لاختبار نموذج الحجز، زي انقطاع الشبكة وقت الإرسال. المطوّر بيجرّبها على أجهزة فعلية قبل النشر.</p></section>
+            <div class="ru-title"><h1 style="view-transition-name:unit-digital">رسمي ديجيتال</h1><p>بنصمّم ونبرمج مواقع وتطبيقات موبايل من الفكرة للنشر. في موقع كينج لونج مصر، خلّينا العميل يقدر يقارن عربيتين على شاشة موبايل.</p></div>
+            <section class="ru-digital-work" data-switch>
+      <div class="ru-more"><h2>كينج لونج مصر</h2>
+      <div class="ru-choose" role="group" aria-label="اختار الشاشة" hidden><button type="button" aria-pressed="true">الرئيسية</button><button type="button" aria-pressed="false">مقارنة الموبايل</button></div></div>
+      <div class="ru-screens">
+        <figure data-panel>
+         <a href="../king-site.jpg"><img src="../king-site.jpg" width="1440" height="900" fetchpriority="high" alt="افتح صورة الصفحة الرئيسية كاملة"></a>
+         <figcaption>اختيار الموديل على الكمبيوتر</figcaption>
+        </figure>
+        <figure data-panel>
+         <a href="../king-compare.jpg"><img src="../king-compare.jpg" width="390" height="844" alt="افتح صورة مقارنة الموديلات كاملة"></a>
+         <figcaption>مراجعة عدد الركاب على الموبايل</figcaption>
+        </figure>
+      </div>
+      <div class="ru-more"><a class="ru-link" href="case-king-long.html">شوف رحلة العميل</a></div></section><section class="ru-index"><h2>من البحث للتواصل</h2><div><div class="ru-line"><h3>فهم قرار الشراء</h3><p>مسؤول الأسطول محتاج يقارن عدد الركاب والمحركات والتجهيزات. رتّبنا الكتالوج على أساس الاختيارات دي.</p></div><div class="ru-line"><h3>التصميم والبرمجة</h3><p>بنجرّب نموذج تفاعلي على الموبايل، وبعدها بنبرمج صفحات الويب وشاشات التطبيق والخدمات الخلفية حسب احتياج المشروع.</p></div><div class="ru-line"><h3>الإطلاق والمتابعة</h3><p>بنختبر السرعة والنماذج والتنقّل على أجهزة فعلية، وبعدها بننشر الموقع أو بنقدّم التطبيق للمتاجر ونتابع الأداء والتحديثات.</p></div></div></section>
+            <section class="ru-ai"><div><h2>الحجز اتسجّل؟</h2><p>تخيّل النت قطع بعد ما دوست «احجز». لو دوست تاني هتلاقي حجزين؟ بنستعين بالذكاء الاصطناعي عشان نقترح مواقف زي دي، والمطوّر بيجرّب النتيجة على الموبايل.</p></div></section>
             <div class="ru-exit"><a class="ru-cta" href="contact.html?type=web&amp;ref=unit-digital">ابدأ موقع</a>
                <a class="ru-link" href="contact.html?type=product&amp;ref=unit-digital">ابدأ تطبيق</a>
                <a class="ru-link" href="group.html">كل فرق رسمي</a></div>
           </div></article></main><footer id="contact"><div class="frow"><div><span class="tag">مشروعات جديدة</span><h2><a href="contact.html">اتكلم مع بولا <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
- <div class="fnav"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a href="collections.html">المجموعات</a><a href="unit-products.html">المنتجات</a><a href="services.html">الإنتاج</a><a href="plan.html">خطّط لمشروعك</a><a href="contact.html">طلب مشروع</a><a href="privacy.html">الخصوصية</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a><a hidden rel="nofollow" href="https://rasmy.co/jarvis/">دخول الفريق</a></div></footer></body></html>
+ <div class="fnav"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a href="collections.html">المجموعات</a><a href="unit-products.html">المنتجات</a><a href="services.html">الإنتاج</a><a href="plan.html">خطّط لمشروعك</a><a href="contact.html">طلب مشروع</a><a href="privacy.html">الخصوصية</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

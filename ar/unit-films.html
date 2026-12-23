@@ -2,13 +2,58 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رسمي فيلمز — رسمي</title><meta name="description" content="بنخرج وننتج إعلانات وأفلام للعلامات التجارية وكليبات. شوف إزاي الضوء بيوجّه عينك في مشهدين مختلفين.">
-<link rel="canonical" href="https://rasmy.co/ar/unit-films.html"><link rel="alternate" hreflang="en" href="https://rasmy.co/unit-films.html"><link rel="alternate" hreflang="ar" href="https://rasmy.co/ar/unit-films.html"><link rel="alternate" hreflang="zh-Hans" href="https://rasmy.co/zh/unit-films.html"><link rel="alternate" hreflang="x-default" href="https://rasmy.co/unit-films.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="رسمي فيلمز — RASMY"><meta property="og:description" content="بنخرج وننتج إعلانات وأفلام للعلامات التجارية وكليبات. شوف إزاي الضوء بيوجّه عينك في مشهدين مختلفين."><meta property="og:url" content="https://rasmy.co/ar/unit-films.html"><meta property="og:image" content="https://rasmy.co/morshedy.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rasmy.co/ar/unit-films.html">
+<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="رسمي فيلمز — RASMY"><meta property="og:description" content="بنخرج وننتج إعلانات وأفلام للعلامات التجارية وكليبات. شوف إزاي الضوء بيوجّه عينك في مشهدين مختلفين."><meta property="og:url" content="https://rasmy.co/ar/unit-films.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="../fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../studio.css?v=4"><script defer src="../studio.js?v=4"></script><link rel="stylesheet" href="../units.css">
-<meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css?v=1"><script defer src="../motion.js?v=1"></script>
+<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../units.css"><script defer src="../units.js"></script>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css"><script defer src="../motion.js"></script>
 <link rel="stylesheet" href="../group.css"><script defer src="../group.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "RASMY", "alternateName": "رسمي", "url": "https://rasmy.co/", "email": "pola@rasmy.co", "sameAs": ["https://vimeo.com/polarasmy", "https://www.instagram.com/polarasmy/"], "founder": {"@type": "Person", "name": "Pola Rasmy", "alternateName": "Pola Raafat Rasmy Gindy", "jobTitle": "Founder and Director"}}</script>
+<link rel="stylesheet" href="../story.css"><script>(()=>{
+  'use strict';
+  const root=document.documentElement;
+  const quiet=()=>root.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slug(url){
+    const part=new URL(url,location.href).pathname.split('/').pop();
+    return part?.replace(/\.html$/,'')||'index';
+  }
+  function route(start,end){
+    const a=slug(start), b=slug(end), all=[a,b];
+    const detail=all.find(s=>s.startsWith('case-'));
+    const unit=all.find(s=>s.startsWith('unit-'));
+    const film=all.find(s=>s.startsWith('film-'));
+    if(detail&&all.some(s=>s==='projects'||s==='index'))return detail.replace('case-','').replace('king-long','king');
+    if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
+    if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
+    if(film&&all.some(s=>s==='index'||s==='projects'||s==='about'))return film;
+    return '';
+  }
+  function prepare(event,from,to){
+    const vt=event.viewTransition;
+    if(!vt)return;
+    if(quiet()){vt.skipTransition();return}
+    const match=route(from,to);
+    const backwards=window.navigation?.activation?.navigationType==='traverse';
+    if(event.type==='pagereveal'){
+      root.dataset.arrival=backwards?'back':slug(to).startsWith('case-')?'focus':slug(to)==='works'?'shelf':slug(to)==='plan'||slug(to)==='contact'?'brief':'turn';
+    }
+    const enabled=[];
+    if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      const name=node.style.viewTransitionName||node.dataset.shot;
+      if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
+        node.classList.add('on-track');
+        enabled.push(node);
+      }
+    });
+    const clear=()=>{
+      for(const el of enabled)el.classList.remove('on-track');
+      delete root.dataset.arrival;
+    };
+    vt.finished.then(clear,clear);
+  }
+  addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
+  addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
+})();</script><script defer src="../story.js"></script>
+
 </head><body class="inside unit-films"><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
  <header class="head"><a class="brand" href="index.html" aria-label="رسمي الرئيسية"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"><span class="gr-micro" dir="ltr">GROUP</span></a>
  <nav id="nav" aria-label="القائمة الرئيسية"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a class="navbrief" href="plan.html">ابدأ مشروعك <span class="icon out" aria-hidden="true"></span></a></nav>
@@ -16,18 +61,26 @@
  <a class="ncta" href="plan.html">ابدأ مشروعك <span class="arrow" aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a><button type="button" id="menu" aria-controls="nav" aria-expanded="false">القائمة <i></i></button></div></header><main id="main" tabindex="-1"><article class="ru ru-films">
           <div class="ru-wrap">
             <div class="ru-path"><a href="group.html">مجموعة رسمي</a></div>
-            <div class="ru-title"><h1>رسمي فيلمز</h1><p>بنخرج وننتج إعلانات وأفلام للعلامات التجارية وكليبات. شوف إزاي الضوء بيوجّه عينك في مشهدين مختلفين.</p></div>
+            <div class="ru-title"><h1 style="view-transition-name:unit-films">رسمي فيلمز</h1><p>بنخرج وننتج إعلانات وأفلام للعلامات التجارية وكليبات. شوف إزاي الضوء بيوجّه عينك في مشهدين مختلفين.</p></div>
             <div class="ru-pair"><a class="ru-shot" href="case-haval.html">
         <div class="ru-film"><video class="gr-loop" muted playsinline loop preload="none" poster="../blue.jpg" data-file="../haval.mp4" aria-hidden="true"></video></div><h2>HAVAL Jolion Pro</h2><p>نور الفانوس بيملا الكادر قبل ما نقطع للمراية الجانبية.</p>
         <span class="ru-link">شوف تفاصيل المشروع</span></a><a class="ru-shot" href="case-morshedy.html">
         <div class="ru-film"><video class="gr-loop" muted playsinline loop preload="none" poster="../morshedy.webp" data-file="../morshedy.mp4" aria-hidden="true"></video></div><h2>مجموعة المرشدي</h2><p>نفس الضوء هنا بياخد عينك على امتداد الواجهة بالليل.</p>
-        <span class="ru-link">شوف تفاصيل المشروع</span></a></div><div class="ru-more">
+        <span class="ru-link">شوف تفاصيل المشروع</span></a></div>
+        <p class="ru-attribution">الفيلمين من تصوير ومونتاج بولا رسمي، بتكليف من شركات تانية.</p>
+        <div class="ru-more">
         <a class="ru-link" href="works.html">تصفّح كل الأفلام</a>
         <a class="ru-link" href="production.html">الإنتاج في مصر والصين</a></div><section class="ru-index"><h2>من الفكرة للشاشة</h2><div><div class="ru-line"><h3>المعالجة</h3><p>بنختار الصورة اللي هتوصّل الفكرة، ومنها بنحدّد الإيقاع والمواقع وقائمة اللقطات.</p></div><div class="ru-line"><h3>التصوير</h3><p>بنجهّز فريق التصوير والكاست والإضاءة، وبنحسب كادر الشاشة الكبيرة وكادر الموبايل من وقت التصوير.</p></div><div class="ru-line"><h3>ما بعد التصوير</h3><p>بنشتغل على المونتاج والألوان ومكساج الصوت، وبنسلّم نسخ بمدة ومقاس كل منصة.</p></div></div></section>
-            <section class="ru-ai"><h2>دور الذكاء الاصطناعي</h2><p>الذكاء الاصطناعي يقدر يرتّب اللقطات حسب الحركة. المونتير بيراجع المادة الأصلية ويختار لحظة القطع بنفسه.</p></section>
+            <section class="ru-ai"><div><h2>نقطع فين؟</h2><p>جرّبنا نركّب لقطتين من الفيلمين. الفانوس بيملا الكادر، وفجأة تلاقي نفسك في الحفلة. الكشّاف في نفس مكان الفانوس، فعينك ما بتتحركش.</p></div><figure class="ru-splice">
+                <video playsinline muted preload="none" data-file="../match.mp4" poster="../beam.jpg" aria-hidden="true"></video>
+                <button type="button" aria-pressed="false" hidden>
+                  <span>شغّل النقلة</span>
+                  <span hidden>وقّف</span>
+                  <small dir="ltr">00:03</small>
+                </button></figure></section>
             <div class="ru-exit"><a class="ru-cta" href="contact.html?type=film&amp;ref=unit-films">حضّر لفيلمك</a>
                
                <a class="ru-link" href="group.html">كل فرق رسمي</a></div>
           </div></article></main><footer id="contact"><div class="frow"><div><span class="tag">مشروعات جديدة</span><h2><a href="contact.html">اتكلم مع بولا <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
- <div class="fnav"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a href="collections.html">المجموعات</a><a href="unit-products.html">المنتجات</a><a href="services.html">الإنتاج</a><a href="plan.html">خطّط لمشروعك</a><a href="contact.html">طلب مشروع</a><a href="privacy.html">الخصوصية</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a><a hidden rel="nofollow" href="https://rasmy.co/jarvis/">دخول الفريق</a></div></footer></body></html>
+ <div class="fnav"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a href="collections.html">المجموعات</a><a href="unit-products.html">المنتجات</a><a href="services.html">الإنتاج</a><a href="plan.html">خطّط لمشروعك</a><a href="contact.html">طلب مشروع</a><a href="privacy.html">الخصوصية</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

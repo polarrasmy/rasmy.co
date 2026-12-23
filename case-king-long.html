@@ -2,13 +2,58 @@
 <html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>King Long Egypt — RASMY</title><meta name="description" content="We designed and built King Long Egypt’s website in Arabic, English and Chinese. We also manage the brand’s social channels and content calendar.">
-<link rel="canonical" href="https://rasmy.co/case-king-long.html"><link rel="alternate" hreflang="en" href="https://rasmy.co/case-king-long.html"><link rel="alternate" hreflang="ar" href="https://rasmy.co/ar/case-king-long.html"><link rel="alternate" hreflang="zh-Hans" href="https://rasmy.co/zh/case-king-long.html"><link rel="alternate" hreflang="x-default" href="https://rasmy.co/case-king-long.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="King Long Egypt — RASMY"><meta property="og:description" content="We designed and built King Long Egypt’s website in Arabic, English and Chinese. We also manage the brand’s social channels and content calendar."><meta property="og:url" content="https://rasmy.co/case-king-long.html"><meta property="og:image" content="https://rasmy.co/king-site.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rasmy.co/case-king-long.html">
+<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="King Long Egypt — RASMY"><meta property="og:description" content="We designed and built King Long Egypt’s website in Arabic, English and Chinese. We also manage the brand’s social channels and content calendar."><meta property="og:url" content="https://rasmy.co/case-king-long.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="studio.css?v=4"><script defer src="studio.js?v=4"></script><link rel="stylesheet" href="king.css">
-<meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="motion.css?v=1"><script defer src="motion.js?v=1"></script>
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="king.css">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script>
 <link rel="stylesheet" href="group.css"><script defer src="group.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "RASMY", "alternateName": "رسمي", "url": "https://rasmy.co/", "email": "pola@rasmy.co", "sameAs": ["https://vimeo.com/polarasmy", "https://www.instagram.com/polarasmy/"], "founder": {"@type": "Person", "name": "Pola Rasmy", "alternateName": "Pola Raafat Rasmy Gindy", "jobTitle": "Founder and Director"}}</script>
+<link rel="stylesheet" href="story.css"><script>(()=>{
+  'use strict';
+  const root=document.documentElement;
+  const quiet=()=>root.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slug(url){
+    const part=new URL(url,location.href).pathname.split('/').pop();
+    return part?.replace(/\.html$/,'')||'index';
+  }
+  function route(start,end){
+    const a=slug(start), b=slug(end), all=[a,b];
+    const detail=all.find(s=>s.startsWith('case-'));
+    const unit=all.find(s=>s.startsWith('unit-'));
+    const film=all.find(s=>s.startsWith('film-'));
+    if(detail&&all.some(s=>s==='projects'||s==='index'))return detail.replace('case-','').replace('king-long','king');
+    if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
+    if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
+    if(film&&all.some(s=>s==='index'||s==='projects'||s==='about'))return film;
+    return '';
+  }
+  function prepare(event,from,to){
+    const vt=event.viewTransition;
+    if(!vt)return;
+    if(quiet()){vt.skipTransition();return}
+    const match=route(from,to);
+    const backwards=window.navigation?.activation?.navigationType==='traverse';
+    if(event.type==='pagereveal'){
+      root.dataset.arrival=backwards?'back':slug(to).startsWith('case-')?'focus':slug(to)==='works'?'shelf':slug(to)==='plan'||slug(to)==='contact'?'brief':'turn';
+    }
+    const enabled=[];
+    if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      const name=node.style.viewTransitionName||node.dataset.shot;
+      if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
+        node.classList.add('on-track');
+        enabled.push(node);
+      }
+    });
+    const clear=()=>{
+      for(const el of enabled)el.classList.remove('on-track');
+      delete root.dataset.arrival;
+    };
+    vt.finished.then(clear,clear);
+  }
+  addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
+  addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
+})();</script><script defer src="story.js"></script>
+
 </head><body class="inside case-king-long"><a class="skip" href="#main">Skip to content</a>
  <header class="head"><a class="brand" href="index.html" aria-label="RASMY home"><img class="logo" src="RASMY.svg" alt="RASMY"><span class="gr-micro" dir="ltr">GROUP</span></a>
  <nav id="nav" aria-label="Main navigation"><a href="projects.html">Work</a><a href="group.html">Teams</a><a href="works.html">Films</a><a href="about.html">About</a><a class="navbrief" href="plan.html">Start a project <span class="icon out" aria-hidden="true"></span></a></nav>
@@ -16,88 +61,99 @@
  <a class="ncta" href="plan.html">Start a project <span class="arrow" aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a><button type="button" id="menu" aria-controls="nav" aria-expanded="false">Menu <i></i></button></div></header><main id="main" tabindex="-1">
     <article class="kg">
       <header class="kg-head">
-        <div>
-          <span class="kg-kicker">Case study  /  Web & social</span>
-          <h1>King Long Egypt</h1>
-        </div>
-        <p>From the first post to a WhatsApp quote request.</p>
-      </header>
-
-      <figure class="kg-reel">
-        <div class="kg-frame"><video class="gr-loop" muted playsinline loop preload="none" poster="king-site.jpg" data-file="king.mp4"></video></div>
-        <figcaption>Studio lighting study · AI-generated video</figcaption>
-      </figure>
-
-      <section class="kg-site">
-        <div class="kg-copy">
-          <span class="kg-kicker">01  /  The website</span>
-          <h2>One showroom in three languages.</h2>
+        <div class="kg-intro">
+          <a class="kg-back" href="projects.html"><span class="icon left" aria-hidden="true"></span> All projects</a>
+          <h1 data-shot="king-title">King Long Egypt</h1>
+          <p class="kg-question">Does 15 include the driver?</p>
           <p>We designed and built King Long Egypt’s website in Arabic, English and Chinese. We also manage the brand’s social channels and content calendar.</p>
-          <p>Buyers can change the lighting, inspect the cabin and download a brochure in their language. When they ask for a quote on WhatsApp, the message already names the variant they chose.</p>
         </div>
-        <figure>
+        <figure class="kg-cover" data-shot="king-cover">
           <a class="kg-screen" href="king-site.jpg" target="_blank" rel="noopener">
-            <img src="king-site.jpg" alt="Arabic desktop homepage for the Kingo 16" width="1440" height="900" loading="lazy" decoding="async">
-            <span>Enlarge homepage <b aria-hidden="true">＋</b></span>
+            <img src="king-site.jpg" alt="Arabic desktop homepage for the Kingo 16" width="1440" height="900" fetchpriority="high" decoding="async">
+            <span>Enlarge homepage<b aria-hidden="true">＋</b></span>
           </a>
         </figure>
-      </section>
+        <nav class="kg-route" aria-label="In this project"><a href="#seats">The seat count</a><a href="#comparison">The website</a><a href="#calendar">The campaign idea</a></nav>
+      </header>
 
-      <section class="kg-compare">
-        <div class="kg-demo">
-          <span class="kg-kicker">02  /  Model comparison</span>
-          <h2>Does 15 include the driver?</h2>
-          <p>If 15 employees share a ride, one seat changes the whole booking. We put total seats and passenger capacity on separate lines in the comparison table.</p>
+      <section class="kg-compare" id="seats">
+        <div class="kg-copy">
+          <span class="kg-kicker">01  /  A shift of 15</span>
+          <h2>Can everyone get to work in one van?</h2>
+          <p>Imagine you’re booking a ride for 15 employees and a driver. The King Long 15 sounds like an exact fit. Try switching models and watch what happens to the last seat.</p>
+        </div>
+        <div class="kg-ticket">
           <fieldset>
-            <legend>Choose a model to count passengers</legend>
-            <input id="kg-15" name="kg-model" type="radio" checked>
-            <label for="kg-15">King Long 15<span class="kg-sr">14 passengers and a driver</span></label>
-            <input id="kg-16" name="kg-model" type="radio">
-            <label for="kg-16">Kingo 16<span class="kg-sr">16 passengers and a driver</span></label>
+            <legend>Choose a model</legend>
+            <input type="radio" name="kg-model" id="kg-15" value="15" checked>
+        <label for="kg-15"><bdi>King Long 15</bdi><span class="kg-sr">. 14 passengers and a driver. One employee needs another ride.</span></label><input type="radio" name="kg-model" id="kg-16" value="16">
+        <label for="kg-16"><bdi>Kingo 16</bdi><span class="kg-sr">. 16 passengers and a driver. One seat left.</span></label>
             <div class="kg-count" aria-hidden="true">
-              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="kg-driver"></i></div>
-              <span class="kg-short">14 passengers</span>
-              <span class="kg-long">16 passengers</span>
-              <span class="kg-plus">+ 1 driver</span>
+              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="kg-sum">
+                <span class="kg-short">14 passengers</span>
+                <span class="kg-long">16 passengers</span>
+                <span class="kg-plus">+ 1 driver</span>
+              </div>
+              <strong class="kg-short">One person left behind.</strong>
+              <strong class="kg-long">One seat to spare.</strong>
             </div>
           </fieldset>
         </div>
+      </section>
+
+      <section class="kg-site" id="comparison">
+        <div class="kg-copy">
+          <span class="kg-kicker">02  /  The comparison table</span>
+          <h2>The answer takes two rows.</h2>
+          <p>The King Long 15 has 15 seats in total. The Kingo 16 carries 16 passengers plus the driver. So we gave each figure its own row on the site.</p>
+          <ol>
+            <li>Total seats, including the driver</li>
+            <li>Passenger seats, excluding the driver</li>
+          </ol>
+          <p>Once a buyer picks a variant, the site puts its name into the WhatsApp quote request. The sales team can pick up where the buyer left off.</p>
+        </div>
         <figure class="kg-phone">
           <a href="king-compare.jpg" target="_blank" rel="noopener">
-            <img src="king-compare.jpg" alt="Mobile comparison of King Long 15 and Kingo 16, showing seating and passenger counts separately" width="390" height="844" loading="lazy" decoding="async">
+            <img src="king-compare.jpg" alt="The mobile comparison table shows 15 total and 14 passenger seats for the King Long 15, 17 total and 16 passenger seats for the Kingo 16" width="390" height="844" loading="lazy" decoding="async">
+            <span>Enlarge mobile comparison<b aria-hidden="true">＋</b></span>
           </a>
-          <figcaption>Mobile comparison · Open full size</figcaption>
         </figure>
       </section>
 
-      <section class="kg-social">
+      <section class="kg-social" id="calendar">
         <div class="kg-brief">
           <div>
             <span class="kg-kicker">03  /  Social media</span>
-            <h2>One question, a week of stories.</h2>
+            <h2>What if we filmed that last seat?</h2>
           </div>
-          <p>Here’s a sample week for the content calendar we manage. Each format tackles a different part of the seating question. These are proposed posts.</p>
+          <p>The comparison table gives a fleet manager the numbers. On social, the same decision can play out over a week. Here are three proposed posts.</p>
         </div>
         <div class="kg-week"><details name="kg-week" open>
         <summary><span class="kg-day">Sunday</span><span class="kg-format">Short film</span>
-        <strong>Does that include the driver?</strong><i aria-hidden="true"></i></summary>
-        <p>Count the empty seats as the team boards. Hold on the last one, then cut to the driver turning the key.</p></details><details name="kg-week">
+        <strong>Does 15 include the driver?</strong><i aria-hidden="true"></i></summary>
+        <p>We count the seats as the team boards. When the last one fills up, we cut to the driver turning the key. A wide shot reveals one person still waiting outside.</p></details><details name="kg-week">
         <summary><span class="kg-day">Tuesday</span><span class="kg-format">Carousel</span>
-        <strong>Fifteen people on one shift.</strong><i aria-hidden="true"></i></summary>
-        <p>Show the same team beside each model. One person still needs a lift in the King Long 15. The Kingo 16 has a seat to spare.</p></details><details name="kg-week">
+        <strong>Where does the fifteenth person sit?</strong><i aria-hidden="true"></i></summary>
+        <p>Keep the same 15 people in both pictures. In the first, one person is still outside the King Long 15. Swipe to the Kingo 16 and there’s a seat to spare.</p></details><details name="kg-week">
         <summary><span class="kg-day">Thursday</span><span class="kg-format">Story</span>
-        <strong>How many travel together?</strong><i aria-hidden="true"></i></summary>
-        <p>Ask for a headcount, then link to the staff transport calculator. A fleet buyer can take the vehicle count straight into a quote request.</p></details></div>
+        <strong>How many people travel on your shift?</strong><i aria-hidden="true"></i></summary>
+        <p>Invite the viewer to enter their own headcount in the staff transport calculator. A fleet manager can take that calculation into a quote request.</p></details></div>
       </section>
 
+      <figure class="kg-reel">
+        <div class="kg-frame"><video class="gr-loop" muted playsinline loop preload="none" poster="king-light.jpg" data-file="king.mp4" aria-hidden="true"></video></div>
+        <figcaption>Lighting study for King Long. AI-generated footage.</figcaption>
+      </figure>
+
       <nav class="kg-end" aria-label="Project links">
-        <a class="kg-cta" href="contact.html?type=web&amp;ref=king">Plan your website</a>
+        <a class="kg-cta" href="contact.html?type=web&amp;needs=web,social&amp;ref=king">Plan your site and social</a>
         <a class="kg-next" href="case-haval.html">
-          <img src="haval-card.webp" alt="" loading="lazy" decoding="async">
-          <span><small>Next case study</small><strong dir="ltr">HAVAL</strong></span>
+          <img src="blue.jpg" alt="" loading="lazy" decoding="async">
+          <span><small>Next case study</small><strong dir="ltr">HAVAL Jolion Pro</strong></span>
           <span class="icon right" aria-hidden="true"></span>
         </a>
       </nav>
     </article></main><footer id="contact"><div class="frow"><div><span class="tag">NEW PROJECTS</span><h2><a href="contact.html">Talk to Pola <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
- <div class="fnav"><a href="projects.html">Work</a><a href="group.html">Teams</a><a href="works.html">Films</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="unit-products.html">Products</a><a href="services.html">Production</a><a href="plan.html">Plan a project</a><a href="contact.html">Project brief</a><a href="privacy.html">Privacy</a></div><div class="bottom"><a href="index.html"><img class="logo" src="RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a><a hidden rel="nofollow" href="https://rasmy.co/jarvis/">Team login</a></div></footer></body></html>
+ <div class="fnav"><a href="projects.html">Work</a><a href="group.html">Teams</a><a href="works.html">Films</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="unit-products.html">Products</a><a href="services.html">Production</a><a href="plan.html">Plan a project</a><a href="contact.html">Project brief</a><a href="privacy.html">Privacy</a></div><div class="bottom"><a href="index.html"><img class="logo" src="RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

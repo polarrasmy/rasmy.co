@@ -170,13 +170,6 @@ nav{gap:clamp(20px,2.2vw,48px)}
 body .arrive{opacity:0;transform:translateY(22px);transition:opacity .7s var(--curve) var(--delay),transform .86s var(--curve) var(--delay)}
 body .arrive.risen{opacity:1;transform:none}
 @view-transition{navigation:auto}
-@keyframes fade-away{to{opacity:0;transform:scale(.995)}}
-@keyframes flow-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-::view-transition-old(root){animation:fade-away .24s ease-in both}
-::view-transition-new(root){animation:flow-in .46s var(--curve) .09s both}
-html.depart body{opacity:0;transform:translateY(-5px);transition:opacity .18s ease-in,transform .18s ease-in}
-.feature:first-child .feature-info{animation:flow-in 1s var(--curve)}
-@supports not (view-transition-name: none){main{animation:flow-in .5s var(--curve)}}
 
 .servrows a:hover strong{color:#57585b}
 #nav .navbrief{color:white}
@@ -312,4 +305,5 @@ html:lang(ar){font-family:Inter,"Geeza Pro","Noto Sans Arabic",Tahoma,Arial,sans
 @media(min-width:961px) and (max-width:1060px){.head .logo{width:99px}.head nav{gap:16px}}
 html:lang(ar) .slide-pick{direction:ltr}
 .profile img{max-width:100%}
+
 

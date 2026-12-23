@@ -87,6 +87,10 @@
       link.hash = url.hash;
     });
   }
+  const emptyHeading = $('.none h3'), resetSearch = $('#reset');
+  const noHits = emptyHeading.textContent, resetLabel = resetSearch.textContent;
+  const language = document.documentElement.lang.split('-')[0];
+  let otherHits = 0;
   function filter(update = true) {
     const parts = norm(query.value).split(/\s+/);
     matches = tiles.filter(tile => {
@@ -99,6 +103,13 @@
     matches.forEach((tile,i) => { tile.hidden = preview && i >= 9; });
     $('#found').textContent = matches.length;
     $('.none').hidden = matches.length !== 0;
+    // Keep the search intact when a different category has the requested film.
+    otherHits = !matches.length && genre !== 'all' && norm(query.value)
+      ? tiles.filter(tile => parts.every(w => searchMap.get(tile).includes(w))).length : 0;
+    const emptyText = {ar:'مفيش نتائج في التصنيف ده',zh:'当前分类没有匹配的影片',en:'No matches in this category'};
+    const showMore = {ar:'شوف النتائج في باقي التصنيفات',zh:'查看其他分类的结果',en:'Show matches in other categories'};
+    emptyHeading.textContent = otherHits ? emptyText[language] || emptyText.en : noHits;
+    resetSearch.textContent = otherHits ? (showMore[language] || showMore.en)+' ('+otherHits+')' : resetLabel;
     $('.see-all').hidden = !preview;
     $('.up').hidden = preview || !matches.length;
     lucky.disabled = !matches.length;
@@ -136,8 +147,8 @@
     filter();
   }));
   query.addEventListener('input', () => filter());
-  $('#reset').addEventListener('click', () => {
-    query.value = '';
+  resetSearch.addEventListener('click', () => {
+    if (!otherHits) query.value = '';
     expanded = true;
     genre = 'all';
     filter();
@@ -273,4 +284,3 @@
     programme.scrollIntoView({behavior:'instant'});
   }
 })();
-

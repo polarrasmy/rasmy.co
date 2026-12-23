@@ -2,13 +2,58 @@
 <html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RASMY Labs — RASMY</title><meta name="description" content="AI, 3D and CGI for directors and design teams. We test a shot while there’s still time to change it.">
-<link rel="canonical" href="https://rasmy.co/unit-labs.html"><link rel="alternate" hreflang="en" href="https://rasmy.co/unit-labs.html"><link rel="alternate" hreflang="ar" href="https://rasmy.co/ar/unit-labs.html"><link rel="alternate" hreflang="zh-Hans" href="https://rasmy.co/zh/unit-labs.html"><link rel="alternate" hreflang="x-default" href="https://rasmy.co/unit-labs.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="RASMY Labs — RASMY"><meta property="og:description" content="AI, 3D and CGI for directors and design teams. We test a shot while there’s still time to change it."><meta property="og:url" content="https://rasmy.co/unit-labs.html"><meta property="og:image" content="https://rasmy.co/rasmy-lab-ai-film-001.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rasmy.co/unit-labs.html">
+<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="RASMY Labs — RASMY"><meta property="og:description" content="AI, 3D and CGI for directors and design teams. We test a shot while there’s still time to change it."><meta property="og:url" content="https://rasmy.co/unit-labs.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="studio.css?v=4"><script defer src="studio.js?v=4"></script><link rel="stylesheet" href="units.css">
-<meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="motion.css?v=1"><script defer src="motion.js?v=1"></script>
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="units.css"><script defer src="units.js"></script>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script>
 <link rel="stylesheet" href="group.css"><script defer src="group.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "RASMY", "alternateName": "رسمي", "url": "https://rasmy.co/", "email": "pola@rasmy.co", "sameAs": ["https://vimeo.com/polarasmy", "https://www.instagram.com/polarasmy/"], "founder": {"@type": "Person", "name": "Pola Rasmy", "alternateName": "Pola Raafat Rasmy Gindy", "jobTitle": "Founder and Director"}}</script>
+<link rel="stylesheet" href="story.css"><script>(()=>{
+  'use strict';
+  const root=document.documentElement;
+  const quiet=()=>root.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slug(url){
+    const part=new URL(url,location.href).pathname.split('/').pop();
+    return part?.replace(/\.html$/,'')||'index';
+  }
+  function route(start,end){
+    const a=slug(start), b=slug(end), all=[a,b];
+    const detail=all.find(s=>s.startsWith('case-'));
+    const unit=all.find(s=>s.startsWith('unit-'));
+    const film=all.find(s=>s.startsWith('film-'));
+    if(detail&&all.some(s=>s==='projects'||s==='index'))return detail.replace('case-','').replace('king-long','king');
+    if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
+    if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
+    if(film&&all.some(s=>s==='index'||s==='projects'||s==='about'))return film;
+    return '';
+  }
+  function prepare(event,from,to){
+    const vt=event.viewTransition;
+    if(!vt)return;
+    if(quiet()){vt.skipTransition();return}
+    const match=route(from,to);
+    const backwards=window.navigation?.activation?.navigationType==='traverse';
+    if(event.type==='pagereveal'){
+      root.dataset.arrival=backwards?'back':slug(to).startsWith('case-')?'focus':slug(to)==='works'?'shelf':slug(to)==='plan'||slug(to)==='contact'?'brief':'turn';
+    }
+    const enabled=[];
+    if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      const name=node.style.viewTransitionName||node.dataset.shot;
+      if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
+        node.classList.add('on-track');
+        enabled.push(node);
+      }
+    });
+    const clear=()=>{
+      for(const el of enabled)el.classList.remove('on-track');
+      delete root.dataset.arrival;
+    };
+    vt.finished.then(clear,clear);
+  }
+  addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
+  addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
+})();</script><script defer src="story.js"></script>
+
 </head><body class="inside unit-labs"><a class="skip" href="#main">Skip to content</a>
  <header class="head"><a class="brand" href="index.html" aria-label="RASMY home"><img class="logo" src="RASMY.svg" alt="RASMY"><span class="gr-micro" dir="ltr">GROUP</span></a>
  <nav id="nav" aria-label="Main navigation"><a href="projects.html">Work</a><a href="group.html">Teams</a><a href="works.html">Films</a><a href="about.html">About</a><a class="navbrief" href="plan.html">Start a project <span class="icon out" aria-hidden="true"></span></a></nav>
@@ -16,17 +61,19 @@
  <a class="ncta" href="plan.html">Start a project <span class="arrow" aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a><button type="button" id="menu" aria-controls="nav" aria-expanded="false">Menu <i></i></button></div></header><main id="main" tabindex="-1"><article class="ru ru-labs">
           <div class="ru-wrap">
             <div class="ru-path"><a href="group.html">RASMY Group</a></div>
-            <div class="ru-title"><h1>RASMY Labs</h1><p>AI, 3D and CGI for directors and design teams. We test a shot while there’s still time to change it.</p></div>
-            <section class="ru-concept">
-      <a class="ru-pan" href="lab.html"><img src="rasmy-lab-ai-film-001.webp" width="1586" height="992" fetchpriority="high"
-         alt="A silver car between the pyramids and the Shanghai skyline at dusk"></a>
-      <div class="ru-more"><div><div class="ru-kicker">Independent AI concept study</div>
-        <h2>Cairo × Shanghai 2050</h2></div>
+            <div class="ru-title"><h1 style="view-transition-name:unit-labs">RASMY Labs</h1><p>AI, 3D and CGI for directors and design teams. We test a shot while there’s still time to change it.</p></div>
+            <section class="ru-concept" data-switch>
+      <div class="ru-more"><h2>Cairo × Shanghai 2050</h2>
+       <div class="ru-choose" role="group" aria-label="Examine the image" hidden><button type="button" aria-pressed="true">Wide</button><button type="button" aria-pressed="false">Tyres</button><button type="button" aria-pressed="false">Reflections</button></div>
+      </div>
+      <div class="ru-pan"><img src="rasmy-lab-ai-film-001.webp" width="1586" height="992" fetchpriority="high"
+         alt="A silver car between the pyramids and the Shanghai skyline at dusk"></div>
+      <div class="ru-more"><div class="ru-kicker">Independent AI concept study</div>
         <a class="ru-link" href="lab.html">Inside the experiment</a></div></section><section class="ru-index"><h2>Before the shoot</h2><div><div class="ru-line"><h3>AI concepts</h3><p>What if two skylines shared a river? We test atmosphere and framing with approved references and label generated imagery.</p></div><div class="ru-line"><h3>3D previsualisation</h3><p>We block out the set and rehearse the lens, camera height and path before committing to a build.</p></div><div class="ru-line"><h3>CGI & compositing</h3><p>A test frame lets us check shadows, reflections and scale where a rendered object meets a filmed location.</p></div></div></section>
-            <section class="ru-ai"><h2>AI in the team</h2><p>AI can sketch variations in the light. The director chooses a frame, then a 3D artist checks whether the shadows and reflections agree.</p></section>
+            <section class="ru-ai"><div><h2>Look under the tyres</h2><p>A car can look convincing until you look at the ground. On an AI lighting test, we check where the tyre meets the road and whether the reflection on the door agrees with the shadow.</p></div></section>
             <div class="ru-exit"><a class="ru-cta" href="contact.html?type=ailab&amp;ref=unit-labs">Test a visual idea</a>
                
                <a class="ru-link" href="group.html">All teams</a></div>
           </div></article></main><footer id="contact"><div class="frow"><div><span class="tag">NEW PROJECTS</span><h2><a href="contact.html">Talk to Pola <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
- <div class="fnav"><a href="projects.html">Work</a><a href="group.html">Teams</a><a href="works.html">Films</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="unit-products.html">Products</a><a href="services.html">Production</a><a href="plan.html">Plan a project</a><a href="contact.html">Project brief</a><a href="privacy.html">Privacy</a></div><div class="bottom"><a href="index.html"><img class="logo" src="RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a><a hidden rel="nofollow" href="https://rasmy.co/jarvis/">Team login</a></div></footer></body></html>
+ <div class="fnav"><a href="projects.html">Work</a><a href="group.html">Teams</a><a href="works.html">Films</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="unit-products.html">Products</a><a href="services.html">Production</a><a href="plan.html">Plan a project</a><a href="contact.html">Project brief</a><a href="privacy.html">Privacy</a></div><div class="bottom"><a href="index.html"><img class="logo" src="RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

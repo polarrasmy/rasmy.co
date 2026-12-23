@@ -1,14 +1,59 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>كينج لونج مصر — رسمي</title><meta name="description" content="صمّمنا وطوّرنا موقع كينج لونج مصر بالعربي والإنجليزي والصيني، وبندير حسابات السوشيال ميديا وبنخطط للمحتوى.">
-<link rel="canonical" href="https://rasmy.co/ar/case-king-long.html"><link rel="alternate" hreflang="en" href="https://rasmy.co/case-king-long.html"><link rel="alternate" hreflang="ar" href="https://rasmy.co/ar/case-king-long.html"><link rel="alternate" hreflang="zh-Hans" href="https://rasmy.co/zh/case-king-long.html"><link rel="alternate" hreflang="x-default" href="https://rasmy.co/case-king-long.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="كينج لونج مصر — RASMY"><meta property="og:description" content="صمّمنا وطوّرنا موقع كينج لونج مصر بالعربي والإنجليزي والصيني، وبندير حسابات السوشيال ميديا وبنخطط للمحتوى."><meta property="og:url" content="https://rasmy.co/ar/case-king-long.html"><meta property="og:image" content="https://rasmy.co/king-site.jpg"><meta name="twitter:card" content="summary_large_image">
+<title>كينج لونج مصر — رسمي</title><meta name="description" content="صمّمنا وبرمجنا موقع كينج لونج مصر بالعربي والإنجليزي والصيني. وبندير حسابات السوشيال ميديا وبنخطّط للمحتوى.">
+<link rel="canonical" href="https://rasmy.co/ar/case-king-long.html">
+<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="كينج لونج مصر — RASMY"><meta property="og:description" content="صمّمنا وبرمجنا موقع كينج لونج مصر بالعربي والإنجليزي والصيني. وبندير حسابات السوشيال ميديا وبنخطّط للمحتوى."><meta property="og:url" content="https://rasmy.co/ar/case-king-long.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="../fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../studio.css?v=4"><script defer src="../studio.js?v=4"></script><link rel="stylesheet" href="../king.css">
-<meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css?v=1"><script defer src="../motion.js?v=1"></script>
+<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../king.css">
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css"><script defer src="../motion.js"></script>
 <link rel="stylesheet" href="../group.css"><script defer src="../group.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "RASMY", "alternateName": "رسمي", "url": "https://rasmy.co/", "email": "pola@rasmy.co", "sameAs": ["https://vimeo.com/polarasmy", "https://www.instagram.com/polarasmy/"], "founder": {"@type": "Person", "name": "Pola Rasmy", "alternateName": "Pola Raafat Rasmy Gindy", "jobTitle": "Founder and Director"}}</script>
+<link rel="stylesheet" href="../story.css"><script>(()=>{
+  'use strict';
+  const root=document.documentElement;
+  const quiet=()=>root.classList.contains('no-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function slug(url){
+    const part=new URL(url,location.href).pathname.split('/').pop();
+    return part?.replace(/\.html$/,'')||'index';
+  }
+  function route(start,end){
+    const a=slug(start), b=slug(end), all=[a,b];
+    const detail=all.find(s=>s.startsWith('case-'));
+    const unit=all.find(s=>s.startsWith('unit-'));
+    const film=all.find(s=>s.startsWith('film-'));
+    if(detail&&all.some(s=>s==='projects'||s==='index'))return detail.replace('case-','').replace('king-long','king');
+    if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
+    if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
+    if(film&&all.some(s=>s==='index'||s==='projects'||s==='about'))return film;
+    return '';
+  }
+  function prepare(event,from,to){
+    const vt=event.viewTransition;
+    if(!vt)return;
+    if(quiet()){vt.skipTransition();return}
+    const match=route(from,to);
+    const backwards=window.navigation?.activation?.navigationType==='traverse';
+    if(event.type==='pagereveal'){
+      root.dataset.arrival=backwards?'back':slug(to).startsWith('case-')?'focus':slug(to)==='works'?'shelf':slug(to)==='plan'||slug(to)==='contact'?'brief':'turn';
+    }
+    const enabled=[];
+    if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      const name=node.style.viewTransitionName||node.dataset.shot;
+      if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
+        node.classList.add('on-track');
+        enabled.push(node);
+      }
+    });
+    const clear=()=>{
+      for(const el of enabled)el.classList.remove('on-track');
+      delete root.dataset.arrival;
+    };
+    vt.finished.then(clear,clear);
+  }
+  addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
+  addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
+})();</script><script defer src="../story.js"></script>
+
 </head><body class="inside case-king-long"><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
  <header class="head"><a class="brand" href="index.html" aria-label="رسمي الرئيسية"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"><span class="gr-micro" dir="ltr">GROUP</span></a>
  <nav id="nav" aria-label="القائمة الرئيسية"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a class="navbrief" href="plan.html">ابدأ مشروعك <span class="icon out" aria-hidden="true"></span></a></nav>
@@ -16,88 +61,99 @@
  <a class="ncta" href="plan.html">ابدأ مشروعك <span class="arrow" aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a><button type="button" id="menu" aria-controls="nav" aria-expanded="false">القائمة <i></i></button></div></header><main id="main" tabindex="-1">
     <article class="kg">
       <header class="kg-head">
-        <div>
-          <span class="kg-kicker">دراسة حالة  /  مواقع وسوشيال ميديا</span>
-          <h1>كينج لونج مصر</h1>
+        <div class="kg-intro">
+          <a class="kg-back" href="projects.html"><span class="icon right" aria-hidden="true"></span> كل المشاريع</a>
+          <h1 data-shot="king-title">كينج لونج مصر</h1>
+          <p class="kg-question">الـ١٥ دول بالسواق؟</p>
+          <p>صمّمنا وبرمجنا موقع كينج لونج مصر بالعربي والإنجليزي والصيني. وبندير حسابات السوشيال ميديا وبنخطّط للمحتوى.</p>
         </div>
-        <p>من أول بوست لحد طلب عرض سعر على واتساب.</p>
-      </header>
-
-      <figure class="kg-reel">
-        <div class="kg-frame"><video class="gr-loop" muted playsinline loop preload="none" poster="../king-site.jpg" data-file="../king.mp4"></video></div>
-        <figcaption>تجربة إضاءة استوديو · فيديو مولّد بالذكاء الاصطناعي</figcaption>
-      </figure>
-
-      <section class="kg-site">
-        <div class="kg-copy">
-          <span class="kg-kicker">٠١  /  الموقع</span>
-          <h2>معرض واحد بثلاث لغات.</h2>
-          <p>صمّمنا وطوّرنا موقع كينج لونج مصر بالعربي والإنجليزي والصيني، وبندير حسابات السوشيال ميديا وبنخطط للمحتوى.</p>
-          <p>العميل يقدر يغيّر الإضاءة ويشوف العربية من جوّه وينزّل البروشور بلغته. ولما يطلب عرض سعر على واتساب، بيلاقي النسخة اللي اختارها مكتوبة في الرسالة.</p>
-        </div>
-        <figure>
+        <figure class="kg-cover" data-shot="king-cover">
           <a class="kg-screen" href="../king-site.jpg" target="_blank" rel="noopener">
-            <img src="../king-site.jpg" alt="الصفحة الرئيسية بالعربي على الكمبيوتر وفيها كينجو ١٦" width="1440" height="900" loading="lazy" decoding="async">
-            <span>كبّر صورة الرئيسية <b aria-hidden="true">＋</b></span>
+            <img src="../king-site.jpg" alt="الصفحة الرئيسية بالعربي على الكمبيوتر وفيها كينجو ١٦" width="1440" height="900" fetchpriority="high" decoding="async">
+            <span>كبّر صورة الموقع<b aria-hidden="true">＋</b></span>
           </a>
         </figure>
-      </section>
+        <nav class="kg-route" aria-label="محطات المشروع"><a href="#seats">عدد الركاب</a><a href="#comparison">الموقع</a><a href="#calendar">فكرة الحملة</a></nav>
+      </header>
 
-      <section class="kg-compare">
-        <div class="kg-demo">
-          <span class="kg-kicker">٠٢  /  مقارنة الموديلات</span>
-          <h2>الـ١٥ دول بالسواق؟</h2>
-          <p>لو عندك ١٥ موظف في وردية واحدة، كرسي واحد يغيّر اختيار العربية. عشان كده فصلنا في جدول المقارنة بين عدد الكراسي كلها وعدد الركاب من غير السواق.</p>
+      <section class="kg-compare" id="seats">
+        <div class="kg-copy">
+          <span class="kg-kicker">٠١  /  وردية من ١٥ موظف</span>
+          <h2>ينفع كلهم يروحوا الشغل بعربية واحدة؟</h2>
+          <p>تخيّل إنك بتحجز عربية لـ١٥ موظف ومعاهم سواق. من اسم الموديل، كينج لونج ١٥ شكلها مناسبة بالظبط. جرّب تبدّل الموديل وشوف آخر واحد هيركب ولا لأ.</p>
+        </div>
+        <div class="kg-ticket">
           <fieldset>
-            <legend>اختار موديل وشوف عدد الركاب</legend>
-            <input id="kg-15" name="kg-model" type="radio" checked>
-            <label for="kg-15">كينج لونج ١٥<span class="kg-sr">١٤ راكب وسواق</span></label>
-            <input id="kg-16" name="kg-model" type="radio">
-            <label for="kg-16">كينجو ١٦<span class="kg-sr">١٦ راكب وسواق</span></label>
+            <legend>اختار الموديل</legend>
+            <input type="radio" name="kg-model" id="kg-15" value="15" checked>
+        <label for="kg-15"><bdi>كينج لونج ١٥</bdi><span class="kg-sr">. ١٤ راكب وسواق. موظف واحد مش هيلاقي مكان.</span></label><input type="radio" name="kg-model" id="kg-16" value="16">
+        <label for="kg-16"><bdi>كينجو ١٦</bdi><span class="kg-sr">. ١٦ راكب وسواق. هيفضل كرسي فاضي.</span></label>
             <div class="kg-count" aria-hidden="true">
-              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="kg-driver"></i></div>
-              <span class="kg-short">١٤ راكب</span>
-              <span class="kg-long">١٦ راكب</span>
-              <span class="kg-plus">+ سواق</span>
+              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="kg-sum">
+                <span class="kg-short">١٤ راكب</span>
+                <span class="kg-long">١٦ راكب</span>
+                <span class="kg-plus">ومعاهم سواق</span>
+              </div>
+              <strong class="kg-short">موظف واحد ملوش مكان.</strong>
+              <strong class="kg-long">كلهم ركبوا وفاض كرسي.</strong>
             </div>
           </fieldset>
         </div>
+      </section>
+
+      <section class="kg-site" id="comparison">
+        <div class="kg-copy">
+          <span class="kg-kicker">٠٢  /  جدول المقارنة</span>
+          <h2>الإجابة في سطرين.</h2>
+          <p>في كينج لونج ١٥، الرقم بيشمل السواق. في كينجو ١٦، الرقم للركاب بس. عشان المقارنة تبقى واضحة، فصلنا الرقمين في جدول الموقع.</p>
+          <ol>
+            <li>عدد المقاعد شامل السواق</li>
+            <li>عدد الركاب من غير السواق</li>
+          </ol>
+          <p>بعد ما العميل بيختار النسخة، الموقع بيحط اسمها في رسالة طلب عرض السعر على واتساب. كده المبيعات عارفة هو اختار إيه من أول رسالة.</p>
+        </div>
         <figure class="kg-phone">
           <a href="../king-compare.jpg" target="_blank" rel="noopener">
-            <img src="../king-compare.jpg" alt="جدول المقارنة على الموبايل بين كينج لونج ١٥ وكينجو ١٦ وعدد المقاعد والركاب لكل موديل" width="390" height="844" loading="lazy" decoding="async">
+            <img src="../king-compare.jpg" alt="جدول الموبايل بيوضح ١٥ مقعد منهم ١٤ للركاب في كينج لونج ١٥، و١٧ مقعد منهم ١٦ للركاب في كينجو ١٦" width="390" height="844" loading="lazy" decoding="async">
+            <span>كبّر جدول الموبايل<b aria-hidden="true">＋</b></span>
           </a>
-          <figcaption>مقارنة الموبايل · افتح الصورة كاملة</figcaption>
         </figure>
       </section>
 
-      <section class="kg-social">
+      <section class="kg-social" id="calendar">
         <div class="kg-brief">
           <div>
             <span class="kg-kicker">٠٣  /  السوشيال ميديا</span>
-            <h2>سؤال واحد، أسبوع محتوى.</h2>
+            <h2>طب لو صوّرنا حكاية آخر كرسي؟</h2>
           </div>
-          <p>إحنا بندير الحسابات وبنحضّر تقويم المحتوى. دي أفكار مقترحة لأسبوع واحد، كل منشور فيه بياخد سؤال عدد الركاب من زاوية مختلفة.</p>
+          <p>جدول المقارنة ادّى مسؤول الحركة الأرقام. على السوشيال نقدر نحكي نفس الموقف من وجهة نظر اللي راكبين. دي ٣ أفكار مقترحة لأسبوع واحد.</p>
         </div>
         <div class="kg-week"><details name="kg-week" open>
         <summary><span class="kg-day">الأحد</span><span class="kg-format">فيديو قصير</span>
-        <strong>العدد ده بالسواق؟</strong><i aria-hidden="true"></i></summary>
-        <p>نعدّ الكراسي الفاضية مع كل موظف بيركب. نقف لحظة عند آخر كرسي، ونقطع على السواق وهو بيدوّر العربية.</p></details><details name="kg-week">
+        <strong>الـ١٥ دول بالسواق؟</strong><i aria-hidden="true"></i></summary>
+        <p>نعدّ الكراسي والموظفين بيركبوا. أول ما آخر كرسي يتملي، نقطع على السواق وهو بيدوّر العربية. في الكادر الواسع نكتشف إن فيه واحد لسه واقف برّه.</p></details><details name="kg-week">
         <summary><span class="kg-day">الثلاثاء</span><span class="kg-format">بوست صور</span>
-        <strong>وردية فيها ١٥ موظف.</strong><i aria-hidden="true"></i></summary>
-        <p>نحط نفس الفريق جنب كل موديل. في كينج لونج ١٥ لسه فيه موظف محتاج توصيلة. في كينجو ١٦ هيفضل كرسي فاضي.</p></details><details name="kg-week">
+        <strong>الموظف رقم ١٥ هيقعد فين؟</strong><i aria-hidden="true"></i></summary>
+        <p>نفس الفريق في الصورتين. في الأولى موظف واقف جنب كينج لونج ١٥. اسحب للصورة التانية، هتلاقيهم كلهم جوّه كينجو ١٦ ولسّه فيه كرسي فاضي.</p></details><details name="kg-week">
         <summary><span class="kg-day">الخميس</span><span class="kg-format">ستوري</span>
-        <strong>كام واحد بيركب في نفس المشوار؟</strong><i aria-hidden="true"></i></summary>
-        <p>نسأل عن عدد الموظفين في الرحلة ونحط لينك حاسبة نقل الموظفين. مسؤول الأسطول يقدر يكمّل طلب عرض السعر بعدد العربيات اللي حسبه.</p></details></div>
+        <strong>وردية شركتك فيها كام موظف؟</strong><i aria-hidden="true"></i></summary>
+        <p>نحط لينك حاسبة نقل الموظفين. مسؤول الحركة يجرّب بعدد الناس عنده، ويقدر يكمّل طلب عرض السعر بعدد العربيات اللي حسبه.</p></details></div>
       </section>
 
+      <figure class="kg-reel">
+        <div class="kg-frame"><video class="gr-loop" muted playsinline loop preload="none" poster="../king-light.jpg" data-file="../king.mp4" aria-hidden="true"></video></div>
+        <figcaption>تجربة إضاءة لكينج لونج. الفيديو مولّد بالذكاء الاصطناعي.</figcaption>
+      </figure>
+
       <nav class="kg-end" aria-label="روابط المشروع">
-        <a class="kg-cta" href="contact.html?type=web&amp;ref=king">خلّينا نخطط لموقعك</a>
+        <a class="kg-cta" href="contact.html?type=web&amp;needs=web,social&amp;ref=king">خطّط لموقعك والسوشيال</a>
         <a class="kg-next" href="case-haval.html">
-          <img src="../haval-card.webp" alt="" loading="lazy" decoding="async">
-          <span><small>دراسة الحالة الجاية</small><strong dir="ltr">HAVAL</strong></span>
+          <img src="../blue.jpg" alt="" loading="lazy" decoding="async">
+          <span><small>دراسة الحالة الجاية</small><strong dir="ltr">HAVAL Jolion Pro</strong></span>
           <span class="icon left" aria-hidden="true"></span>
         </a>
       </nav>
     </article></main><footer id="contact"><div class="frow"><div><span class="tag">مشروعات جديدة</span><h2><a href="contact.html">اتكلم مع بولا <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
- <div class="fnav"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a href="collections.html">المجموعات</a><a href="unit-products.html">المنتجات</a><a href="services.html">الإنتاج</a><a href="plan.html">خطّط لمشروعك</a><a href="contact.html">طلب مشروع</a><a href="privacy.html">الخصوصية</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a><a hidden rel="nofollow" href="https://rasmy.co/jarvis/">دخول الفريق</a></div></footer></body></html>
+ <div class="fnav"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a href="collections.html">المجموعات</a><a href="unit-products.html">المنتجات</a><a href="services.html">الإنتاج</a><a href="plan.html">خطّط لمشروعك</a><a href="contact.html">طلب مشروع</a><a href="privacy.html">الخصوصية</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>
