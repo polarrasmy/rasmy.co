@@ -110,7 +110,9 @@ for url,file in files.items():
     assert audit.canon==[url] and audit.og==[url], (file,audit.canon,audit.og)
     assert set(audit.locales)=={'en','ar','zh-Hans','x-default'}, file
     assert 'mailto:pola@rasmy.co' in html, file
+    if file.name=='index.html':
+        assert all(x in html for x in ['muted loop','opening-tall.jpg','connection.mp4','portrait.mp4','867574295','869741265'])
+        assert all(x not in html for x in ['id="watch"', 'g-seek', 'Play with sound', 'شغّل بالصوت', '有声播放'])
     if file.name=='contact.html':
         assert 'data-send="email"' in html and 'data-send="copy"' in html
 print(len(urls),'indexable pages,',len(files)-len(urls),'excluded. Local links, contact and metadata checked.')
-

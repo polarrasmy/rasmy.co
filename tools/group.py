@@ -1,4 +1,4 @@
-"""RASMY Group review."""
+"""RASMY Group."""
 import motion
 from html import escape as e
 
@@ -46,21 +46,23 @@ def render(b):
   <figure class="g-compare" dir="ltr">{I('beam.jpg','HAVAL Jolion Pro')}{I('rig.jpg','Morshedy Group','g-first')}<i><b>‹ &nbsp; ›</b></i><input aria-label="{L("Compare the two shots","قارن بين اللقطتين","对比两个镜头")}" type="range" min="0" max="100" value="50"><figcaption><span>MORSHEDY</span><span>HAVAL</span></figcaption><video muted playsinline preload="none" aria-hidden="true" data-file="/match.mp4"></video></figure></section>'''
  archive=L('Film archive','أرشيف الأفلام','影片库')
  def programme():
-  cards=''.join(f'''<a href="{R(t["slug"])}" class="g-set g-lift"><figure data-motion="{t['ids'][0]}">{motion.box(t["ids"][0],b.posters)}<span class="g-circ"><i></i></span></figure><div><h3>{L(*t["titles"])}</h3><small dir="ltr">{motion.time(t['ids'])}</small></div></a>''' for t in (motion.sets[0],motion.sets[3]))
-  return f'''<section class="g-part g-cinema">{title("04",L('Double bill','عرض مزدوج','双场放映'))}<div class="g-pair">{cards}</div><div class="g-below">{A("collections",L("All four collections","المجموعات الأربعة","四组影单"))}{go("works",archive+' · 49')}</div></section>'''
+  siwa=[('867574295',L('Let’s Go to Siwa · 01','يلا نروح سيوة · ٠١','去锡瓦吧 · 01')),('869741265',L('Let’s Go to Siwa · 02','يلا نروح سيوة · ٠٢','去锡瓦吧 · 02'))]
+  cards=''.join(f'''<a href="{R(motion.route_name(k,b.posters))}" class="g-set g-lift"><figure data-motion="{k}">{motion.box(k,b.posters)}<span class="g-circ"><i></i></span></figure><div><h3>{label}</h3><small dir="ltr">{motion.time([k])}</small></div></a>''' for k,label in siwa)
+  return f'''<section class="g-part g-cinema">{title("04",L('Two films from Siwa','فيلمين من سيوة','锡瓦的两部短片'))}<div class="g-pair">{cards}</div><div class="g-below">{A("collections",L("All four collections","المجموعات الأربعة","四组影单"))}{go("works",archive+' · 49')}</div></section>'''
  def cities():
   return f'''<section class="g-part g-cities">{title("05",L('Egypt and China','مصر والصين','埃及与中国'))}<a href="{R('production')}" class="g-city"><figure>{I('cairo.webp')}<span>{L('Cairo','القاهرة','开罗')}</span></figure><figure>{I('shangai.webp')}<span>{L('Shanghai','شنغهاي','上海')}</span></figure></a><div class="g-below"><p>{L('Location scouting, crews, equipment and translation across two markets.','بننسّق مواقع التصوير والطاقم والمعدات والترجمة في السوقين.','跨市场协调勘景、团队、设备与翻译。')}</p>{go("production",L("Plan a shoot","حضّر للتصوير","筹备拍摄"))}</div></section>'''
  def key():
   return f'''<section class="g-hero">
-  <video class="gr-loop" id="reel" playsinline muted loop preload="metadata" poster="/opening.jpg" data-file="/connection.mp4" data-tall="/portrait.mp4"></video>
+  <picture class="g-poster" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="/opening-tall.jpg?v=light1"><img src="/opening.jpg?v=light1" width="1440" height="810" alt="" fetchpriority="high"></picture>
+  <video class="gr-loop" id="reel" aria-hidden="true" playsinline muted loop disablepictureinpicture preload="none" data-file="/connection.mp4?v=light1" data-tall="/portrait.mp4?v=light1"></video>
   <div class="g-shade"></div><div class="g-herotext">
   <h1><img src="/RASMY.svg" alt="RASMY"><span dir="ltr">GROUP</span></h1>
   <p>{L('Films, social, websites and apps.','أفلام وسوشيال ومواقع وتطبيقات.','影片、社交运营、网站与应用。')}</p></div>
-  <div class="g-console"><button id="watch" class="g-play" data-exit="{L('Exit film','ارجع للموقع','退出播放')}" data-start="{L('Play with sound','شغّل بالصوت','有声播放')}"><i></i><span>{L("Play with sound","شغّل بالصوت","有声播放")}</span><small dir="ltr">00:14</small></button>
+  <div class="g-console">
   <a class="g-down" href="#teams">{L('Explore the teams','شوف الفرق','探索团队')} ↓</a>{motion.toggle(L)}</div>
-  <div class="g-seek" dir="ltr"><b></b></div></section>'''
+  </section>'''
  home=key()+directory()+casegrid()+match()+programme()+cities()
- b.page('index',L('Group · Films, brands and digital products','مجموعة رسمي للأفلام والهويّات والمنتجات الرقمية','集团 · 影片、品牌与数字产品'),purpose,home,'opening.jpg',True)
+ b.page('index',L('Group · Films, brands and digital products','مجموعة رسمي للأفلام والهويّات والمنتجات الرقمية','集团 · 影片、品牌与数字产品'),purpose,home,'opening.jpg?v=light1',True)
  b.page('group',L('Our teams','فرق رسمي','团队'),purpose,mast('01',tcopy,purpose)+directory(True)+cities(),'about.webp')
  projects=L('Three projects up close','تلات مشاريع عن قرب','深入三个项目')
  intro=L('A website and social channels for King Long Egypt, alongside two camera and editing assignments from Pola Rasmy’s portfolio.','شغل رسمي الرقمي والسوشيال لكينج لونج مصر، ومعاه مشروعين تصوير ومونتاج من أرشيف بولا رسمي.','RASMY 为金龙埃及制作的网站与社交内容，以及 Pola Rasmy 受托拍摄与剪辑的两部作品。')

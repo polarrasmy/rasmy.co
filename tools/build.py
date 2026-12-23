@@ -75,6 +75,8 @@ def page(name,title,desc,body,og='section1-image.webp',dark=False,extra=''):
   doc=doc.replace(symbol,'<span class="icon '+cls+'" aria-hidden="true"></span>')
  doc=re.sub(r'((?:href|src)="/[a-z-]+\.(?:css|js))(?:\?v=[^"]*)?"',r'\1?v=rg26a"',doc)
  doc=doc.replace('/cinema.js?v=rg26a','/cinema.js?v=rg26b')
+ if name in ('index','projects'):
+  doc=doc.replace('/group.css?v=rg26a','/group.css?v=light1').replace('/group.js?v=rg26a','/group.js?v=light1')
  dest=ROOT/(locale if locale!='en' else '')/(name+'.html')
  dest.parent.mkdir(exist_ok=True);dest.write_text(doc);urls.append(url)
 def category(n):
