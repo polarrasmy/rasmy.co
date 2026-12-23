@@ -1,8 +1,10 @@
+# coding: utf-8
 """Build the static trilingual site. Python 3.10+ standard library."""
 from pathlib import Path
 from html import escape as e
 import json, re
 from rates import fee
+import cinema
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'tools'/'pages'
 BASE='https://rasmy.co'
@@ -86,28 +88,16 @@ def intro(k,title,para):
 def service_rows():
  return '<div class="servrows">'+''.join(f'<a href="{route(s[0])}"><small>0{i+1}</small><strong>{s[1]}</strong><span>{s[2]}</span><b class="arrow">↗</b></a>' for i,s in enumerate(SERV))+'</div>'
 def home():
- frames=[('section1-image.webp',L('Behind the camera','خلف الكاميرا'),'about'),('shkoon.webp','Shkoon','shkoon'),('haval-card.webp','HAVAL H6 HEV','haval-h6'),('fendi-card.webp','Fendi','fendi')]
- gallery=''.join(f'<div class="scene {"current" if i==0 else ""}" aria-hidden="true">{img(f[0],"","",i==0)}</div>' for i,f in enumerate(frames))
- track=''.join(f'<button type="button" class="thumb" data-title="{f[1]}" data-href="{route(f[2])}" aria-pressed="{str(i==0).lower()}" aria-label="{L("Show image","عرض صورة")} {i+1}">{img(f[0])}</button>' for i,f in enumerate(frames))
- body=f'''<section class="hero">{gallery}<div class="veil"></div><div class="hero-copy">
- {tag(L('Independent film studio','استوديو إنتاج سينمائي مستقل'))}<h1>{L('Films for brands.<br><em>Egypt &amp; China.</em>','أفلام للعلامات التجارية<br><em>في مصر والصين</em>')}</h1>
- <div class="heroactions"><a class="solid" href="{route('works')}">{L('Explore films','شوف الأفلام')} <span class="arrow">↗</span></a>
- {link('services',L('Production services','خدمات الإنتاج'))}</div></div>
- <div class="herobar"><a class="quickcredit" href="{route('fountain-of-youth')}">{img("fountainofyouth.webp")}<span><small>{L('FOUNDER CREDIT','مشاركة المؤسس')} &nbsp; / &nbsp; <bdi>APPLE TV+</bdi></small><b><bdi>Fountain of Youth</bdi> ↗</b><span><bdi>{CREDIT}</bdi> · <bdi>Camera Crew</bdi></span></span></a>
- <div class="showcase"><a id="frame-title" href="{route('about')}" aria-live="polite">{frames[0][1]} ↗</a><div class="thumbs">{track}</div></div></div></section>
- <section class="wrap" id="work">{sectiontitle(L('Selected films','أفلام مختارة'),('works',L('All 12 films','كل الأفلام الـ١٢')))}
- <div class="tiles picks">{grid([4,1,2,0])}</div></section>
- <section class="paper wrap" id="process">{tag(L("THE STUDIO","الاستوديو"))}<div class="manifest"><h2>{L('From the first idea<br>to the <em>final cut.</em>','من الفكرة الأولى<br>لحد <em>آخر كادر</em>')}</h2>
+ body=cinema.render(locale,posters,route,True)
+ body+=f'''<section class="paper wrap" id="process">{tag(L("THE STUDIO","الاستوديو"))}<div class="manifest"><h2>{L('From the first idea<br>to the <em>final cut.</em>','من الفكرة الأولى<br>لحد <em>آخر كادر</em>')}</h2>
  <div><p>{L("Pola Rasmy directs films for cars, places and products. Bring a launch date, a rough script or a location. We’ll shape the treatment, put together a local crew and deliver the cuts for each screen.","بولا رسمي بيخرج أفلام للسيارات والوجهات والمنتجات. ابعت معاد الإطلاق، أو سيناريو مبدئي، أو مكان التصوير. بنطوّر المعالجة، ونختار فريق التنفيذ، ونسلّم نسخة لكل شاشة.")}</p>{link('about',L('Meet the studio','اتعرف على الاستوديو'))}</div></div>
  {service_rows()}<div class="rowsep">{link('rates',L('Explore production fees','أسعار الإنتاج'))}{link('lab',L('Visit the AI lab','تجارب الذكاء الاصطناعي'))}</div></section>
  {credit()}'''
- page('index',L('Film direction and production in Egypt and China','إخراج وإنتاج أفلام في مصر والصين'),L('Discover work by Pola Rasmy, explore services and plan a commercial shoot in Egypt or China.','أفلام بولا رسمي وخدمات الإخراج والإنتاج وأسعار تصوير الحملات في مصر والصين.'),body,dark=True)
+ page('index',L('Film direction and production in Egypt and China','إخراج وإنتاج أفلام في مصر والصين'),L('Discover work by Pola Rasmy, explore services and plan a commercial shoot in Egypt or China.','أفلام بولا رسمي وخدمات الإخراج والإنتاج وأسعار تصوير الحملات في مصر والصين.'),body,dark=True,extra=cinema.EXTRA)
 def archive():
- title=L('Film archive','أرشيف الأفلام')
- body=intro('01 — 12',title,L("Selected films from Pola Rasmy’s archive. His role varies by project. Open any film for a closer look or watch it directly on Vimeo.","مختارات من أرشيف بولا رسمي. دوره بيختلف من عمل للتاني. اختار فيلم عشان تشوف تفاصيله أو افتحه مباشرة على Vimeo."))
- body+='<div class="filters" role="group" aria-label="'+L('Filter films','تصفية الأفلام')+'">'+''.join(f'<button type="button" data-filter="{i}" aria-pressed="{str(i==-1).lower()}">{L("All films","كل الأفلام") if i==-1 else category(i)}</button>' for i in range(-1,4))+'</div>'
- body+='<section class="tiles filmgrid">'+grid(range(12))+'</section>'
- page('works',title,L("Twelve films from Pola Rasmy’s archive, spanning cars, architecture, culture and destinations.","١٢ فيلم من أرشيف بولا رسمي في السيارات والعمارة والثقافة والوجهات."),body+credit(),'shkoon.webp')
+ title=L('Film library','مكتبة الأفلام','作品库')
+ desc=L('Films from Pola Rasmy’s archive. Browse by subject, search and play a film.', 'أرشيف بولا رسمي. اختار التصنيف، دوّر على فيلم وشغّله هنا.', '浏览 Pola Rasmy 的影片，按类别筛选、搜索和播放。')
+ page('works',title,desc,cinema.render(locale,posters,route,False),'shkoon.webp',extra=cinema.EXTRA)
 def film(i):
  slug,id,poster,cat,port=posters[i];d=films[id];title=e(d['title']);direc=L('Vertical','رأسي','竖版') if port else L('Landscape','أفقي','横版')
  desc=d[locale];kind=['auto','place','film','place'][cat]
