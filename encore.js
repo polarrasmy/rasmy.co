@@ -38,7 +38,7 @@
     const name = location.hash.slice(1);
     const slot = tabs.findIndex(tab => tab.id === name);
     if(slot !== -1) select(slot, 'restore');
-    else if(name === 'tickets' || name === 'work') select(0,'restore');
+    else if(name === 'tickets' || name === 'work' || !name) select(0,'restore');
   }
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => select(i));
