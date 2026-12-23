@@ -1,0 +1,19 @@
+<form class="brief" id="brief" method="post" novalidate dir="rtl" lang="ar">
+<noscript>النموذج محتاج JavaScript. تقدر تبعت تفاصيل المشروع مباشرة على البريد الإلكتروني.</noscript>
+<fieldset disabled>
+<legend>تفاصيل المشروع</legend>
+<div class="brief-row"><label>الاسم *<input name="name" autocomplete="name" dir="auto" maxlength="80" required></label><label>الشركة<input name="company" autocomplete="organization" dir="auto" maxlength="120"></label></div>
+<p class="brief-note" id="contact-hint">اكتب بريدك الإلكتروني أو رقم تليفونك عشان نقدر نرد عليك.</p>
+<div class="brief-row"><label>البريد الإلكتروني<input name="email" type="email" dir="ltr" aria-describedby="contact-hint" placeholder="name@company.com" autocomplete="email" maxlength="120"></label><label>رقم التليفون بكود البلد<input name="phone" type="tel" dir="ltr" aria-describedby="contact-hint" placeholder="+20 1X XXXX XXXX" autocomplete="tel" maxlength="25"></label></div>
+<div class="brief-row"><label>نوع المشروع<select name="type"><option value="film">إعلان أو فيلم لعلامة تجارية</option><option value="auto">فيلم سيارات</option><option value="place">عقارات أو وجهة سياحية</option><option value="services">إنتاج في مصر أو الصين</option><option value="social">محتوى للسوشيال ميديا</option><option value="ailab">تصوّر بالذكاء الاصطناعي</option><option value="other">أخرى</option></select></label>
+<label>الميزانية بالدولار الأمريكي<select name="budget"><option value="unsure">لسه ما حددناش الميزانية</option><option value="below">أقل من ١٬٥٠٠</option><option value="small">من ١٬٥٠٠ لأقل من ٥٬٠٠٠</option><option value="medium">من ٥٬٠٠٠ لأقل من ١٥٬٠٠٠</option><option value="large">١٥٬٠٠٠ أو أكتر</option></select></label></div>
+<div class="brief-row"><label>مكان التصوير<input name="location" dir="auto" maxlength="120" placeholder="المدينة أو المنطقة"></label><label>الموعد المطلوب<input name="timeline" dir="auto" maxlength="80" placeholder="تاريخ النشر المفضّل"></label></div>
+<label>محتاج ننفّذ إيه؟ *<textarea name="details" rows="4" maxlength="1800" required placeholder="مين جمهورك، وإيه المطلوب تسليمه؟ ممكن تضيف أمثلة أو روابط." dir="auto"></textarea></label>
+<div hidden><label>سيب الخانة دي فاضية<input name="website" autocomplete="off" tabindex="-1"></label></div>
+<label class="agree"><input type="checkbox" name="consent" required>موافق إن RASMY تحتفظ بتفاصيل الطلب وتتواصل معايا بخصوص المشروع ده. *</label>
+<button class="btn" type="submit">إرسال الطلب ←</button>
+<div class="alternatives"><button type="button" data-send="copy">نسخ التفاصيل</button><button type="button" data-send="email">فتح البريد الإلكتروني</button><button type="button" data-send="whatsapp">فتح واتساب</button></div>
+<p class="brief-note">البريد الإلكتروني وواتساب بيفتحوا مسودة. راجع الرسالة وابعتها بنفسك من التطبيق.</p>
+</fieldset>
+<p class="brief-note" id="brief-state" role="status" tabindex="-1" aria-live="polite"></p>
+</form>

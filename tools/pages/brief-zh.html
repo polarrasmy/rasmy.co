@@ -1,0 +1,19 @@
+<form class="brief" id="brief" method="post" novalidate lang="zh-Hans">
+<noscript>此表单需要启用 JavaScript。您也可以直接通过电子邮件发送项目需求。</noscript>
+<fieldset disabled>
+<legend>项目需求</legend>
+<div class="brief-row"><label>姓名 *<input name="name" autocomplete="name" dir="auto" maxlength="80" required></label><label>公司名称<input name="company" autocomplete="organization" dir="auto" maxlength="120"></label></div>
+<p class="brief-note" id="contact-hint">请填写电子邮箱或电话号码，方便我们与您联系。</p>
+<div class="brief-row"><label>电子邮箱<input name="email" type="email" dir="ltr" aria-describedby="contact-hint" placeholder="name@company.com" autocomplete="email" maxlength="120"></label><label>电话号码（建议注明国家区号）<input name="phone" type="tel" dir="ltr" aria-describedby="contact-hint" placeholder="+86 1XX XXXX XXXX" autocomplete="tel" maxlength="25"></label></div>
+<div class="brief-row"><label>项目类型<select name="type"><option value="film">广告片或品牌宣传片</option><option value="auto">汽车宣传片</option><option value="place">房地产或旅游目的地宣传片</option><option value="services">埃及或中国本地制片服务</option><option value="social">社交媒体内容</option><option value="ailab">AI 概念短片</option><option value="other">其他</option></select></label>
+<label>预算（美元）<select name="budget"><option value="unsure">预算待定</option><option value="below">低于 1,500 美元</option><option value="small">1,500 至不足 5,000 美元</option><option value="medium">5,000 至不足 15,000 美元</option><option value="large">15,000 美元及以上</option></select></label></div>
+<div class="brief-row"><label>拍摄地点<input name="location" dir="auto" maxlength="120" placeholder="城市或地区"></label><label>时间安排<input name="timeline" dir="auto" maxlength="80" placeholder="期望上线日期"></label></div>
+<label>请介绍您的项目需求 *<textarea name="details" rows="4" maxlength="1800" required placeholder="请说明目标受众、交付内容和可供参考的作品。" dir="auto"></textarea></label>
+<div hidden><label>请留空<input name="website" autocomplete="off" tabindex="-1"></label></div>
+<label class="agree"><input type="checkbox" name="consent" required>我同意 RASMY 保存本次提交的信息，并就此项目与我联系。 *</label>
+<button class="btn" type="submit">提交需求 →</button>
+<div class="alternatives"><button type="button" data-send="copy">复制需求</button><button type="button" data-send="email">打开邮箱</button><button type="button" data-send="whatsapp">打开 WhatsApp</button></div>
+<p class="brief-note">选择电子邮件或 WhatsApp 后将打开草稿，请在相应应用中确认并发送。</p>
+</fieldset>
+<p class="brief-note" id="brief-state" role="status" tabindex="-1" aria-live="polite"></p>
+</form>

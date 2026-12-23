@@ -31,36 +31,6 @@ def fee(key):
     return f"${value:,}"
 
 
-def sync_homepage(html):
-    """Support explicit rate markers or the original, verified package structure."""
-    marked = re.compile(
-        r'(<[a-z0-9]+\b[^>]*\bdata-rate=["\'](\w+)["\'][^>]*>\s*)\$[\d,]+(?=\s*</)',
-        re.I,
-    )
-    if 'data-rate=' in html:
-        keys = [m[2] for m in marked.finditer(html)]
-        if sorted(keys) != sorted(PRICES):
-            raise ValueError('Expected one price marker per fee. Found ' + repr(keys))
-        return marked.sub(lambda m: m[1] + fee(m[2]), html)
-
-    package = re.search(r'<section\b[^>]*\bid=["\']packages["\'][^>]*>.*?</section>', html, re.S | re.I)
-    if not package:
-        raise ValueError('Missing packages section. Add the six data-rate markers.')
-    section = package[0]
-    prices = list(DOLLAR.finditer(section))
-    names = ['Product Film Sprint', 'First collaboration', 'Social Content Monthly',
-             'Cairo × China Production Service', 'AI Concept Film', 'Hero']
-    if len(prices) != len(names):
-        raise ValueError('Expected six USD prices in the packages section.')
-    pos = 0
-    for label, amount in zip(names, prices):
-        if label.lower() not in section[pos:amount.start()].lower():
-            raise ValueError(f'Unexpected order at {label}. Use explicit data-rate markers.')
-        pos = amount.end()
-    keys = iter(PRICES)
-    return html[:package.start()] + DOLLAR.sub(lambda _: fee(next(keys)), section) + html[package.end():]
-
-
 COPY = {
     'en': (
         'Production fees', 'Egypt & China', 'Indicative fees in USD. Your written quote confirms the scope, availability and schedule.',
@@ -291,24 +261,20 @@ def main():
         import sys
         sys.stdout.buffer.write(create_card(args.render))
         return
-    homepage = ROOT / 'index.html'
-    if not args.pdf_only:
-        original = homepage.read_bytes().decode('utf-8')
-        updated = sync_homepage(original)
     if args.check:
-        if original != updated:
-            raise ValueError('Homepage prices out of date')
         for lang, filename in FILES.items():
+            html = (ROOT / (lang if lang!='en' else '') / 'rates.html').read_text()
+            if any(fee(key) not in html for key in PRICES):
+                raise ValueError(f'{lang} web rates out of date')
             verify_pdf((ROOT / filename).read_bytes(), lang)
-        print("Six fees match the homepage and all three one-page PDFs.")
+        print("Six fees verified in three languages across the web and PDF cards.")
         return
-    cards = create_cards()
-    for filename, data in cards.items():
+    for filename, data in create_cards().items():
         (ROOT / filename).write_bytes(data)
         print(filename, len(data), 'bytes')
-    if not args.pdf_only and updated != original:
-        homepage.write_bytes(updated.encode('utf-8'))
-        print('Updated index.html')
+    if not args.pdf_only:
+        from build import build
+        build()
 
 
 if __name__ == '__main__':
