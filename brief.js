@@ -142,25 +142,14 @@
       state.textContent = message;
       if (focus) state.focus();
     }
-    function normalPhone(text) {
-      // Preserve the visible input. Accept pasted international and Arabic digits.
-      const number = text.normalize('NFKC')
-        .replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15))
-        .replace(/[\s().\-\u2010-\u2015\u061c\u200e\u200f]/g, '')
-        .replace(/^00(?=[1-9][0-9]{6,14}$)/, '+')
-        .replace(/^(\+20)0(?=1[0125][0-9]{8}$)/, '$1');
-      return /^\+?[0-9]{7,15}$/.test(number) ? number : '';
-    }
-
     const subject = t('Project brief', 'طلب مشروع', '项目需求');
     function manualText() {
-      const phone = normalPhone(value('phone')) || value('phone');
       const services = selected().map(box => box.nextElementSibling.textContent);
       const summary = services.length ? t('Services', 'الخدمات', '服务') + ' · ' +
         services.join(zh ? '、' : ar ? '، ' : ', ') : '';
       const subtype = known(aliases, categories.value) ? categories.selectedOptions[0].textContent : '';
       return [subject, ...referenceLines, summary, subtype, value('name'), value('company'),
-        value('email'), phone, value('location'), value('timeline'),
+        value('email'), value('location'), value('timeline'),
         value('details') && '\n' + value('details')].filter(Boolean).join('\n');
     }
     f.querySelectorAll('[data-send]').forEach(button => button.addEventListener('click', async () => {
@@ -168,29 +157,30 @@
       if (button.dataset.send === 'copy') {
         try {
           await navigator.clipboard.writeText(note);
-          show(t('Brief copied. Paste it in a message to send.', 'نسخنا تفاصيل الطلب. الصقها في رسالة وابعتها.', '已复制项目需求。请粘贴到消息中发送。'));
+          show(t('Brief copied. Send it to pola@rasmy.co.', 'نسخنا تفاصيل الطلب. ابعتها على pola@rasmy.co.', '已复制需求，请发送至 pola@rasmy.co。'));
         } catch {
+          let draft = f.querySelector('#brief-copy');
+          if(!draft){draft = document.createElement('textarea');draft.id='brief-copy';draft.dir='auto';draft.readOnly=true;draft.rows=8;draft.setAttribute('aria-label',subject);state.before(draft)}
+          draft.value=note; draft.focus(); draft.select();
           show(t('Select your text and copy it manually.', 'حدّد تفاصيل طلبك وانسخها يدويًا.', '请选中项目需求并手动复制。'));
         }
         return;
       }
-      const wa = button.dataset.send === 'whatsapp';
-      const prefix = wa ? 'https://wa.me/201222207815?text=' :
-        'mailto:pola@rasmy.co?subject=' + encodeURIComponent(subject) + '&body=';
+      const line = [subject, ...selected().map(box=>box.nextElementSibling.textContent)].join(' · ');
+      const prefix = 'mailto:pola@rasmy.co?subject=' + encodeURIComponent(line) + '&body=';
       const url = prefix + encodeURIComponent(note);
       if (url.length > 1900) return show(t(
-        'This brief is long. Copy the text, then paste it in your email or WhatsApp.',
-        'الطلب طويل. استخدم زر نسخ التفاصيل والصقها في البريد الإلكتروني أو واتساب.', '项目需求较长，请复制后粘贴到电子邮件或 WhatsApp 中。'), true);
+        'This brief is long. Copy the text, then paste it in your email.',
+        'الطلب طويل. استخدم زر نسخ التفاصيل والصقها في البريد الإلكتروني.', '项目需求较长，请复制后粘贴到电子邮件 中。'), true);
       show(t('Review your message in the app and press send there.', 'راجع الرسالة في التطبيق واضغط إرسال من هناك.', '请在相应应用中核对消息并点击发送。'));
-      if (wa) window.open(url, '_blank', 'noopener,noreferrer');
-      else window.location.href = url;
+      window.location.href = url;
     }));
 
     // In this preview there is no intake endpoint or storage consent.
     f.addEventListener('submit', event => {
       event.preventDefault();
-      show(t('Review your draft in email or WhatsApp. Nothing has been sent.',
-        'راجع مسودة الرسالة في البريد أو واتساب. مفيش بيانات اتبعتت.', '请在邮件或 WhatsApp 中核对草稿。尚未发送任何数据。'), true);
+      show(t('Review your draft in email. Nothing has been sent.',
+        'راجع مسودة الرسالة في البريد. مفيش بيانات اتبعتت.', '请在邮件 中核对草稿。尚未发送任何数据。'), true);
     });
     group.disabled = false;
   }

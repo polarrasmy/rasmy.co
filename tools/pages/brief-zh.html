@@ -15,12 +15,11 @@
 </div>
 </fieldset>
 <div class="brief-row"><label>姓名<input name="name" autocomplete="name" dir="auto" maxlength="80"></label><label>公司名称<input name="company" autocomplete="organization" dir="auto" maxlength="120"></label></div>
-<p class="brief-note" id="contact-hint">请填写电子邮箱或电话号码，方便我们与您联系。</p>
-<div class="brief-row"><label>电子邮箱<input name="email" type="email" dir="ltr" aria-describedby="contact-hint" placeholder="name@company.com" autocomplete="email" maxlength="120"></label><label>电话号码（建议注明国家区号）<input name="phone" type="tel" dir="ltr" aria-describedby="contact-hint" placeholder="+86 1XX XXXX XXXX" autocomplete="tel" maxlength="25"></label></div>
+<label>电子邮箱<input name="email" type="email" dir="ltr" placeholder="name@company.com" autocomplete="email" maxlength="120"></label>
 <div class="brief-row"><label>城市或市场<input name="location" dir="auto" maxlength="120" placeholder="项目地点或目标市场"></label><label>时间安排<input name="timeline" dir="auto" maxlength="80" placeholder="期望上线日期"></label></div>
 <label>请介绍您的项目<textarea name="details" rows="4" maxlength="1800" placeholder="请说明目标受众、交付内容和可供参考的作品。" dir="auto"></textarea></label>
-<div class="alternatives"><button type="button" data-send="copy">复制需求</button><button type="button" data-send="email">打开邮箱</button><button type="button" data-send="whatsapp">打开 WhatsApp</button></div>
-<p class="brief-note">选择电子邮件或 WhatsApp 后将打开草稿，请在相应应用中确认并发送。</p>
+<div class="alternatives"><button type="button" data-send="email">打开邮件草稿</button><button type="button" data-send="copy">复制需求</button></div>
+<p class="brief-note">请在邮件应用中确认后发送至 pola@rasmy.co，也可复制需求后自行发送。</p>
 </fieldset>
 <p class="brief-note" id="brief-state" role="status" tabindex="-1" aria-live="polite"></p>
 </form>

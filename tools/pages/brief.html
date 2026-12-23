@@ -15,12 +15,11 @@
 </div>
 </fieldset>
 <div class="brief-row"><label>Name<input name="name" autocomplete="name" dir="auto" maxlength="80"></label><label>Company<input name="company" autocomplete="organization" dir="auto" maxlength="120"></label></div>
-<p class="brief-note" id="contact-hint">Include an email address or a phone number so we can reply.</p>
-<div class="brief-row"><label>Email<input name="email" type="email" dir="ltr" aria-describedby="contact-hint" placeholder="name@company.com" autocomplete="email" maxlength="120"></label><label>Phone with country code<input name="phone" type="tel" dir="ltr" aria-describedby="contact-hint" placeholder="+20 1X XXXX XXXX" autocomplete="tel" maxlength="25"></label></div>
+<label>Email<input name="email" type="email" dir="ltr" placeholder="name@company.com" autocomplete="email" maxlength="120"></label>
 <div class="brief-row"><label>City or market<input name="location" dir="auto" maxlength="120" placeholder="Location or target market"></label><label>Timeline<input name="timeline" dir="auto" maxlength="80" placeholder="Preferred release date"></label></div>
 <label>Tell us about the project<textarea name="details" rows="4" maxlength="1800" placeholder="Audience, deliverables, references…" dir="auto"></textarea></label>
-<div class="alternatives"><button type="button" data-send="copy">Copy brief</button><button type="button" data-send="email">Open email</button><button type="button" data-send="whatsapp">Open WhatsApp</button></div>
-<p class="brief-note">Email and WhatsApp open a draft. Review and send it in the app.</p>
+<div class="alternatives"><button type="button" data-send="email">Open email draft</button><button type="button" data-send="copy">Copy brief</button></div>
+<p class="brief-note">Review the draft in your email app and send it to pola@rasmy.co. You can also copy the brief.</p>
 </fieldset>
 <p class="brief-note" id="brief-state" role="status" tabindex="-1" aria-live="polite"></p>
 </form>

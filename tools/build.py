@@ -52,7 +52,7 @@ def nav(name):
 def foot(name):
  links=''.join(f'<a href="{route(k)}">{v}</a>' for k,v in NAV+[('collections',L('Collections','المجموعات','影单')),('unit-products',L('Products','المنتجات','产品')),('services',L('Production','الإنتاج','制片')),('plan',L('Plan a project','خطّط لمشروعك','项目规划')),('contact',L('Project brief','طلب مشروع')),('privacy',L('Privacy','الخصوصية'))])
  return f'''<footer id="contact"><div class="frow"><div>{tag(L('NEW PROJECTS','مشروعات جديدة'))}<h2><a href="{route('contact')}">{L('Talk to Pola','اتكلم مع بولا')} <span class="arrow">↗</span></a></h2></div>
- <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a><a href="https://wa.me/201222207815">WhatsApp &nbsp; <bdi>+20 122 220 7815</bdi></a></div></div>
+ <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
  <div class="fnav">{links}</div><div class="bottom"><a href="{route('index')}">{mark()}</a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo ↗</a><a href="https://www.instagram.com/polarasmy/">Instagram ↗</a><a href="https://www.behance.net/PolaRasmy">Behance ↗</a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn ↗</a><a rel="nofollow" href="https://rasmy.co/jarvis/">{L('Team login','دخول الفريق')}</a></div></footer>'''
 def page(name,title,desc,body,og='section1-image.webp',dark=False,extra=''):
  lang=L('en','ar','zh-Hans'); url=BASE+route(name)
@@ -149,14 +149,14 @@ def contact():
  title=L('Start a project','ابدأ مشروعك','发起项目')
  desc=L('Pick the services you need and tell us what you want to achieve. One person at RASMY coordinates your project.','اختار الخدمات اللي محتاجها واحكيلنا عايز توصل لإيه. مسؤول واحد من رسمي هينسّق معاك المشروع.','选择所需服务并告诉我们您的目标。RASMY 由一名项目负责人全程对接。')
  form=(DATA/('brief'+('' if locale=='en' else '-'+locale)+'.html')).read_text()
- body=intro('RASMY  /  '+L('Enquiries','استفسارات','咨询'),title,desc)+'<section class="contactgrid"><aside><h2 dir="ltr">Pola Rasmy</h2><p><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a><br><a dir="ltr" href="https://wa.me/201222207815">+20 122 220 7815 ↗</a></p>'+link('privacy',L('How we use your details','استخدام البيانات','隐私说明'))+'</aside>'+form+'</section>'
+ body=intro('RASMY  /  '+L('Enquiries','استفسارات','咨询'),title,desc)+'<section class="contactgrid"><aside><h2 dir="ltr">Pola Rasmy</h2><p><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></p>'+link('privacy',L('How we use your details','استخدام البيانات','隐私说明'))+'</aside>'+form+'</section>'
  page('contact',title,desc,body,extra='<link rel="stylesheet" href="/brief-extra.css"><script defer src="/brief.js?v=5"></script>')
  title=L('Privacy','الخصوصية','隐私说明')
  desc=L('How RASMY handles your project brief.','إزاي رسمي بتتعامل مع بيانات مشروعك.','RASMY 如何处理项目需求信息。')
  paras=[
  L('Your brief stays on this page until you choose to copy it or open a draft in another service. Leave out sensitive personal information and passwords.','طلبك بيفضل في الصفحة لحد ما تنسخه أو تفتح مسودة في خدمة تانية. بلاش تكتب بيانات حساسة أو كلمات مرور.','需求信息只保留在此页面，直到您选择复制或在其他服务中打开草稿。请勿填写敏感信息或密码。'),
  L('Hosting and video providers process connection data. Visible film previews can play automatically without sound through Vimeo. Use the pause button to stop them. This preference is saved on your device. The preview site does not submit project forms directly.','خدمات الاستضافة والفيديو بتعالج بيانات الاتصال. معاينات الأفلام الظاهرة ممكن تشتغل تلقائي من Vimeo من غير صوت. تقدر توقفها من زر الإيقاف واختيارك بيتحفظ على الجهاز. نسخة المعاينة مش بتبعت طلبات المشاريع مباشرة.','托管和视频服务商会处理网络连接数据。屏幕内的 Vimeo 预览可静音自动播放。暂停选择会保存在您的设备上。预览网站不会直接提交项目表单。'),
- L('Choosing email or WhatsApp opens a draft in that service. Check the text before sending. For questions, corrections or deletion requests, contact','لو اخترت الإيميل أو واتساب هتفتح مسودة في الخدمة اللي اخترتها. راجع النص قبل الإرسال. للاستفسار أو تعديل بياناتك أو طلب حذفها، اكتب لنا على','选择邮件或 WhatsApp 会在相应服务中打开草稿。请在发送前核对。咨询、更正或申请删除信息，请联系')+' <a class="line" dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a>.']
+ L('The email button opens a draft in your mail app. Check the text before sending. For questions, corrections or deletion requests, contact','زر البريد بيفتح مسودة في تطبيق الإيميل عندك. راجع النص قبل الإرسال. للاستفسار أو تعديل بياناتك أو طلب حذفها، اكتب لنا على','点击邮件按钮即可在邮件应用内打开草稿。请在发送前核对。咨询、更正或申请删除信息，请联系')+' <a class="line" dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a>.']
  page('privacy',title,desc,intro('RASMY',title,desc)+'<article class="reading">'+''.join('<p>'+p+'</p>' for p in paras)+'</article>')
  title=L('Page not found','الصفحة مش موجودة','找不到页面')
  page('404',title,title,intro('404',title,link('index',L('Back to the studio','العودة للرئيسية','返回首页'))))

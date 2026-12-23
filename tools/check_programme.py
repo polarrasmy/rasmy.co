@@ -57,3 +57,11 @@ for record in PROGRAMME:
         assert record['ar']==record['title']
         assert all(key in record['search'] for key in ['هافال','هفال','هاڤال'])
 print("HAVAL titles and Arabic search checked")
+
+for file in (ROOT/'dist').rglob('*.html'):
+    html=file.read_text()
+    assert not any(t in html for t in ('tel:', 'wa.me/', 'data-send="whatsapp"', 'name="phone"', 'Rate-Card', 'name="budget"')), file
+    assert 'mailto:pola@rasmy.co' in html, file
+    if file.name=='contact.html':
+        assert 'data-send="email"' in html and 'data-send="copy"' in html
+print("All pages have email contact. No phone links or public rate cards.")

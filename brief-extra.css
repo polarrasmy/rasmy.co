@@ -25,3 +25,9 @@
 @media (prefers-reduced-motion:reduce) {
   #brief .brief-needs-list label { transition:none }
 }
+
+#brief .alternatives [data-send=email]{background:#fff;color:#121216;padding:14px 22px;border-radius:80px;font-size:15px;line-height:1.55;font-weight:550;text-decoration:none}
+#brief .alternatives [data-send=email]:hover{background:#e5e5e7}
+#brief .alternatives [data-send=copy]{min-height:44px}
+#brief .alternatives+.brief-note{margin-top:19px}
+#brief input[type=email]:invalid{outline:1px solid #aa8888}
