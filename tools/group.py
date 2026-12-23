@@ -36,7 +36,7 @@ def render(b):
  ('morshedy',L('Morshedy Group','مجموعة المرشدي','Morshedy Group'),L('From above the stage into the crowd','من فوق المسرح لوسط الجمهور','从舞台上空到观众席'),L('Camera & edit • Live event','تصوير ومونتاج • حفل حي','摄影与剪辑 · 活动现场'),'morshedy','guest.jpg')]
  def casegrid(full=False):
   site=f'<div class="g-showroom">{I("king-site.jpg",cases[0][1])}{I("king-compare.jpg")}</div>'
-  cards=''.join(f'''<a class="g-case g-lift" href="{R('case-'+s)}"><figure>{site if v=="king" else video(v,p)}<span class="g-circ">↗</span></figure><small>{lab}</small><h3><bdi>{nm}</bdi></h3><p>{line}</p></a>''' for s,nm,line,lab,v,p in cases)
+  cards=''.join(f'''<a class="g-case g-lift" href="{R('case-'+s)}"><figure>{site if v=="king" else video(v,p)}<span class="g-circ" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{L('M5 19 19 5M6 5h13v13','M19 19 5 5M18 5H5v13','M5 19 19 5M6 5h13v13')}"/></svg></span></figure><small>{lab}</small><h3><bdi>{nm}</bdi></h3><p>{line}</p></a>''' for s,nm,line,lab,v,p in cases)
   return f'''<section class="g-part g-work" id="work">{"" if full else title("02",L("Selected projects","مشاريع مختارة","精选案例"))}<div class="g-casegrid">{cards}</div></section>'''
  def match():
   return f'''<section class="g-match g-part"><div class="g-matchcopy">{title("03",L("Follow the light","امشي ورا النور","跟着光走"))}
@@ -90,6 +90,3 @@ def render(b):
  make=L('Plan a project','خطط لمشروعك','规划项目')
  body=mast('BRIEF',make,lead)+f'''<form class="g-plan" action="{R('contact')}" method="get">{choices}<div class="g-below"><a class="line" href="{R('contact')}">{L("I need advice","محتاج اقتراح","需要建议")}</a><button class="g-go" type="submit">{L('Continue','كمّل الطلب','继续')} <b dir="ltr" id="qty">0</b> ↗</button></div></form>'''
  b.page('plan',make,lead,body,'about.webp')
-
-
-

@@ -74,6 +74,7 @@ def page(name,title,desc,body,og='section1-image.webp',dark=False,extra=''):
  for symbol,cls in [('↗','out'),('→','right'),('←','left'),('↓','down')]:
   doc=doc.replace(symbol,'<span class="icon '+cls+'" aria-hidden="true"></span>')
  doc=re.sub(r'((?:href|src)="/[a-z-]+\.(?:css|js))(?:\?v=[^"]*)?"',r'\1?v=rg26a"',doc)
+ doc=doc.replace('/cinema.js?v=rg26a','/cinema.js?v=rg26b')
  dest=ROOT/(locale if locale!='en' else '')/(name+'.html')
  dest.parent.mkdir(exist_ok=True);dest.write_text(doc);urls.append(url)
 def category(n):
@@ -189,6 +190,3 @@ def build():
  (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+u+'</loc></url>\n' for u in urls)+'</urlset>\n')
  print(len(urls),'public pages + 3 error pages')
 if __name__=='__main__':build()
-
-
-
