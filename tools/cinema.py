@@ -21,7 +21,7 @@ GENRES = {
 PRIORITY = '1075680719 1213769475 894736178 1245761454 1151604931 1151608525 1151604845 908109525 937385349 1086692663 1075681105'.split()
 FEATURES = [
     ('894736178','Shkoon', ('Live in concert','حفل غنائي','现场演出')),
-    ('1075680719','Jolion Pro', ('Haval','هافال','哈弗')),
+    ('1075680719','Jolion Pro', ('Haval','HAVAL','哈弗')),
     ('1213769475','Cherry on Top', ('Marassi Pavilion','مراسي بافيليون','Marassi Pavilion')),
     ('1245761454','TRUMP', ('Dar Global','دار جلوبال','Dar Global')),
 ]

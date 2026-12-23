@@ -55,7 +55,7 @@ def render(b):
 
     # Two related frames. The cuts are linked to their individual case studies.
     pair = [
-        ('haval', 'blue.jpg', L('HAVAL Jolion Pro','هافال جوليان برو','哈弗 Jolion Pro'),
+        ('haval', 'blue.jpg', L('HAVAL Jolion Pro','HAVAL Jolion Pro','哈弗 Jolion Pro'),
          L('A headlight fills the frame before the cut to the side mirror.',
            'نور الفانوس بيملا الكادر قبل ما نقطع للمراية الجانبية.',
            '车灯照亮画面，接着切到后视镜。')),

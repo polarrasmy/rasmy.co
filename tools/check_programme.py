@@ -51,3 +51,9 @@ for lang in ('','ar','zh'):
         assert audit.picks==([p[0] for p in FEATURES] if page=='index' else [])
         print(lang or 'en',page,len(audit.movies),'films',len(audit.picks),'features')
 
+
+for record in PROGRAMME:
+    if record["title"].startswith("HAVAL"):
+        assert record['ar']==record['title']
+        assert all(key in record['search'] for key in ['هافال','هفال','هاڤال'])
+print("HAVAL titles and Arabic search checked")
