@@ -21,11 +21,20 @@
     if(entries[0].isIntersecting) stamp(tabs[current]);
   },{threshold:.35}).observe(stage);
   next.forEach(link=>link.addEventListener('click',()=>select(tabs.findIndex(t=>t.dataset.selection===link.dataset.nextKey),'focus')));
-  function scrollToSelection(){
-    const top = row.getBoundingClientRect().top, bottom = stage.getBoundingClientRect().bottom;
-    if (top >= 0 && bottom <= innerHeight + 5) return;
-    const offset = Math.max(12, Math.min(80, (innerHeight - (bottom - top)) / 2));
-    window.scrollBy({top: top - offset, behavior: movement()});
+  function scrollToSelection(instant=false){
+    const top=row.getBoundingClientRect().top;
+    const bottom=stage.getBoundingClientRect().bottom;
+    const end=area.querySelector('.ec-next').getBoundingClientRect().bottom;
+    const heading=area.querySelector('.ec-head').getBoundingClientRect();
+    const room=innerHeight-(end-top);
+    const inset=top-heading.top;
+    let offset;
+    if(room>=inset+14) offset=inset+Math.min(42, Math.max(10,(room-inset)/2));
+    else offset=Math.min(22,Math.max(12,room/2));
+    // A short display prioritises the live example over the second row of tickets.
+    if(bottom-top+8>innerHeight) offset=Math.max(innerHeight-(bottom-top)-12,-row.offsetHeight-2);
+    if(Math.abs(top-offset)<5)return;
+    window.scrollBy({top:top-offset, behavior:instant ? 'instant' : movement()});
   }
   function select(i, mode = 'user') {
     current = (i + tabs.length) % tabs.length;
@@ -47,7 +56,7 @@
       history.replaceState(history.state, '', url);
       document.querySelectorAll('[data-locale]').forEach(a => { a.hash = url.hash; });
       if (mode === 'focus') tabs[current].focus({preventScroll:true});
-      requestAnimationFrame(scrollToSelection);
+      requestAnimationFrame(()=>scrollToSelection());
     }
   }
   function restore() {
@@ -56,10 +65,7 @@
     if(slot !== -1) {
       select(slot, 'restore');
       document.querySelectorAll('[data-locale]').forEach(a=>a.hash=location.hash);
-      requestAnimationFrame(()=>{ if(!row.getBoundingClientRect().height) return;
-        const y = row.getBoundingClientRect().top;
-        if(y < 12 || y > 160) window.scrollBy({top:y-24,behavior:'instant'});
-      });
+      requestAnimationFrame(()=>scrollToSelection(true));
     }
     else if(name === 'tickets' || name === 'work' || !name) select(0,'restore');
   }
@@ -133,6 +139,9 @@
     heroStill.src=new URL('portal.jpg',document.currentScript.src);
   }
   window.addEventListener('hashchange',restore);
-  window.addEventListener('pageshow',e=>{if(e.persisted)return; if(location.hash.startsWith('#ticket-'))restore()});
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted && location.hash==='#'+tabs[current].id && tabs[current].getBoundingClientRect().top<10)
+      requestAnimationFrame(()=>scrollToSelection(true));
+  });
   restore();
 })();

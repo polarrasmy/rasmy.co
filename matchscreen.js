@@ -62,7 +62,7 @@
     // Match the cuts on the Siwa loop to the changes of format.
     function roll() {
       if (!active || !visible() || reduced()) return;
-      if (video.readyState >= 1 && !video.seeking) video.currentTime = 0;
+      if (video.readyState >= 1 && !video.seeking && video.currentTime > .2) video.currentTime = 0;
       after(1540, () => setView(1));
       after(4530, () => setView(2));
     }
@@ -121,3 +121,4 @@
   reduce.addEventListener?.('change', adapt);
   pick(!!panel && !panel.hidden);
 })();
+
