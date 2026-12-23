@@ -32,7 +32,7 @@ class FilmPage(HTMLParser):
         if 'data-id' in a:
             i=a['data-id']
             assert expected[i]['category']==a['data-genre']
-            assert bool(a['data-story'])==(i in legacy)
+            assert bool(a['data-story'])
             self.movies.append(i)
         if 'data-film' in a:
             i=a['data-film']
@@ -44,7 +44,7 @@ class FilmPage(HTMLParser):
 
 for lang in ('','ar','zh'):
     for page in ('index','works'):
-        audit=FilmPage(ROOT/lang/(page+'.html'))
+        audit=FilmPage(ROOT/'dist'/lang/(page+'.html'))
         assert audit.kinds==list(GENRES)
         assert audit.posters==len(audit.movies)==len(expected)
         assert set(audit.movies)==set(expected) and audit.movies==audit.links

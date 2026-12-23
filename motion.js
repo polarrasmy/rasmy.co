@@ -4,7 +4,7 @@ const $=(q,root=document)=>root.querySelector(q), all=(q,root=document)=>Array.f
 const html=document.documentElement, header=$('.head'), menu=$('#menu'), language=$('#language'), langs=$('#languages');
 const low=matchMedia('(prefers-reduced-motion: reduce)');
 const dataSaver=navigator.connection?.saveData;
-const setting='rasmy.motion.1';
+const setting='rasmy.screening.motion.1';
 const saved=()=>{try{return localStorage.getItem(setting)}catch{}};
 let off=saved()==='off'||(saved()!=='on'&&(low.matches||dataSaver));
 function choose(open){
@@ -28,7 +28,7 @@ const groups=all('[data-motion]').filter(x=>x.dataset.motion);
 all('button[data-vimeo]').forEach(el=>{el.dataset.motion=el.dataset.vimeo;groups.push(el)});
 const geo=new Map(), live=new Map(), gone=new Map(), fail=new WeakMap();
 const orient=new Map(all('.still[data-port="1"]').map(x=>[x.dataset.id,9/16]));
-let initial=true, dialogBlocks=!!cinema?.open, job=0, cool=0, lastTick=0, elapsed=0, front=true;
+let dialogBlocks=!!cinema?.open, job=0, lastTick=0, elapsed=0, front=true;
 let hover=null, selected=0;
 function syncButtons(){
  html.classList.toggle('no-motion',off);
@@ -97,6 +97,7 @@ addEventListener('message',e=>{
  if(msg.method==='getVideoHeight')x.h=Number(msg.value);
  if(x.w&&x.h&&!x.sized){
   x.sized=true;orient.set(x.id,x.w/x.h);resize(x);
+  all('.still').filter(t=>t.dataset.id===x.id).forEach(t=>t.dataset.port=x.w<x.h?'1':'0');
   if(x.el.matches('.play')&&x.w<x.h)x.el.closest('.stage')?.classList.add('portrait');
  }
  if(!x.playing && (msg.event==='playing'||(msg.event==='timeupdate'&&msg.data?.seconds>.05))){
@@ -149,7 +150,8 @@ if(board){
  const progress=now=>{
    const delta=lastTick?Math.min(80,now-lastTick):0;lastTick=now;
    if(front&&!off&&!document.hidden&&!cinema?.open&&!header.classList.contains('open')&&langs.hidden&&!$('.feature-info:focus-within')&&!$('.feature-info:hover')){
-    elapsed+=delta;board.style.setProperty('--track',Math.min(elapsed/10500,1));
+    const pane=live.get($('.feature:not([aria-hidden]) .bleed'));
+    elapsed+=delta*(pane?.playing?1:.60);board.style.setProperty('--track',Math.min(elapsed/10500,1));
     if(elapsed>=10500)picks[(selected+1)%picks.length].click();
    }
    requestAnimationFrame(progress);
