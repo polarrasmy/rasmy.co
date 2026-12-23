@@ -3,7 +3,9 @@
 const $=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
 const html=document.documentElement,off=()=>html.classList.contains('no-motion');
 const reel=$('#reel'),onScreen=new Set(),clips=many('video.gr-loop');
-const tall=matchMedia('(max-aspect-ratio:1/1)');
+const tall=matchMedia('(max-aspect-ratio:7/10)');
+const square=matchMedia('(max-aspect-ratio:5/4)');
+const sourceFor=v=>(tall.matches&&v.dataset.tall)||(square.matches&&v.dataset.square)||v.dataset.file;
 const remotePreview=location.hostname==='raw.githack.com';
 const cached=new Map();
 window.rasmyMedia=async function(v,file){
@@ -24,7 +26,7 @@ function sync(){
    if(!v.paused)v.pause();
    continue;
   }
-  const file=v.dataset.tall&&tall.matches?v.dataset.tall:v.dataset.file;
+  const file=sourceFor(v);
   if(v.dataset.active!==file){
    v.classList.remove('has-frames');
    if(v===reel)document.body.classList.remove('in-cut');
@@ -45,8 +47,22 @@ if(clips.length&&'IntersectionObserver' in window){
  new MutationObserver(sync).observe(html,{attributes:true,attributeFilter:['class']});
  document.addEventListener('visibilitychange',sync);
  addEventListener('pageshow',sync);document.addEventListener('rasmy:loops',sync);
- if(tall.addEventListener)tall.addEventListener('change',sync);
- else tall.addListener(sync);
+ const reshape=()=>{
+   if(reel&&reel.dataset.active!==sourceFor(reel)){
+     reel.classList.remove('has-frames');
+     document.body.classList.remove('in-cut');
+     if(off()){
+       reel.removeAttribute('src');
+       delete reel.dataset.active;
+       reel.load();
+     }
+   }
+   sync()
+ };
+ for(const format of [tall,square]){
+   if(format.addEventListener)format.addEventListener('change',reshape);
+   else format.addListener(reshape);
+ }
 }
 if(reel){
  // Sync the title to decoded pictures, not to page-load time or a CSS timeline.
@@ -83,9 +99,9 @@ if(reel){
    keys[k].style.setProperty('--at',Math.min(1,Math.max(0,(time-start)/(end-start))));
  };
  const jump=async k=>{
-   const file=tall.matches?reel.dataset.tall:reel.dataset.file;
+   const file=sourceFor(reel);
    const n=++job;
-   const target=+keys[k].dataset.time+.04;
+   const target=+keys[k].dataset.time+(k===2 && off() ? .62 : .04);
    mark(target);
    await window.rasmyMedia(reel,file);
    if(n!==job)return;

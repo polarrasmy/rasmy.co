@@ -196,12 +196,17 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
 .index.in-cut .head:before,.index .head:has(.brand:focus-visible):before{opacity:0;transition-delay:0s}
 .index.in-cut .head .brand,.index .head .brand:focus-visible{opacity:1;pointer-events:auto;transition-delay:.14s}
 .index.in-cut .g-hero .g-herotext,.index.in-cut .g-shade:after{opacity:0;transition-duration:.22s}
-@media(orientation:landscape){
+@media(min-aspect-ratio:7/10){
  .index .g-poster img,.index #reel{object-position:22% center}
  .index #reel{transition:opacity .22s ease,object-position .65s var(--curve)}
  .index.in-cut #reel{object-position:50% center}
 }
-@media(max-aspect-ratio:1/1){
+@media(min-aspect-ratio:7/10) and (max-aspect-ratio:5/4){
+ .index .g-hero .g-herotext{width:44%;left:71%}
+ .index .g-hero .g-herotext img{width:36vw}
+ .index .g-hero .g-herotext p{font-size:clamp(13px,1.7vw,23px)}
+}
+@media(max-aspect-ratio:7/10){
  .index .g-hero .g-herotext{top:max(22%,128px);left:50%;width:90%}
  .index .g-hero .g-herotext img{width:min(57vw,32svh,440px)}
  .index .g-hero .g-herotext h1{gap:clamp(6px,.95svh,14px)}
