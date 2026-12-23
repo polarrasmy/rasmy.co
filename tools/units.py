@@ -47,6 +47,7 @@ def render(b):
             {body}
             <section class="ru-ai"><h2>{L('AI in the team','دور الذكاء الاصطناعي','团队如何使用 AI')}</h2><p>{assists[key]}</p></section>
             <div class="ru-exit"><a class="ru-cta" href="{request}">{cta}</a>
+               {textlink(route('contact')+'?type=product&amp;ref=unit-digital', L('Plan an app','ابدأ تطبيق','咨询应用')) if key=='digital' else ''}
                {textlink(route('group'), L('All teams','كل فرق رسمي','所有团队'))}</div>
           </div></article>'''
         b.page(slug, title, description, content, og=poster,
@@ -54,10 +55,10 @@ def render(b):
 
     # Two related frames. The cuts are linked to their individual case studies.
     pair = [
-        ('haval', 'haval-card.webp', L('HAVAL H6 HEV','هافال H6 HEV','哈弗 H6 HEV'),
-         L('Two headlights draw the eye to the badge at the centre of the grille.',
-           'بين نور الفانوسين، خطوط الشبكة بتاخد عينك لعلامة هافال في النص.',
-           '两束车灯之间，格栅的线条把视线引向中央的车标。')),
+        ('haval', 'blue.jpg', L('HAVAL Jolion Pro','هافال جوليان برو','哈弗 Jolion Pro'),
+         L('A headlight fills the frame before the cut to the side mirror.',
+           'نور الفانوس بيملا الكادر قبل ما نقطع للمراية الجانبية.',
+           '车灯照亮画面，接着切到后视镜。')),
         ('morshedy', 'morshedy.webp', L('Morshedy Group','مجموعة المرشدي','Morshedy 集团'),
          L('A row of lights lets the eye travel the length of a façade at night.',
            'نفس الضوء هنا بياخد عينك على امتداد الواجهة بالليل.',
@@ -157,7 +158,7 @@ def render(b):
              L('Websites and mobile apps, from the first sketch to launch. For King Long Egypt’s website, we brought two vehicles side by side on a phone.',
                'بنصمّم ونبرمج مواقع وتطبيقات موبايل من الفكرة للنشر. في موقع كينج لونج مصر، خلّينا العميل يقدر يقارن عربيتين على شاشة موبايل.',
                '从构思到上线，我们设计和开发网站与移动应用。金龙埃及网站让用户在手机上并排比较两款车。'),
-             L('Plan a website or app','ابدأ موقع أو تطبيق','咨询网站或应用'), digital, 'king-site.jpg')
+             L('Plan a website','ابدأ موقع','咨询网站'), digital, 'king-site.jpg')
 
     lab_art = 'rasmy-lab-ai-film-001.webp'
     labs = f'''<section class="ru-concept">
@@ -217,3 +218,4 @@ def render(b):
                'بنبني برامج حوالين الشغل اللي الفرق بتكرّره كل يوم، من تحضير درس لحد المتابعة بعد زيارة.',
                '围绕团队每天重复的工作开发软件，从课程准备到诊后跟进。'),
              L('Discuss a product','اتكلّم معانا عن منتج','咨询产品'), products, 'section1-image.webp')
+

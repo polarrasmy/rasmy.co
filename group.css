@@ -158,3 +158,16 @@
 @media(max-width:365px){.g-play small{display:none}.g-herotext p{font-size:14px}.g-down{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.g-lift.g-ready{opacity:1;transform:none}}
 @media(max-height:550px) and (orientation:landscape){.g-hero{min-height:360px}.g-herotext img{width:34vw}.g-herotext p{margin-top:12px}.g-console{bottom:22px}.g-seek{bottom:12px}.g-down{display:none}}
+@font-face{font-family:Alexandria;src:url('fonts/alexandria-arabic-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF}
+html:lang(ar){font-family:Inter,Alexandria,"Geeza Pro",Tahoma,sans-serif}
+:lang(ar) :is(.g-team b,.g-team span,.g-mast p,.g-play,.g-go,.g-plan label, .brief-needs label,.g-case small,.g-case p,.g-down,.g-below p){line-height:1.7;letter-spacing:normal}
+.g-compare b{top:74%}
+.g-shade{background:linear-gradient(180deg,#08080b9e,transparent 32%,transparent 60%,#08080bbb),#08090d59}
+body:not(:has(video,[data-motion],.stage,.poster)) .navend .motion-switch{display:none}
+.g-herotext p{font-weight:490}
+:lang(ar) .g-herotext p{font-size:clamp(15px,1.35vw,29px)}
+.g-herotext{filter:drop-shadow(0 2px 14px #0003)}
+.g-compare:focus-within{outline-width:1px}
+@media(max-width:640px){.g-team b:lang(ar){font-size:21px}.g-team span:not(.icon):lang(ar){font-size:13px}.g-title h2:lang(ar){font-size:34px}.g-mast h1:lang(ar){font-size:38px}.g-hero .g-herotext p:lang(ar){font-size:14px;max-width:82vw}.g-play:lang(ar){font-size:13px}.g-team strong{margin-bottom:2px}.g-console .motion-switch{width:44px;height:44px}.g-case small:lang(ar){font-size:12px}.g-case h3:lang(ar){font-size:25px}.g-beat p:lang(ar),.g-below p:lang(ar),.g-statement p:lang(ar),.g-match p:lang(ar),.g-mast p:lang(ar){font-size:16px}}
+@media(min-width:960px) and (max-width:1150px){.head .brand img{width:90px}.head .ncta{padding-inline:13px}}
+

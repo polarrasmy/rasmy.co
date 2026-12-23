@@ -59,6 +59,14 @@ if(reel){
  let tick=()=>{hero.style.setProperty('--t',reel.currentTime/14);hero.classList.toggle('is-ending',reel.currentTime>=11.55)};
  reel.addEventListener('timeupdate',tick);
  reel.addEventListener('ended',()=>{exit();sync()});
+ reel.addEventListener('error',()=>{
+  if(screening)exit();
+  watch.hidden=true;
+  toggle.hidden=true;
+  hero.classList.remove('is-ending');
+  reel.removeAttribute('src');
+  reel.load();
+ });
  watch.addEventListener('click',()=>{
   if(screening){exit();sync();return}
   if(off())toggle.click();

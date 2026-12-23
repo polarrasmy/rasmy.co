@@ -84,7 +84,7 @@ sound()
 for w,h,f in [(1280,720,'connection'),(608,1080,'portrait')]:
  title(w,h)
  cut(plan,w,h,f+'.mp4',True)
-still(plan[1],2.64,1280,720,'beam')
+run('-ss',1.36,'-i',H,'-vf','crop=672:378:0:421,scale=1280:720','-frames:v',1,'-q:v',2,D/'beam.jpg')
 still(plan[2],35.08,1280,720,'rig')
 still(plan[2],35.84,1280,720,'opening')
 still(plan[0],.66,1120,630,'blue')
@@ -95,4 +95,5 @@ cut([plan[0],plan[1],plan[4],plan[9],(H,335,34,540,932,1080,1920)],832,468,'hava
 cut([plan[-1],plan[6],plan[7],plan[2],plan[8],(M,1105,13,940,510,1860,1080)],832,468,'morshedy.mp4')
 run('-i',K,'-t',6.9,'-vf','scale=832:468','-an',*mp(23),D/'king.mp4')
 print(T)
+
 
