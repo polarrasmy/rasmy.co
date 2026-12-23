@@ -4,17 +4,22 @@ html{--glide:cubic-bezier(.26,.03,.13,1);--soft:cubic-bezier(.18,.76,.21,1)}
 html [style*="view-transition-name"]:not(.on-track),html .kg :is(.kg-head h1,.kg-cover):not(.on-track){view-transition-name:none!important}
 .on-track{view-transition-class:picture}
 .head{view-transition-name:rasmy-head}
-@keyframes leave-shot{to{opacity:0;transform:scale(.992)}}
-@keyframes enter-shot{from{opacity:.12;transform:translateY(15px) scale(1.008)}}
-@keyframes return-shot{from{opacity:.24;transform:translateY(-14px)}}
-@keyframes unmask{from{opacity:.35;clip-path:inset(3% 3% 5% round 32px)}to{opacity:1;clip-path:inset(0 round 0)}}
-@keyframes settle{from{opacity:.45;transform:translateY(25px)}}
-::view-transition-group(*){animation-duration:.61s;animation-timing-function:var(--glide)}
-::view-transition-old(root){animation:leave-shot .36s ease-in both;mix-blend-mode:normal}
-::view-transition-new(root){animation:enter-shot .54s var(--soft) both;mix-blend-mode:normal}
+.on-track:is(h1,h2,h3,strong){view-transition-class:lettering}
+@keyframes leave-shot{to{transform:scale(.99);opacity:.84}}
+@keyframes enter-shot{from{clip-path:inset(100% 0 0 round 24px 24px 0 0);transform:translateY(18px)}to{clip-path:inset(0 round 0);transform:none}}
+@keyframes return-shot{from{clip-path:inset(0 0 100% round 0 0 24px 24px);transform:translateY(-16px)}to{clip-path:inset(0 round 0);transform:none}}
+@keyframes unmask{from{clip-path:inset(50% 0 50% round 18px);transform:scale(1.018)}to{clip-path:inset(0 round 0);transform:none}}
+@keyframes ink-out{to{opacity:0}}
+@keyframes ink-in{from{opacity:0}to{opacity:1}}
+::view-transition-group(*){animation-duration:.53s;animation-timing-function:var(--glide)}
+::view-transition-old(root){animation:leave-shot .48s var(--glide) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:enter-shot .48s var(--glide) both;mix-blend-mode:normal}
 html[data-arrival=back]::view-transition-new(root){animation-name:return-shot}
-html[data-arrival=focus]::view-transition-new(root){animation:unmask .61s var(--glide) both}
-html[data-arrival=brief]::view-transition-new(root),html[data-arrival=shelf]::view-transition-new(root){animation:settle .5s var(--soft) both}
+html[data-arrival=focus]::view-transition-new(root){animation:unmask .55s var(--glide) both}
+html[data-arrival=brief]::view-transition-new(root),html[data-arrival=shelf]::view-transition-new(root){animation-duration:.42s}
+::view-transition-group(.lettering){z-index:3;animation-duration:.56s;animation-timing-function:var(--glide)}
+::view-transition-old(.lettering){animation:ink-out .18s ease-out both}
+::view-transition-new(.lettering){animation:ink-in .32s .18s ease-out both}
 ::view-transition-group(rasmy-head){z-index:20;animation-duration:.36s}
 ::view-transition-old(.picture),::view-transition-new(.picture){height:100%;width:100%;object-fit:cover;animation-duration:.53s}
 ::view-transition-group(.picture){z-index:2;animation-duration:.66s;animation-timing-function:var(--glide)}
@@ -179,4 +184,3 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
  .hall-notes .rush-question{grid-row:2}
  .rush-hall .hall-notes{margin-top:24px}
 }
-
