@@ -250,7 +250,7 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
 .splice .playcut i{height:0;width:0;border:7px solid transparent;border-inline-start:11px solid currentColor;direction:ltr;border-right:none}
 .splice .playcut[aria-pressed=true] i{width:12px;height:12px;border:none;background:#151515;border-radius:1px}
 .kg-cover{min-width:0}
-.kg-trace{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:8/5;border-radius:calc(.77 * var(--r));background:#0b0b0d;box-shadow:0 10px 28px #54342019,0 0 0 1px #1617181c;--cut:34%}
+.kg-trace{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:8/5;border-radius:calc(.77 * var(--r));background:#0b0b0d;box-shadow:0 10px 28px #54342019,0 0 0 1px #1617181c;--cut:67%}
 .kg-trace img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kg-trace .trace-sheet{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
 .kg-trace>span{position:absolute;inset:0 auto 0 var(--cut);width:2px;background:#c82f27}
@@ -301,3 +301,18 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
  .index .g-herotext p{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.edit-strip span,.ease-split *{transition:none!important}}
+/* Keep the split handle reachable when a complete plate is selected. */
+.splice .g-compare>i{left:clamp(0px,var(--cut),calc(100% - 1px))}
+.kg-trace>span{left:clamp(0px,var(--cut),calc(100% - 2px))}
+.splice .g-compare.edge>i,.kg-trace.edge>span{opacity:0}
+.splice .g-compare.edge:focus-within>i,.kg-trace.edge:focus-within>span{opacity:1}
+@media(max-width:365px){
+ .edit-tools{gap:6px}
+ .edit-strip{gap:2px}
+ .edit-strip button{width:calc((100vw - 104px)/6)}
+ .edit-links a{font-size:13px}
+ .edit-links a:first-child{padding:0 14px}
+ .edit-links{gap:16px}
+ .splice figcaption button{font-size:12px}
+}
+

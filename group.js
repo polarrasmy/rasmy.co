@@ -98,6 +98,7 @@ function splitter(element,controls,stop){
  const left=range.dataset.left||jumps[0].textContent,right=range.dataset.right||jumps[1].textContent;
  const paint=()=>{
     element.style.setProperty('--cut',range.value+'%');
+    element.classList.toggle('edge',range.value==='100'||range.value==='0');
     range.setAttribute('aria-valuetext',left+' '+range.value+'%, '+right+' '+(100-range.value)+'%');
     jumps.forEach(b=>b.setAttribute('aria-pressed',String(range.value===b.dataset.position)));
  };
