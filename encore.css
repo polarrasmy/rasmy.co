@@ -251,12 +251,12 @@ html.no-motion .ec *{animation:none!important;transition:none!important}
  .ec .mx-copy h3:lang(ar){font-size:clamp(31px,3.22vw,73px)}
 }
 .ec .mx-image video{object-position:44% 48%}
-.ec .mx-phone-acts .mx-save:lang(ar){font-size:clamp(12px,2.65cqh,16px)}
-.ec .mx-phone-acts .mx-save:lang(ar) svg{width:clamp(12px,3.25cqh,17px)}
+.ec .mx-phone-acts .mx-save:lang(ar){font-size:clamp(12px,calc(2.65 * var(--mx-h)),16px)}
+.ec .mx-phone-acts .mx-save:lang(ar) svg{width:clamp(12px,calc(3.25 * var(--mx-h)),17px)}
 .ec .mx-phone-acts .mx-save span:lang(ar){white-space:nowrap}
 @media(max-width:760px){
  .ec .mx-apptitle{left:6%;right:6%}
- .ec .mx-scene[data-view="2"] .mx-screen{width:clamp(172px,63cqh,196px)}
+ .ec .mx-scene[data-view="2"] .mx-screen{width:clamp(172px,calc(63 * var(--mx-h)),196px)}
  .ec .mx-phone-acts .mx-save:lang(ar){font-size:12px}
  .ec .mx-phone-acts .mx-save{gap:4px}
 }
