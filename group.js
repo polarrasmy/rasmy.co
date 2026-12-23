@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),many=s=>[...document.querySelectorAll(s)];
 const html=document.documentElement,off=()=>html.classList.contains('no-motion');
 const reel=$('#reel'),onScreen=new Set(),clips=many('video.gr-loop');
-const tall=matchMedia('(max-aspect-ratio:4/5)');
+const tall=matchMedia('(max-aspect-ratio:1/1)');
 const remotePreview=location.hostname==='raw.githack.com';
 const cached=new Map();
 window.rasmyMedia=async function(v,file){
@@ -27,6 +27,7 @@ function sync(){
   const file=v.dataset.tall&&tall.matches?v.dataset.tall:v.dataset.file;
   if(v.dataset.active!==file){
    v.classList.remove('has-frames');
+   if(v===reel)document.body.classList.remove('in-cut');
    window.rasmyMedia(v,file).then(sync);
    continue;
   }
@@ -48,10 +49,27 @@ if(clips.length&&'IntersectionObserver' in window){
  else tall.addListener(sync);
 }
 if(reel){
- reel.addEventListener('playing',()=>reel.classList.add('has-frames'));
- reel.addEventListener('error',()=>reel.classList.remove('has-frames'));
-}
-if(reel){
+ // Sync the title to decoded pictures, not to page-load time or a CSS timeline.
+ const titleAt=time=>{
+   const inCut=time>=1.23&&time<10.6&&reel.classList.contains('has-frames');
+   document.body.classList.toggle('in-cut',inCut);
+ };
+ const showFrame=()=>{
+   reel.classList.add('has-frames');
+   titleAt(reel.currentTime);
+ };
+ reel.addEventListener('playing',showFrame);
+ reel.addEventListener('error',()=>{
+   reel.classList.remove('has-frames');
+   titleAt(0);
+ });
+ if(reel.requestVideoFrameCallback){
+   const follow=(now,frame)=>{
+     titleAt(frame.mediaTime);
+     reel.requestVideoFrameCallback(follow);
+   };
+   reel.requestVideoFrameCallback(follow);
+ }else reel.addEventListener('timeupdate',()=>titleAt(reel.currentTime));
  const track=$('.edit-strip'),keys=many('.edit-strip button');
  let selected=-1,job=0;
  const mark=(time)=>{
@@ -61,7 +79,7 @@ if(reel){
      keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
      selected=k;
    }
-   const start=+keys[k].dataset.time,end=keys[k+1]?+keys[k+1].dataset.time:10.25;
+   const start=+keys[k].dataset.time,end=keys[k+1]?+keys[k+1].dataset.time:(reel.duration||11.5);
    keys[k].style.setProperty('--at',Math.min(1,Math.max(0,(time-start)/(end-start))));
  };
  const jump=async k=>{
@@ -83,7 +101,7 @@ if(reel){
  };
  keys.forEach((b,k)=>b.addEventListener('click',()=>jump(k)));
  reel.addEventListener('timeupdate',()=>mark(reel.currentTime));
- reel.addEventListener('seeked',()=>{reel.classList.add('has-frames');mark(reel.currentTime)});
+ reel.addEventListener('seeked',()=>{showFrame();mark(reel.currentTime)});
  track.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
     const k=(keys.indexOf(e.target)+(e.key==='ArrowRight'?1:-1)+keys.length)%keys.length;

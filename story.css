@@ -185,9 +185,34 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
  .rush-hall .hall-notes{margin-top:24px}
 }
 /* The cut. A contact strip on the opening film, and one split between two sources. */
-.index .g-hero .g-herotext{bottom:5%}
-.index .g-hero .g-shade{background:linear-gradient(180deg,#0b080888,transparent 29%,#160e0920 63%,#0b0908b0),#140e0a1f}
-.index .g-herotext p{font-weight:460;margin-block-start:22px;text-shadow:0 2px 18px #23130880}
+/* Keep the box-office window free. The title moves to the masthead during the cut. */
+.index .g-hero .g-herotext{position:absolute;inset:46% auto auto 72%;width:39%;transform:translate(-50%,-50%);transition:opacity .32s ease-out}
+.index .g-hero .g-herotext img{width:min(30vw,55svh,680px)}
+.index .g-hero .g-herotext p{font-weight:460;margin-block-start:clamp(12px,2.2svh,28px);text-shadow:0 1px 8px #080704ab}
+.index .g-hero .g-shade{background:linear-gradient(180deg,#070709b5,transparent 24%,transparent 67%,#080709bb)}
+.index .g-shade:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 39% 49% at 72% 46%,#0c0a0b66,transparent);transition:opacity .32s ease-out}
+.index .head:before{transition:opacity .13s ease-out .14s}
+.index .head .brand{visibility:visible;opacity:0;pointer-events:none;transition:opacity .13s ease-out}
+.index.in-cut .head:before,.index .head:has(.brand:focus-visible):before{opacity:0;transition-delay:0s}
+.index.in-cut .head .brand,.index .head .brand:focus-visible{opacity:1;pointer-events:auto;transition-delay:.14s}
+.index.in-cut .g-hero .g-herotext,.index.in-cut .g-shade:after{opacity:0;transition-duration:.22s}
+@media(orientation:landscape){
+ .index .g-poster img,.index #reel{object-position:22% center}
+ .index #reel{transition:opacity .22s ease,object-position .65s var(--curve)}
+ .index.in-cut #reel{object-position:50% center}
+}
+@media(max-aspect-ratio:1/1){
+ .index .g-hero .g-herotext{top:max(22%,128px);left:50%;width:90%}
+ .index .g-hero .g-herotext img{width:min(57vw,32svh,440px)}
+ .index .g-hero .g-herotext h1{gap:clamp(6px,.95svh,14px)}
+ .index .g-hero .g-herotext h1 span{font-size:clamp(11px,1.65svh,19px)}
+ .index .g-hero .g-herotext p{margin-block-start:clamp(6px,1.15svh,14px)}
+ .index .g-shade:after{background:linear-gradient(180deg,#06080a18,#04070b5c 22%,transparent 42%)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .index .g-hero .g-herotext p{margin-top:7px;font-size:13px}
+ .index .g-hero .g-herotext{width:48%}
+}
 .edit-console{position:absolute;inset:auto calc(var(--pad) - var(--outer)) clamp(18px,3vw,54px);display:flex;align-items:center;justify-content:space-between;gap:24px;direction:ltr}
 .edit-links,.edit-tools,.edit-strip,.edit-links a{display:flex;align-items:center}
 .edit-links{gap:2.1vw;direction:ltr}
@@ -199,7 +224,7 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
 .edit-tools .motion-switch{width:46px;height:46px;background:#1c19196b;border-color:#fff7}
 .edit-strip{gap:4px}
 .edit-strip button{--at:0;position:relative;width:clamp(48px,5.3vw,96px);height:clamp(44px,3.6vw,65px);isolation:isolate}
-.edit-strip span{display:block;width:100%;height:95%;border-radius:6px;background:url('opening-strip.jpg') no-repeat calc(var(--n) * 20%) center/600% 100%;opacity:.7;box-shadow:inset 0 0 0 1px #ffffff42;transition:opacity .18s,transform .27s var(--soft)}
+.edit-strip span{display:block;width:100%;height:95%;border-radius:6px;background:url('box-strip.jpg') no-repeat calc(var(--n) * 20%) center/600% 100%;opacity:.7;box-shadow:inset 0 0 0 1px #ffffff42;transition:opacity .18s,transform .27s var(--soft)}
 .edit-strip button[aria-pressed=true] span{opacity:1;box-shadow:inset 0 0 0 1.5px white}
 .edit-strip button:after{content:'';position:absolute;inset:auto 3px -4px;background:white;height:2px;transform-origin:left;transform:scaleX(0)}
 .edit-strip button[aria-pressed=true]:after{transform:scaleX(var(--at));transition:transform .24s linear}
@@ -266,14 +291,12 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
  .edit-links{gap:32px}
  .edit-strip button{width:clamp(40px,11vw,78px)}
  .edit-tools{gap:12px}
- .index .g-hero .g-herotext{bottom:8%}
  .edit-links a:first-child{min-height:46px;padding:0 18px}
  .splice .g-compare{height:51svh;max-height:76vw}
  .splice-caption{align-items:flex-start;flex-direction:column}
  .splice-caption h1{font-size:clamp(30px,5.25vw,43px)}
 }
 @media(max-width:610px){
- .index .g-hero .g-herotext{bottom:9%}
  .edit-strip{gap:3px}
  .edit-strip span{height:76%;border-radius:5px}
  .edit-strip button{width:calc((100vw - 125px)/6)}
@@ -297,8 +320,6 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
  .edit-strip button{width:6vw}
  .edit-tools{gap:8px}
  .edit-links a:first-child{min-height:44px;padding:0 14px}
- .index .g-hero .g-herotext{bottom:0}
- .index .g-herotext p{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.edit-strip span,.ease-split *{transition:none!important}}
 /* Keep the split handle reachable when a complete plate is selected. */
