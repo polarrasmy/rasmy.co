@@ -55,3 +55,9 @@
 .founder-credit:hover strong{text-decoration:underline}.credit{padding-block:clamp(3rem,6vw,6rem)}
 .credit-image img{object-fit:cover}.credit-copy strong{color:var(--ink)}
 @media(max-width:980px){.hero .hero-index{display:flex;margin-top:1.5rem;padding-top:1rem}.credit-image{min-height:0;aspect-ratio:16/9}}
+
+.modal .watch-direct{position:absolute;left:0;bottom:calc(100% + .65rem);color:white;display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:.9rem}
+.modal .modal-inner{width:min(1100px,100%,calc((100dvh - 8rem)*16/9))}
+.modal.portrait .modal-inner{width:min(100%,calc((100dvh - 8rem)*9/16))}
+.modal.portrait .video{padding-top:177.77778%}
+@media(max-height:440px){.modal .watch-direct{white-space:nowrap;left:50%;transform:translateX(-50%);bottom:100%}.modal .close{position:fixed;top:5px;bottom:auto;right:8px}}

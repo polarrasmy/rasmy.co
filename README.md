@@ -10,6 +10,6 @@ Edit the six amounts once in PRICES in tools/rates.py. Run python tools/rates.py
 
 ## Contact and review
 
-Direct submission is limited to the two HTTPS production origins and needs a separately enabled receiver. The request contains project details, contact preferences, an ephemeral request ID, timing and consent. Confirm host ownership, retention, abuse controls and a successful isolated integration check before release. A confirmation requires a valid server receipt. Copy, email and WhatsApp remain available for manual contact. Opening a draft does not send a message.
+Direct submission is limited to the two HTTPS production origins and the production receiver. The request contains project details, contact preferences, an ephemeral request ID, timing and consent. Confirm host ownership, retention, abuse controls and a successful isolated integration check before release. A confirmation requires a valid server receipt. Copy, email and WhatsApp remain available for manual contact. Opening a draft does not send a message.
 
-Before publication, verify each role, still, video and usage permission, test playback and captions, check touch and keyboard navigation, review rate cards and retest the live destination. Keep confidential proposals, credentials, client data and costing models outside this repo.
+On each release, verify each role, still, video and usage permission, test playback and captions, check touch and keyboard navigation, review rate cards and retest the live destination. Keep confidential proposals, credentials, client data and costing models outside this repo.
