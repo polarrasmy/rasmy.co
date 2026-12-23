@@ -31,6 +31,8 @@
       else frame.setAttribute('aria-hidden','true');
       buttons[number].setAttribute('aria-pressed',String(slide === number));
     });
+    strip.dataset.slide = String(slide);
+    document.dispatchEvent(new Event('rasmy:slide'));
     $('.counter b').textContent = String(slide+1).padStart(2,'0');
   }
   buttons.forEach((button,i) => button.addEventListener('click', () => cycle(i)));
@@ -104,6 +106,7 @@
     all('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(view===b.dataset.view)));
     grid.classList.toggle('as-list',view==='list');
     if (update) writeUrl();
+    document.dispatchEvent(new Event('rasmy:filter'));
   }
   $('.jump')?.addEventListener('click', () => {
     expanded=true;
@@ -117,6 +120,7 @@
     view = params.get('view')==='list' ? 'list':'tiles';
     query.value = (params.get('q') || '').slice(0,96);
     filter(false);
+    all('[data-locale]').forEach(a=>{ a.search=location.search; a.hash=location.hash; });
     const selected = byId.get(params.get('film'));
     if (selected) screen(selected, false);
     else if (modal.open) dismiss(false);
@@ -145,6 +149,7 @@
     const first = !modal.open;
     if (first) restore = origin || document.activeElement;
     active = tile;
+    document.dispatchEvent(new Event('rasmy:playing'));
     queue = matches.includes(tile) ? matches : tiles;
     $('#film-name').textContent = title;
     $('#film-meta').textContent = [$('.genre',tile).textContent,$('.time',tile).textContent].join(' · ');
@@ -164,6 +169,9 @@
     player.referrerPolicy='strict-origin-when-cross-origin';
     player.src='https://player.vimeo.com/video/'+id+'?autoplay=1&dnt=1&playsinline=1';
     projection.classList.toggle('tall',tile.dataset.port==='1');
+    if(programme.dataset.playlist) player.addEventListener('load',()=>{
+      player.contentWindow?.postMessage(JSON.stringify({method:'addEventListener',value:'ended'}),'https://player.vimeo.com');
+    });
     if (!update && first) {
       // A shared URL opens a poster. Contact the Vimeo player only after a gesture.
       const poster = $('.poster img',tile)?.cloneNode(true);
@@ -172,12 +180,14 @@
       projection.replaceChildren(...(poster?[poster]:[]),button);
     } else projection.replaceChildren(player);
     if (first) modal.showModal();
+    document.dispatchEvent(new Event('rasmy:sync'));
     if (update) writeUrl(id,first);
   }
   function dismiss(update = true) {
     projection.replaceChildren();
     modal.close();
     active = null;
+    document.dispatchEvent(new Event('rasmy:sync'));
     if (update) {
       if (history.state?.screening) history.back();
       else writeUrl();
@@ -213,7 +223,7 @@
   copying.addEventListener('click',async () => {
     const id = active.dataset.id;
     const share = location.protocol==='file:' ? 'https://vimeo.com/'+id :
-      new URL('./works.html?film='+id,location.href).href;
+      new URL(programme.dataset.playlist ? location.pathname+'?film='+id : './works.html?film='+id,location.href).href;
     try {
       await navigator.clipboard.writeText(share);
       if (active?.dataset.id!==id) return;
@@ -225,6 +235,11 @@
       manual.hidden = false;
       manual.select();
     }
+  });
+  if(programme.dataset.playlist) window.addEventListener('message',e=>{
+    if(e.origin!=='https://player.vimeo.com'||!active||!modal.open||e.source!==$('iframe',projection)?.contentWindow)return;
+    let msg=e.data;try{if(typeof msg==='string')msg=JSON.parse(msg)}catch{return}
+    if(msg?.event==='ended'&&queue.indexOf(active)<queue.length-1)move(1);
   });
   window.addEventListener('popstate',restoreParams);
   restoreParams();

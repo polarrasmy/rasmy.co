@@ -49,8 +49,8 @@ validate(PROGRAMME)
 def icon(name):
     strokes = {
       'play':'<path fill="currentColor" stroke="none" d="M5 3.8q0-1.7 1.5-.9l15 8.2q1.5.9 0 1.8l-15 8.2q-1.5.8-1.5-.9Z"/>',
-      'left':'<path d="M21 12H3m7.5-7.5L3 12l7.5 7.5"/>',
-      'right':'<path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/>',
+      'left':'<path d="M15.5 5 8.5 12l7 7"/>',
+      'right':'<path d="M8.5 5 15.5 12l-7 7"/>',
       'down':'<path d="M12 2v19m-8-8 8 8 8-8"/>',
       'search':'<circle cx="10.5" cy="10.5" r="7.45"/><path d="m16 16 5.5 5.5"/>',
       'grid':'<path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zM13.5 2H22v8.5h-8.5zM2 13.5h8.5V22H2zM13.5 13.5H22V22h-8.5z"/>',
@@ -62,13 +62,15 @@ def icon(name):
     }
     return f'<svg class="i-{name}" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{strokes[name]}</svg>'
 
-def render(locale, posters, route, home):
+def render(locale, posters, route, home, playlist=None):
+    import motion
     lang = ['en','ar','zh'].index(locale)
     def t(*x): return x[lang]
     def label(cat): return t(*GENRES[cat])
     existing = {video:(route(slug),'/'+img,vertical) for slug,video,img,_,vertical in posters}
     movies = {m['id']:m for m in PROGRAMME}
     keys = PRIORITY + [i for i in movies if i not in PRIORITY]
+    if playlist: keys=playlist
     total = len(keys)
     play = t('Play film','شغّل الفيلم','播放影片')
     def source(k):
@@ -90,34 +92,36 @@ def render(locale, posters, route, home):
         category = movie['category']
         time = escape(movie.get('duration',''))
         slug,_,port = existing.get(k,('','',False))
+        if not slug: slug = route(motion.route_name(k,posters))
         tag = f'<bdi>{heading}</bdi>'
         return f'''<article class="still" data-id="{k}" data-year="{movie['year']}" data-genre="{category}" data-keywords="{term}" data-story="{slug}" data-port="{int(port or movie.get('vertical',False))}">
 <a class="cue" href="{sid(k)}" data-film="{k}" aria-label="{play} · {heading}">
-<div class="poster"><span class="altfilm" aria-hidden="true">{tag}</span>{cover(k)}<span class="cue-play">{icon('play')}</span><span class="time" dir="ltr">{time}</span></div>
-<div class="caption"><h3>{tag}</h3><span class="genre">{label(category)}</span></div><span class="rowtime" dir="ltr">{time}</span></a></article>'''
+<div class="poster" data-motion="{k}"><span class="altfilm" aria-hidden="true">{tag}</span>{cover(k)}<span class="cue-play">{icon('play')}</span><span class="time" dir="ltr">{time}</span></div>
+<div class="caption"><h3>{tag}</h3><span class="genre">{label(category)}</span></div><span class="rowtime" dir="ltr">{time}</span></a>{motion.details(k,posters,route,t)}</article>'''
     body = ''
     if home:
         panes,buttons = [],[]
         for j,(k,name,sub) in enumerate(FEATURES):
             time = escape(movies[k].get('duration',''))
             panes.append(f'''<article class="feature f-{j}" {'inert aria-hidden="true"' if j else ''}>
-<div class="bleed">{cover(k, j==0)}</div>
+<div class="bleed" data-motion="{k}">{cover(k, j==0)}</div>
 <div class="feature-info">
 <div class="bill">{label(movies[k]["category"])}<span></span>{t(*sub)}</div>
-<h2 dir="ltr">{name}</h2>
-<a href="{sid(k)}" class="ticket" data-film="{k}" aria-label="{play} · {name}">{icon('play')}{play}<b dir="ltr">{time}</b></a>
+<h2 dir="ltr"><a href="{route(motion.route_name(k,posters))}">{name}</a></h2>
+<a href="{sid(k)}" class="ticket" data-film="{k}" aria-label="{play} · {name}">{icon('play')}{play}<b dir="ltr">{time}</b></a>{motion.details(k,posters,route,t)}
 </div></article>''')
-            buttons.append(f'''<button class="slide-pick" aria-label="{t("Show","اعرض","查看")} {name}" aria-pressed="{str(j==0).lower()}">{cover(k)}</button>''')
+            buttons.append(f'''<button class="slide-pick" data-motion="{k}" aria-label="{t("Show","اعرض","查看")} {name}" aria-pressed="{str(j==0).lower()}">{cover(k)}</button>''')
         body = f'''<section class="billboard" aria-label="{t('Featured films','اختياراتنا','精选作品')}"><h1 class="sr">RASMY · {t('Film studio in Egypt and China','استوديو أفلام في مصر والصين','埃及与中国影视工作室')}</h1>
 {''.join(panes)}
-<div class="programline">
+<div class="programline">{motion.toggle(t)}
 <a href="#work" class="jump">{icon("down")}{t("Browse all films","كل الأفلام","浏览全部影片")}</a>
 <div class="reel" dir="ltr">
 <div class="picks-row">{''.join(buttons)}</div>
-<div class="stepper"><button type="button" aria-label="{t('Previous feature','الاختيار السابق','上一部精选影片')}" data-step="-1">{icon('left')}</button><span class="counter" aria-live="polite"><b>01</b> / {len(FEATURES):02}</span><button type="button" aria-label="{t('Next feature','الاختيار التالي','下一部精选影片')}" data-step="1">{icon('right')}</button></div></div>
+<div class="stepper"><button type="button" aria-label="{t('Previous feature','الاختيار السابق','上一部精选影片')}" data-step="-1">{icon('left')}</button><span class="counter"><b>01</b> / {len(FEATURES):02}</span><button type="button" aria-label="{t('Next feature','الاختيار التالي','下一部精选影片')}" data-step="1">{icon('right')}</button></div></div>
 </div></section>'''
     h = 'h2' if home else 'h1'
     archiveTitle=t('Film library','مكتبة الأفلام','作品库')
+    if playlist: archiveTitle=t('In this collection','أفلام المجموعة','影单影片')
     note=t('From Pola Rasmy’s archive. His role varies by film.','من أرشيف بولا رسمي. دوره بيختلف من فيلم للتاني.','Pola Rasmy 的作品档案。他在每部影片中担任的工作各不相同。')
     buttons = ''.join(f'<button type="button" data-kind="{cat}" aria-pressed="{str(cat=="all").lower()}">{label(cat)}</button>' for cat in GENRES)
     contents = ''.join(art(k) for k in keys)
@@ -138,8 +142,8 @@ def render(locale, posters, route, home):
 <div class="screen-foot">
 <div class="options"><a id="external" target="_blank" rel="noopener noreferrer">Vimeo {icon('share')}</a>
 <button id="copy-link" data-done="{t("Copied","اتنسخ","已复制")}">{icon('copy')}<span>{t("Copy link","انسخ الرابط","复制链接")}</span></button>
-<a id="story">{t("Film notes","عن الفيلم","影片介绍")} {icon("share")}</a></div>
+<a id="story">{t("Film page","صفحة الفيلم","影片页面")} {icon("share")}</a></div>
 <div class="stepper" dir="ltr"><button data-nav="-1" aria-label="{t('Previous film','الفيلم السابق','上一部')}">{icon("left")}</button><span id="sequence"></span><button data-nav="1" aria-label="{t('Next film','الفيلم التالي','下一部')}">{icon("right")}</button></div></div>
 <input class="copymanual" dir="ltr" aria-label="{t('Film link','رابط الفيلم','影片链接')}" readonly hidden>
 </div></dialog>'''
-    return body
+    return body.replace('id="work" class="programme"','id="work" class="programme screening-set" data-playlist="1"') if playlist else body
