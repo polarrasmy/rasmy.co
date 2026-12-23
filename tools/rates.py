@@ -195,6 +195,7 @@ def create_card(lang):
     text(0, 66 if rtl else 72, 420, heading, 31, True)
     text(430, 88, 89, 'USD', 12, True, blue, end=True, latin=True)
     intro_end = 115 + text(0, 115, 519, intro, 10, fill=gray)
+    intro_end += 3 + text(0, intro_end + 3, 519, 'Pola Raafat Rasmy Gindy   /   Camera Crew   /   Fountain of Youth   /   Apple TV+', 9, True, blue, latin=True, link='https://tv.apple.com/us/movie/fountain-of-youth/umc.cmc.z5xrwbjg3gergiowhrzg61tq')
     rule(max(intro_end + 11, 146), True)
 
     psize = {'en': 10.0, 'ar': 9.5, 'zh': 10.5}[lang]

@@ -4,7 +4,7 @@ Independent film direction and production. The current website is static. GitHub
 
 ## Editing
 
-Open index.html, works.html and about.html through a local HTTP server. The homepage loads studio.css, brief.js, local stills and the bundled Inter font. The old credit URL is retained as an unindexed archive page. Check the sitemap and 404 page when changing paths. Keep Pola-Rasmy-QR.png in place.
+Open index.html, works.html and about.html through a local HTTP server. The homepage loads studio.css, brief.js, local stills and the bundled Inter font. The Fountain of Youth page identifies the founder’s Camera Crew credit separately from studio commissions. Check the sitemap and 404 page when changing paths. Keep Pola-Rasmy-QR.png in place.
 
 Edit the six amounts once in PRICES in tools/rates.py. Run python tools/rates.py to regenerate the homepage amounts and three PDF files, followed by python tools/rates.py --check. See the script for local dependencies. If scope or terms change, review all three translations. Use only approved public rates and credits.
 

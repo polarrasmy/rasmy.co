@@ -48,3 +48,10 @@
  .contact-inner{grid-template-columns:minmax(0,1fr)}.brief .brief-row{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:720px){.menu-open .nav-links{padding-block:75px 24px;gap:.55rem;justify-content:flex-start}}
+
+.hero-index a.founder-credit{display:grid;text-decoration:none;gap:.12rem;line-height:1.45}
+.founder-credit small{color:var(--blue);font-weight:650;letter-spacing:.08em;font-size:.66rem}
+.founder-credit strong{font-size:1rem;font-weight:600}.founder-credit span{font-size:.84rem;color:var(--muted)}
+.founder-credit:hover strong{text-decoration:underline}.credit{padding-block:clamp(3rem,6vw,6rem)}
+.credit-image img{object-fit:cover}.credit-copy strong{color:var(--ink)}
+@media(max-width:980px){.hero .hero-index{display:flex;margin-top:1.5rem;padding-top:1rem}.credit-image{min-height:0;aspect-ratio:16/9}}
