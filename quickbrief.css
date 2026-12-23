@@ -1,0 +1,32 @@
+/* Quick starts remain subordinate to the editable brief. */
+.g-plan .qb{margin-bottom:clamp(21px,2.3vw,40px)}
+.qb-row,.qb-works,.qb-picks,.qb-works nav,.qb-works a{display:flex;align-items:center;gap:10px}
+.qb-row,.qb-works{gap:clamp(16px,2.1vw,38px)}
+.qb-row>span,.qb-works>span{font-size:clamp(14px,1.05vw,19px);font-weight:500;color:var(--dim);white-space:nowrap;flex:none}
+.qb-picks,.qb-works nav{flex-wrap:wrap}
+.qb .qb-picks button{padding:9px clamp(14px,1.4vw,25px);font-size:clamp(14px,1.07vw,20px);letter-spacing:-.01em;font-weight:540;line-height:1.43;border-radius:90px;border:1px solid #fff4;min-height:44px;transition:background .24s,color .24s,border-color .24s}
+.qb .qb-picks button:lang(ar){letter-spacing:0;line-height:1.55}
+.qb .qb-picks button[aria-pressed=true]{background:#ff799a;color:#261418;border-color:#ff799a}
+.qb-works{margin-top:16px}
+.qb-works nav{gap:12px clamp(16px,2vw,36px)}
+.qb-works a{font-size:clamp(13px,1vw,18px);font-weight:510;min-height:44px;animation:qb-in .35s var(--soft) both;line-height:1.45}
+.qb-works a :is(svg,img){display:block;height:38px;width:61px;object-fit:cover;border-radius:7px;flex:none}
+.qb-works a span{text-decoration:underline;text-underline-offset:.26em;text-decoration-color:#fff4;transition:text-decoration-color .2s}
+@keyframes qb-in{from{opacity:.45;transform:translateY(4px)}}
+@media(hover:hover){
+  .qb button[aria-pressed=false]:hover{background:#ffffff10;border-color:#fff9}
+  .qb-works a:hover span{text-decoration-color:#ff799a}
+}
+@media(max-width:960px){
+  .qb-row,.qb-works{align-items:flex-start;flex-direction:column;gap:9px}
+}
+@media(max-width:675px){
+  .qb-picks,.qb-works nav{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .qb .qb-picks button{padding-inline:6px;font-size:14px}
+  .qb-works nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .qb-works a{flex-direction:column;gap:5px;justify-content:flex-start;align-self:stretch;text-align:center;font-size:12.5px}
+  .qb-works a :is(svg,img){width:100%;height:auto;aspect-ratio:1.6;max-width:124px}
+  .qb-works nav:not(:has(a:not([hidden]) ~ a:not([hidden]))) a{grid-column:1/-1;flex-direction:row;gap:10px}
+  .qb-works nav:not(:has(a:not([hidden]) ~ a:not([hidden]))) a :is(svg,img){width:66px}
+}
+@media(prefers-reduced-motion:reduce){.qb-works a{animation:none}}

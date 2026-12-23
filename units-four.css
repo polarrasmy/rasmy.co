@@ -1,0 +1,64 @@
+/* A still from Siwa links the screen study to the work it came from. */
+.uf-digital {
+ display:flex;align-items:center;gap:clamp(14px,2.1vw,42px);margin-bottom:clamp(42px,5vw,100px);
+ border-block:1px solid var(--ru-rule);padding-block:clamp(14px,1.45vw,26px);
+}
+.uf-digital img{flex:none;width:clamp(95px,13vw,260px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:clamp(8px,1vw,20px)}
+.uf-digital span{display:grid;gap:4px;font-size:clamp(13px,1vw,20px);color:var(--ru-sub)}
+.uf-digital strong{font-size:clamp(17px,1.8vw,36px);font-weight:520;color:var(--ivory);line-height:1.36;text-wrap:pretty}
+.uf-digital svg{flex:none;margin-inline-start:auto;color:#ff91ac;transition:translate .35s var(--curve)}
+.uf-digital:lang(ar) svg{transform:scaleX(-1)}
+.uf-digital:hover svg{translate:4px 0}
+.uf-digital:lang(ar):hover svg{translate:-4px 0}
+
+/* Preview and contact prints share the same optical register. */
+.uf-lab{--lab-color:#ff84a3;margin-bottom:var(--space)}
+.uf-lab .ru-more{margin:0 0 20px;align-items:center}
+.uf-lab .ru-link{color:var(--lab-color)}
+.uf-process{display:grid;align-items:start;gap:clamp(19px,2.6vw,60px)}
+.uf-lab[data-ready] .uf-process{grid-template-columns:minmax(0,2.65fr) minmax(220px,1fr)}
+.uf-tracks{min-width:0}
+.uf-plates{position:relative;display:grid;gap:14px;isolation:isolate;border-radius:var(--r);overflow:hidden;background:#232221}
+.uf-plates img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.uf-lab[data-ready] .uf-plates{display:block;aspect-ratio:16/9}
+.uf-lab[data-ready] .uf-plates img+img{position:absolute;inset:0}
+.uf-lab[data-ready] .uf-plates img:nth-child(2){clip-path:inset(0 var(--model) 0 0)}
+.uf-lab[data-ready] .uf-plates img:nth-child(3){clip-path:inset(0 var(--film) 0 0)}
+.uf-lab[data-ready]:lang(ar) .uf-plates img:nth-child(2){clip-path:inset(0 0 0 var(--model))}
+.uf-lab[data-ready]:lang(ar) .uf-plates img:nth-child(3){clip-path:inset(0 0 0 var(--film))}
+.uf-plates[data-animate] img+img{transition:clip-path .5s cubic-bezier(.2,.75,.22,1)}
+.uf-tracks input{
+ appearance:none;-webkit-appearance:none;display:block;margin:0;padding:0;width:100%;height:48px;
+ cursor:ew-resize;accent-color:var(--lab-color);border-radius:8px;
+ background:linear-gradient(to right,transparent calc(50% - 1px),#f8eceb calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) center/100% 10px no-repeat,
+ linear-gradient(#f8eceb7a,#f8eceb7a) center/100% 2px no-repeat
+}
+.uf-tracks input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:25px;height:25px;border:3px solid var(--ink);border-radius:50%;background:var(--lab-color)}
+.uf-tracks input::-moz-range-thumb{width:19px;height:19px;border:3px solid var(--ink);border-radius:50%;background:var(--lab-color)}
+.uf-contact {display:grid;gap:clamp(5px,1.15vw,19px)}
+.uf-contact button{display:flex;align-items:center;gap:clamp(14px,1.35vw,26px);font-size:clamp(15px,1.3vw,24px);line-height:1.45;text-align:start;font-weight:510;min-height:44px;transition:color .26s}
+.uf-contact button img{display:block;width:49%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.76;border-radius:clamp(6px,.68vw,14px);transition:opacity .24s}
+.uf-contact button[aria-pressed=true],.uf-contact button:hover{color:var(--lab-color)}
+.uf-contact button[aria-pressed=true] img{outline:2px solid var(--lab-color);outline-offset:3px}
+.uf-contact button:hover img,.uf-contact button[aria-pressed=true] img{opacity:1}
+.uf-lab :focus-visible{outline-color:var(--lab-color)}
+.ru-products .mv-visit[data-mv-mode=page]{margin-block-start:0}
+@media(max-width:880px){
+ .uf-lab[data-ready] .uf-process{grid-template-columns:1fr;gap:0}
+ .uf-contact{grid-template-columns:repeat(3,1fr);gap:14px;margin-block:3px 18px}
+ .uf-contact button{display:grid;gap:8px;align-content:start;align-items:start;font-size:clamp(13px,2.4vw,17px);text-align:center}
+ .uf-contact button img{width:100%}
+ .uf-lab .ru-more{gap:13px;margin-bottom:13px}
+}
+@media(max-width:520px){
+ .uf-digital{gap:11px}
+ .uf-digital svg{width:18px}
+ .uf-digital img{width:22%;aspect-ratio:1.05}
+ .uf-digital strong{font-size:16px}
+ .uf-lab .ru-more{gap:8px}
+ .uf-lab .ru-link{font-size:14px}
+ .uf-lab .ru-kicker{font-size:13px}
+ .uf-contact{gap:11px}
+}
+@media(prefers-reduced-motion:reduce){.uf-digital svg,.uf-contact button,.uf-contact button img,.uf-plates[data-animate] img+img{transition:none}}
+
