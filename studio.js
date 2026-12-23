@@ -14,7 +14,9 @@
   });
   document.addEventListener('click',e=>{if(!e.target.closest('.head')) toggle(false)});
   if (document.body.classList.contains('index')) {
-    const legacy = new Map([['#contact','contact'],['#packages','rates'],['#lab','lab'],['#services','services'],['#brief','contact']]);
+    const qs=new URLSearchParams(location.search);
+    if(['q','genre','film'].some(k=>qs.has(k)))location.replace('./works.html'+location.search);
+    const legacy = new Map([['#contact','contact'],['#packages','plan'],['#lab','lab'],['#services','group'],['#brief','contact']]);
     const target = legacy.get(location.hash);
     if (target) location.replace('./' + target + '.html');
   }
@@ -48,6 +50,7 @@
     player.allow='autoplay; fullscreen; picture-in-picture';
     player.allowFullscreen=true;
     btn.replaceWith(player);
-    player.focus();
+    player.focus();document.dispatchEvent(new Event('rasmy:playing'));
   }));
 })();
+

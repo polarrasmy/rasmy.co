@@ -1,15 +1,21 @@
-# rasmy.co
+# RASMY Group
 
-Independent film direction and production. The current website is static. GitHub Pages publishes from main. A review branch is not a launch.
+GitHub Pages serves the root of main at https://rasmy.co/. English uses the root, Arabic uses /ar/ and Simplified Chinese uses /zh/. Keep CNAME, the standalone /jarvis/ entry point, verification files, QR assets and existing external routes intact.
 
-## Editing
+## Edit and review
 
-Run `python -B tools/build.py` to regenerate the English, Egyptian Arabic and Simplified Chinese site and sitemap. Edit shared copy and templates in tools/build.py and localised assets in tools/pages/. Open the directory through a local HTTP server and check /, /ar/ and /zh/. The site loads studio.css, studio.js, brief.js, local stills and the bundled Inter font. The Fountain of Youth page identifies the founder’s Camera Crew credit separately from studio commissions. Preserve all public links, legacy anchors, /jarvis/ and Pola-Rasmy-QR.png.
+Change the templates and catalogue under tools/ and the styles and scripts at the site root. From a checkout run
 
-Edit the six amounts once in PRICES in tools/rates.py. Run python tools/rates.py to regenerate the fee pages and three PDF files, followed by python tools/rates.py --check. See the script for local dependencies. If scope or terms change, review all three translations. Use only approved public rates and credits.
+```sh
+python3 -B tools/build.py
+python3 -B tools/check_programme.py
+for file in *.js; do node --check "$file" || exit 1; done
+```
 
-## Contact and review
+The generator and tests also support a local staging directory named dist/ containing RASMY.svg and the site assets. Serve the resulting site from the root, including its locale folders. Check mobile and desktop navigation, reduced motion, the sound toggle, video previews, project selections and the language switch before release. Include the generated HTML pages and sitemap with changes to the templates.
 
-Direct submission is limited to the two HTTPS production origins and the production receiver. The request contains project details, contact preferences, an ephemeral request ID, timing and consent. Confirm host ownership, retention, abuse controls and a successful isolated integration check before release. A confirmation requires a valid server receipt. Copy, email and WhatsApp remain available for manual contact. Opening a draft does not send a message.
+## Editorial notes
 
-On each release, verify each role, still, video and usage permission, test playback and captions, check touch and keyboard navigation, review rate cards and retest the live destination. Keep confidential proposals, credentials, client data and costing models outside this repo.
+Use approved production credits. Distinguish work undertaken through another company from direct commissions. Identify AI studies and illustrative product flows. Preserve the story behind each shot. The public archive uses a curated catalogue with Vimeo playback. Rebuild the opening cuts only if the original masters are available. Run python3 tools/edit.py with the HAVAL Jolion vertical, Morshedy and King Long study files in that order. It needs FFmpeg, NumPy and SciPy. Keep the full masters outside the repository.
+
+The planner passes service choices to the contact page. A visitor opens a prefilled email draft or copies the brief and sends it separately. The site has no submission backend. Keep personal contact details out of query strings and analytics. Old public pricing links redirect to the project planner.

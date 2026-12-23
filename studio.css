@@ -1,4 +1,4 @@
-@font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url('fonts/inter-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{--pad:clamp(20px,5.4vw,140px);--space:clamp(65px,8vw,160px);--ink:#101110;--ivory:#f6f4ee;--dim:#b7b6b1;--hair:#ffffff35;--accent:#ff603c;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--ink);color:var(--ivory);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
