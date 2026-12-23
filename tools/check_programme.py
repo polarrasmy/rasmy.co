@@ -43,10 +43,11 @@ class FilmPage(HTMLParser):
             self.posters+=1
 
 for lang in ('','ar','zh'):
-    for page in ('index','works'):
+    for page in ('works',):
         audit=FilmPage(ROOT/'dist'/lang/(page+'.html'))
         assert audit.kinds==list(GENRES)
         assert audit.posters==len(audit.movies)==len(expected)
         assert set(audit.movies)==set(expected) and audit.movies==audit.links
         assert audit.picks==([p[0] for p in FEATURES] if page=='index' else [])
         print(lang or 'en',page,len(audit.movies),'films',len(audit.picks),'features')
+

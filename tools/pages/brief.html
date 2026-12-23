@@ -2,16 +2,23 @@
 <noscript>Please email your brief directly. The form requires JavaScript.</noscript>
 <fieldset disabled>
 <legend>Project brief</legend>
-<div class="brief-row"><label>Name *<input name="name" autocomplete="name" dir="auto" maxlength="80" required></label><label>Company<input name="company" autocomplete="organization" dir="auto" maxlength="120"></label></div>
+<select name="type" hidden aria-hidden="true" tabindex="-1"><option value="film">Commercial or brand film</option><option value="auto">Automotive film</option><option value="place">Property or destination</option><option value="services">Egypt or China production</option><option value="social">Social content</option><option value="ailab">AI concept</option><option value="web">Websites</option><option value="labs">AI, 3D & CGI</option><option value="product">Apps & digital products</option><option value="other">Other</option></select>
+<fieldset class="brief-needs" aria-describedby="needs-hint">
+<legend>What do you need?</legend>
+<p id="needs-hint">Choose as many as you like.</p>
+<div class="brief-needs-list">
+<label><input type="checkbox" name="needs" value="film"><span>Films & commercials</span></label>
+<label><input type="checkbox" name="needs" value="social"><span>Social media & design</span></label>
+<label><input type="checkbox" name="needs" value="web"><span>Websites</span></label>
+<label><input type="checkbox" name="needs" value="labs"><span>AI, 3D & CGI</span></label>
+<label><input type="checkbox" name="needs" value="product"><span>Apps & digital products</span></label>
+</div>
+</fieldset>
+<div class="brief-row"><label>Name<input name="name" autocomplete="name" dir="auto" maxlength="80"></label><label>Company<input name="company" autocomplete="organization" dir="auto" maxlength="120"></label></div>
 <p class="brief-note" id="contact-hint">Include an email address or a phone number so we can reply.</p>
 <div class="brief-row"><label>Email<input name="email" type="email" dir="ltr" aria-describedby="contact-hint" placeholder="name@company.com" autocomplete="email" maxlength="120"></label><label>Phone with country code<input name="phone" type="tel" dir="ltr" aria-describedby="contact-hint" placeholder="+20 1X XXXX XXXX" autocomplete="tel" maxlength="25"></label></div>
-<div class="brief-row"><label>Project type<select name="type"><option value="film">Commercial or brand film</option><option value="auto">Automotive film</option><option value="place">Property or destination</option><option value="services">Egypt or China production</option><option value="social">Social content</option><option value="ailab">AI concept</option><option value="other">Other</option></select></label>
-<label>Budget in USD<select name="budget"><option value="unsure">Budget undecided</option><option value="below">Under $1,500</option><option value="small">$1,500 to under $5,000</option><option value="medium">$5,000 to under $15,000</option><option value="large">$15,000+</option></select></label></div>
-<div class="brief-row"><label>Location<input name="location" dir="auto" maxlength="120" placeholder="City or region"></label><label>Timeline<input name="timeline" dir="auto" maxlength="80" placeholder="Preferred release date"></label></div>
-<label>What do you need? *<textarea name="details" rows="4" maxlength="1800" required placeholder="Audience, deliverables, references…" dir="auto"></textarea></label>
-<div hidden><label>Leave empty<input name="website" autocomplete="off" tabindex="-1"></label></div>
-<label class="agree"><input type="checkbox" name="consent" required>I agree to RASMY storing this brief and contacting me about this project. *</label>
-<button class="btn" type="submit">Send brief →</button>
+<div class="brief-row"><label>City or market<input name="location" dir="auto" maxlength="120" placeholder="Location or target market"></label><label>Timeline<input name="timeline" dir="auto" maxlength="80" placeholder="Preferred release date"></label></div>
+<label>Tell us about the project<textarea name="details" rows="4" maxlength="1800" placeholder="Audience, deliverables, references…" dir="auto"></textarea></label>
 <div class="alternatives"><button type="button" data-send="copy">Copy brief</button><button type="button" data-send="email">Open email</button><button type="button" data-send="whatsapp">Open WhatsApp</button></div>
 <p class="brief-note">Email and WhatsApp open a draft. Review and send it in the app.</p>
 </fieldset>

@@ -14,7 +14,7 @@
   });
   document.addEventListener('click',e=>{if(!e.target.closest('.head')) toggle(false)});
   if (document.body.classList.contains('index')) {
-    const legacy = new Map([['#contact','contact'],['#packages','rates'],['#lab','lab'],['#services','services'],['#brief','contact']]);
+    const legacy = new Map([['#contact','contact'],['#packages','plan'],['#lab','lab'],['#services','group'],['#brief','contact']]);
     const target = legacy.get(location.hash);
     if (target) location.replace('./' + target + '.html');
   }

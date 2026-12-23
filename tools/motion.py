@@ -53,7 +53,8 @@ def newfilms(lang,posters,route,L,page,brief):
         body=f'''<div class="filmhead"><a href="{route('works')}">{L('All films','كل الأفلام','全部影片')}</a><span>{genre} · <bdi>{d["duration"]}</bdi></span></div>
 <div class="ftitle"><h1 dir="auto">{name}</h1><a class="line" href="https://vimeo.com/{k}" target="_blank" rel="noopener">Vimeo</a></div>
 <div class="stage"><button class="play" type="button" data-vimeo="{k}" aria-label="{L('Play','شغّل','播放')} {name}">{box(k,posters)}<span class="playcircle"><i></i></span></button></div>
-<div class="playhint"><span>{L("Pola Rasmy’s archive","أرشيف بولا رسمي","Pola Rasmy 作品库")} · {L('Uploaded','اترفع سنة','上传于')} {d["year"]}</span>{brief('other')}</div>
+<div class="playhint"><span>{L("Pola Rasmy’s archive","أرشيف بولا رسمي","Pola Rasmy 作品库")} · {L('Uploaded','اترفع سنة','上传于')} {d["year"]}</span><a class="solid" href="{route('contact')}?type={dict(auto='auto',spaces='place',travel='place').get(d['category'],'film')}&amp;ref={route_name(k,posters)}">{L('Use as reference','اختاره كمرجع','以此为参考')} ↗</a></div>
 <section class="wrap more"><div class="sectiontitle"><h2>{L('More films','أفلام تانية','更多影片')}</h2><a class="line" href="{route("works")}?genre={d['category']}">{genre}</a></div><div class="tiles">{more}</div></section>'''
         page(route_name(k,posters),name,genre,body)
+
 

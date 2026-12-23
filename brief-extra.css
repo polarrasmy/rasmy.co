@@ -1,0 +1,27 @@
+#brief .brief-reference { margin:0 0 22px; font-size:16px }
+#brief .brief-reference bdi { font-weight:600 }
+#brief .brief-needs { margin-block:6px 8px }
+#brief .brief-needs legend { font-size:17px; margin-bottom:3px }
+#brief #needs-hint { font-size:14px; color:var(--dim); margin-bottom:14px }
+#brief .brief-needs-list { display:flex; flex-wrap:wrap; gap:8px }
+#brief .brief-needs-list label {
+  display:inline-flex; align-items:center; gap:9px; cursor:pointer; user-select:none;
+  border:1px solid #ffffff42; border-radius:14px; margin:0; padding:10px 13px;
+  min-height:46px; max-width:100%; font-size:15px; line-height:1.45;
+  transition:background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+#brief .brief-needs-list input {
+  flex:none; margin:0; cursor:pointer; inline-size:17px; block-size:17px;
+  accent-color:var(--ink);
+}
+#brief .brief-needs-list label:hover { border-color:var(--ivory) }
+#brief .brief-needs-list label:has(:checked) {
+  background:var(--ivory); border-color:var(--ivory); color:var(--ink);
+}
+#brief .brief-needs-list label:has(:focus-visible) {
+  outline:2px solid currentColor; outline-offset:3px; outline-color:var(--ivory);
+}
+#brief .brief-needs-list label:has(:focus-visible) input { outline:none }
+@media (prefers-reduced-motion:reduce) {
+  #brief .brief-needs-list label { transition:none }
+}

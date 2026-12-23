@@ -1,7 +1,7 @@
-# RASMY screening preview
+# RASMY Group · screening edition
 
-This branch is an isolated review build. It does not configure the production domain or publish to Pages. Keep the original CNAME, internal routes and contact process in production when porting changes.
+Portable trilingual review. This snapshot has no production domain, automated deployment, price sheets or direct form submissions. Keep the live site's internal routes and consent flow separate from this review.
 
-The root contains a portable snapshot. To work locally, place the top-level assets, fonts, JS and CSS into dist/ alongside the tools/ directory. Run python3 -B tools/build.py, python3 -B tools/portable.py and python3 -B tools/check_programme.py. Serve dist/ with a static web server. Direct form submissions are disabled in the portable build.
+To rebuild, place the root HTML, CSS, JavaScript, images, MP4s, fonts and locale directories in dist/ beside tools/. Run python3 -B tools/build.py, python3 -B tools/portable.py and python3 -B tools/check_programme.py. Serve dist/ as static content. The catalogue is a curated snapshot, and downloadable full-length masters are not part of this project.
 
-The Vimeo library is a snapshot in tools/pages/catalog.json. Each entry needs an ID, a title in each language, category, upload year, duration and public cover. The initial 12 project routes live in tools/build.py. Other entries receive their own film page. Curated playlists are in tools/pages/collections.json. Existing Vimeo hosting and public embed permissions are required for playback.
+The two 14-second edits share timing but use different crops. To reconstruct them using the original local masters, run tools/edit.py with three positional arguments, the Jolion vertical file, the Morshedy Group event file, and the King Long studio-wide study. Requires ffmpeg with libx264, rsvg-convert, numpy and scipy. The King Long example calendar is illustrative. Credits on HAVAL and Morshedy refer to Pola’s individual camera and edit assignments.

@@ -12,7 +12,8 @@ def local(src, f):
 paths=sorted(root.rglob('*.html'))
 for f in paths:
     doc=f.read_text()
-    doc=re.sub(r'((?:src|href|data-story)=")(/[^"]*)"',lambda m:m[1]+local(m[2],f)+'"',doc)
+    doc=re.sub(r'((?:data-file|data-tall)=")([a-z-]+\.mp4)"',r'\1/\2"',doc)
+    doc=re.sub(r'((?:src|href|action|poster|data-file|data-tall|data-story)=")(/[^"]*)"',lambda m:m[1]+local(m[2],f)+'"',doc)
     doc=doc.replace('<a rel="nofollow" href="https://rasmy.co/jarvis/">','<a hidden rel="nofollow" href="https://rasmy.co/jarvis/">')
     if f.name=='contact.html':
         label={'ar':'للمعاينة بس. الإرسال المباشر متوقّف هنا.','zh':'预览模式下已停用直接提交。'}.get(f.parent.name,'Preview only. Direct submission is off.')
@@ -28,7 +29,7 @@ class Audit(HTMLParser):
         fields=dict(a)
         if fields.get('data-id'):self.ids.append(fields['data-id'])
         if 'data-locale' in fields:self.lang.append(fields['href'])
-        for attr in ('src','href','data-story'):
+        for attr in ('src','href','action','poster','data-file','data-tall','data-story'):
             path=fields.get(attr)
             if not path or path.startswith(('https:','mailto:','tel:','#','data:')):continue
             dest=(self.f.parent/unquote(urlsplit(path).path)).resolve()
@@ -39,15 +40,16 @@ refs=0
 for f in paths:
     a=Audit(f);a.feed(f.read_text())
     assert len(a.lang)==3 and len(set(a.lang))==3,(f,a.lang)
-    if f.name in ('index.html','works.html'):
-        assert len(a.ids)==len(set(a.ids))==len(set(a.story))==50,f
+    if f.name=='works.html':
+        assert len(a.ids)==len(set(a.ids))==len(set(a.story))==49,f
     refs+=a.refs
 print(len(paths),'pages',refs,'paths; all film and locale links verified.')
 assets=[]
 for f in root.rglob('*'):
-    if f.is_file() and f.suffix in ('.svg','.woff2','.pdf','.webp') and f.name!='signature.svg':
+    if f.is_file() and f.suffix in ('.svg','.woff2','.webp'):
         raw=f.read_bytes()
         sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
         assets.append({'path':str(f.relative_to(root)),'type':'blob','mode':'100644','sha':sha})
 Path('/tmp/rasmy-assets.json').write_text(json.dumps(assets))
+
 
