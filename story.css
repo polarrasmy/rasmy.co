@@ -165,3 +165,18 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
 }
 @media(max-width:370px){.rush-scale{flex-wrap:wrap}.rush-reel b:lang(ar){font-size:11px}.rush-reel span{font-size:11px}}
 
+
+/* Keep the concert controls and the subject within the same glance. */
+@media (min-width:951px) {
+ .rush-hall .rush-scene{max-width:max(930px,calc(125svh + var(--rp) + var(--rp)));margin-inline:auto}
+ .rush-hall .hall-notes{gap:clamp(35px,4vw,100px);margin-top:clamp(20px,3.7svh,60px)}
+ .rush-hall .rush-scale{margin-bottom:10px}
+ .rush-hall .rush-notes{margin-top:15px}
+ .rush-hall .rush-reel img{aspect-ratio:1.88}
+}
+@media(min-width:741px) and (max-width:950px) {
+ .hall-notes .rush-controls{grid-row:1}
+ .hall-notes .rush-question{grid-row:2}
+ .rush-hall .hall-notes{margin-top:24px}
+}
+

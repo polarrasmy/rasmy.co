@@ -42,9 +42,13 @@ if(rail){
     still.src=b.dataset.still;still.hidden=false;
     if(video.readyState>0)video.currentTime=Number(b.dataset.start)+.03;
     meter.style.transform='scaleX('+(video.duration?Number(b.dataset.start)/video.duration:j/buttons.length)+')';
-    if(matchMedia('(max-width:740px)').matches){
-      const bounds=rail.querySelector('.rush-image').getBoundingClientRect();
-      if(bounds.top<0)rail.querySelector('.rush-image').scrollIntoView({block:'start',behavior:reduced()?'instant':'smooth'});
+    // The image and the chosen frame should share the viewport.
+    const image=rail.querySelector('.rush-image');
+    const bounds=image.getBoundingClientRect();
+    if(bounds.top < -4){
+      const last=rail.querySelector('.rush-reel').getBoundingClientRect().bottom;
+      const offset=Math.max(-bounds.height*.10,Math.min(18,innerHeight-14-(last-bounds.top)));
+      if(bounds.top<offset-3)window.scrollBy({top:bounds.top-offset,behavior:reduced()?'instant':'smooth'});
     }
  }));
  handle.addEventListener('click',()=>video.paused?resume():pause());
@@ -69,3 +73,4 @@ function anticipate(event){
 document.addEventListener('pointerover',anticipate,{passive:true});
 document.addEventListener('focusin',anticipate);
 })();
+
