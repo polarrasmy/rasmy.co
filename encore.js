@@ -1,0 +1,93 @@
+(() => {
+  'use strict';
+  const area = document.querySelector('#tickets');
+  if (!area) return;
+  const row = area.querySelector('.ec-row'), stage = area.querySelector('.ec-stage');
+  const tabs = Array.from(row.querySelectorAll('[role=tab]'));
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const rtl = document.documentElement.dir === 'rtl' || getComputedStyle(area).direction === 'rtl';
+  const quiet = () => document.documentElement.classList.contains('no-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const movement = () => quiet() ? 'instant' : 'smooth';
+  let current = 0;
+  function scrollToSelection(){
+    const top = row.getBoundingClientRect().top, bottom = stage.getBoundingClientRect().bottom;
+    if (top >= 0 && bottom <= innerHeight + 5) return;
+    const offset = Math.max(12, Math.min(80, (innerHeight - (bottom - top)) / 2));
+    window.scrollBy({top: top - offset, behavior: movement()});
+  }
+  function select(i, mode = 'user') {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach((tab, k) => {
+      const active = k === current;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      const panel = panels[k];
+      if (!active) panel.querySelector('video')?.pause();
+      panel.hidden = !active;
+    });
+    if(mode !== 'restore') {
+      const url = new URL(location.href);
+      url.hash = current === 0 ? 'tickets' : tabs[current].id;
+      history.replaceState(history.state, '', url);
+      document.querySelectorAll('[data-locale]').forEach(a => { a.hash = url.hash; });
+      if (mode === 'focus') tabs[current].focus({preventScroll:true});
+      requestAnimationFrame(scrollToSelection);
+    }
+  }
+  function restore() {
+    const name = location.hash.slice(1);
+    const slot = tabs.findIndex(tab => tab.id === name);
+    if(slot !== -1) select(slot, 'restore');
+    else if(name === 'tickets' || name === 'work') select(0,'restore');
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', e => {
+      const by = window.matchMedia('(max-width:760px)').matches ? 2 : 1;
+      const key = { ArrowLeft: i + (rtl ? 1 : -1), ArrowRight: i + (rtl ? -1 : 1),
+                    ArrowDown: i + by, ArrowUp: i - by, Home: 0, End: tabs.length - 1 }[e.key];
+      if(key !== undefined) {e.preventDefault();select(key,'focus');}
+    });
+  });
+  let start, suppress = 0;
+  stage.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  stage.addEventListener('touchcancel', () => {start = null;});
+  stage.addEventListener('touchend', e => {
+    if(!start || e.touches.length > 0) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if(Math.abs(dx) < Math.max(46,Math.abs(dy)*1.55)) return;
+    suppress = performance.now()+350;
+    select(current + (dx > 0 ? 1 : -1) * (rtl ? 1 : -1));
+  },{passive:true});
+  stage.addEventListener('click', e => {
+    if(performance.now()<suppress && e.detail){e.preventDefault();e.stopPropagation();return;}
+    if (e.target.closest('a, button, p, h3, small') || window.getSelection()?.toString()) return;
+    panels[current].querySelector('.ec-action').click();
+  },true);
+  area.querySelectorAll('.ec-type a').forEach(a => {
+    const prefetch = () => {
+      if(navigator.connection?.saveData || a.dataset.loaded) return;
+      const hint=document.createElement('link');
+      hint.rel='prefetch';hint.as='document';hint.href=a.href;document.head.appendChild(hint);
+      a.dataset.loaded='1';
+    };
+    a.addEventListener('pointerenter',prefetch);
+    a.addEventListener('focus',prefetch);
+  });
+  document.addEventListener('encore:explore',() => select(1,'focus'));
+  document.querySelector('.edit-links a[href="#tickets"]')?.addEventListener('click', e => {
+    e.preventDefault();
+    if(location.hash !== '#tickets') history.pushState(null,'','#tickets');
+    select(0,'restore');
+    document.querySelectorAll('[data-locale]').forEach(a => { a.hash = 'tickets'; });
+    area.scrollIntoView({behavior:movement(),block:'start'});
+    tabs[0].focus({preventScroll:true});
+  });
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('pageshow',restore);
+  restore();
+})();
