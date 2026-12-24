@@ -162,3 +162,28 @@ html.no-motion .ls *{transition:none!important}
  .ls .ls-field{border:0}
  .ls-total{font-size:12pt}
 }
+
+/* Give the result a beat, then return to the character. A manual cut stays
+   available for reduced motion, keyboard navigation and background tabs. */
+.ls-van:lang(en),.ls-van:lang(zh){direction:ltr}
+.ls-desk.ls-autocut .ls-controls{visibility:hidden}
+.ls-desk.is-set .ls-shubra{transform:translate(-37%,2%) rotate(2deg)}
+.ls-desk.is-set .ls-giza{transform:translate(39.1%,-2%) rotate(3deg)}
+@media(max-width:819px) and (max-height:700px){
+ .ls .ls-bg{height:72%}
+ .ls .ls-talk{gap:12px}
+ .ls-scene .ls-talk h1:lang(ar),.ls-scene .ls-talk h2:lang(ar){font-size:clamp(36px,11.8vw,48px);line-height:1.4}
+ .ls-scene .ls-talk p:lang(ar){font-size:15px}
+ .ls .ls-desk{gap:13px;padding-top:76px}
+}
+@media(max-width:520px){
+ .ls-van span{font-size:12px}
+ .ls .ls-plan h2:lang(ar){font-size:29px}
+ .ls .ls-plan{gap:16px}
+ .ls-tests{margin-bottom:0}
+ .ls .ls-plan .ls-rule{font-size:13px}
+ .ls .ls-printhead{padding-bottom:12px}
+ .ls .ls-line{padding-block:11px;gap:2px}
+ .ls-company{font-size:13px}
+ .ls .ls-total{margin-block:16px}
+}

@@ -15,6 +15,12 @@
   const text = JSON.parse(root.dataset.text);
   const stage = get('.ls-stage');
   const desk = get('.ls-desk');
+  const planner = get('#planner');
+  const question = get('.ls-question h2');
+  const explanation = get('.ls-question p');
+  const original = [question.textContent, explanation.textContent];
+  let cut = 0;
+  const cancelCut = () => { clearTimeout(cut); cut = 0; };
   const city = all('[data-city]');
   const seats = all('[data-out]');
   const startRoutes = city.map(el => el.textContent);
@@ -42,6 +48,7 @@
     }
   };
   const useScene = (name,focus=true) => {
+    cancelCut();
     const fixed = name==='solved';
     const current = fixed ? 'desk' : name;
     const panel = get('[data-scene="'+current+'"]');
@@ -49,6 +56,8 @@
     stage.dataset.stepName = current;
     if (current !== 'last') {
       desk.classList.toggle('is-set',fixed);
+      question.textContent = fixed ? text.ready : original[0];
+      explanation.textContent = fixed ? text.answer : original[1];
       swapButton.hidden = fixed;
       finish.hidden = !fixed;
       face.disabled = fixed;
@@ -59,14 +68,27 @@
     all('.ls-scene').forEach(el=>el.hidden=el!==panel);
     get('.ls-reel span').textContent='0'+({first:1,desk:2,last:3})[current];
     if (focus) {
-      if (!fixed || !finish.hidden && location.hash!=='#solved') {
-        if (stage.getBoundingClientRect().top < -80) window.scrollTo({top:0,behavior:'instant'});
-      }
-      focusEl(fixed ? finish : panel.querySelector('h1,h2'));
+      if (!fixed && stage.getBoundingClientRect().top < -50) window.scrollTo({top:0,behavior:'instant'});
+      focusEl(fixed && low() ? finish : panel.querySelector('h1,h2'));
     }
+    if(fixed && !low() && !document.hidden){
+      desk.classList.add('ls-autocut');
+      cut = window.setTimeout(()=>{
+        if(location.hash==='#solved' && !document.hidden && stage.getBoundingClientRect().bottom>innerHeight*.52 &&
+          (!stage.contains(document.activeElement) ? document.activeElement===document.body : document.activeElement!==get('.ls-desk .ls-sub'))) show('last');
+        else desk.classList.remove('ls-autocut');
+      },2450);
+    } else desk.classList.remove('ls-autocut');
   };
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden && cut) {cancelCut();desk.classList.remove('ls-autocut')}
+  });
+  stage.addEventListener('keydown', e=>{
+    if(cut && (e.key==='Tab' || e.key==='Escape')) {cancelCut();desk.classList.remove('ls-autocut')}
+  });
   const show = name => {
     const url = new URL(location.href);
+    planner.hidden=true;
     url.hash = name==='first'?'story':name;
     history.replaceState(history.state,'',url);
     navSync();
@@ -76,7 +98,7 @@
   function swap(){
     if (desk.classList.contains('is-set')) return;
     show('solved');
-    if(!low() && finish.animate) finish.animate([{opacity:.15,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:410,delay:360,fill:'backwards'});
+
   }
   swapButton.addEventListener('click',swap);
   face.addEventListener('click',swap);
@@ -86,12 +108,13 @@
   face.addEventListener('pointerup',e=>{if(down!=null&&Math.abs(e.clientX-down)>24)swap();down=null});
   const openHash = () => {
     const hash=location.hash.slice(1);
+    planner.hidden = hash!=='planner';
     if(['desk','solved','last','story'].includes(hash))useScene(hash==='story'?'first':hash,false);
     navSync();
   };
   window.addEventListener('hashchange',openHash);
-  all('a[href="#planner"]').forEach(a=>a.addEventListener('click',()=>focusEl(get('.ls-plan h2'))));
-  // The planner is local. Only a deliberate visit to a King's site link carries a route count.
+  all('a[href="#planner"]').forEach(a=>a.addEventListener('click',()=>{planner.hidden=false;focusEl(get('.ls-plan h2'))}));
+  // The planner is local. Only a deliberate visit to a King Long link carries a route count.
   const lines=all('.ls-line');
   const result=get('.ls-total'), error=get('#ls-error'), fallback=get('.ls-slip textarea');
   const copy=get('[data-copy]'), print=get('[data-print]'), response=get('[data-feedback]');
