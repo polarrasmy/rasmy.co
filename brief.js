@@ -14,7 +14,7 @@
     "film-1151604665": ["JUST FIN", "JUST FIN", "JUST FIN"],
     "film-1151521749": ["EDNC Christmas 2026", "كريسماس EDNC ٢٠٢٦", "EDNC 圣诞节 2026"],
     "golf": ["Golf 2025", "جولف ٢٠٢٥", "高尔夫 2025"],
-    "haval-h6": ["HAVAL H6 HEV", "HAVAL H6 HEV · 03", "哈弗 H6 HEV · 03"],
+    "haval-h6": ["HAVAL H6 HEV · 03", "HAVAL H6 HEV · 03", "哈弗 H6 HEV · 03"],
     "jolion": ["HAVAL Jolion Pro", "HAVAL Jolion Pro", "哈弗 Jolion Pro"],
     "film-1075675981": ["HAVAL H6 HEV · 02", "HAVAL H6 HEV · 02", "哈弗 H6 HEV · 02"],
     "film-1075675806": ["SODIC Sport Club · Champions", "أبطال نادي سوديك الرياضي", "SODIC 体育俱乐部 · 冠军"],
@@ -34,7 +34,7 @@
     "film-937094458": ["GRO Milk · 01", "لبن GRO · ٠١", "GRO 牛奶 · 01"],
     "film-937093949": ["Bee Group", "بي جروب", "Bee Group"],
     "villa-kavali": ["Villa Kavali", "فيلا كافالي · دبي", "迪拜 · Kavali 别墅"],
-    "shkoon": ["Shkoon Concert", "حفلة شكون", "Shkoon 现场"],
+    "shkoon": ["Shkoon Live", "حفلة شكون", "Shkoon 现场"],
     "film-870174227": ["Almas × Amadio · Aaksohom", "ألماس وأماديو · عكسهم", "Almas × Amadio · Aaksohom"],
     "film-869741265": ["Let’s Go to Siwa · 02", "يلا نروح سيوة · ٠٢", "去锡瓦吧 · 02"],
     "film-869741181": ["Siwa · Interview 02", "سيوة · لقاء ٠٢", "锡瓦访谈 · 02"],
@@ -131,9 +131,9 @@
     const summary = document.createElement('summary');
     const describe = () => {
       const labels = selected().map(box=>box.nextElementSibling.textContent);
-      summary.textContent = labels.length ? labels.join(zh ? '、' : ar ? '، ' : ', ') : t('Choose services','اختار الخدمات','选择服务');
+      summary.textContent = labels.length ? labels.join(zh ? '、' : ar ? '، ' : ', ') : t('Services (optional)','الخدمات (اختياري)','选择服务（可选）');
     };
-    holder.open = selected().length === 0;
+    holder.open = !selected().length && matchMedia('(min-width: 881px)').matches;
     edit.before(holder);
     holder.append(summary,edit);
     describe();
@@ -156,6 +156,7 @@
       state.textContent = message;
       if (focus) state.focus();
     }
+    window.addEventListener('pageshow', () => {describe();syncLocales();});
     const subject = t('Project brief', 'طلب مشروع', '项目需求');
     function manualText() {
       const services = selected().map(box => box.nextElementSibling.textContent);

@@ -12,10 +12,12 @@ window.rasmyMedia=async function(v,file){
  v.muted=true;
  if(!remotePreview){v.src=file;return}
  if(!cached.has(file)){
-   const response=fetch(file).then(r=>{if(!r.ok)throw Error('video');return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(()=>file);
+   const response=fetch(file,{priority:v===reel?'high':'auto'}).then(r=>{if(!r.ok)throw Error('video');return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(()=>file);
    cached.set(file,response);
  }
+ v.dataset.loading=file;
  const src=await cached.get(file);
+ if(v.dataset.loading===file)delete v.dataset.loading;
  if(v.dataset.active===file&&v.getAttribute('src')!==src)v.src=src;
 };
 function sync(){
@@ -26,11 +28,12 @@ function sync(){
   }
   const file=v.dataset.tall&&tall.matches?v.dataset.tall:v.dataset.file;
   if(v.dataset.active!==file){
+   if(v.hasAttribute('src'))v.pause();
    v.classList.remove('has-frames');
    window.rasmyMedia(v,file).then(sync);
    continue;
   }
-  if(v.paused&&v.hasAttribute("src")&&!v.error)v.play().catch(()=>{});
+  if(v.paused&&v.hasAttribute("src")&&!v.error&&v.dataset.loading!==file)v.play().catch(()=>{});
  }
 }
 if(clips.length&&'IntersectionObserver' in window){

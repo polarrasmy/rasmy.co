@@ -24,6 +24,7 @@
   function scrollToSelection(instant=false){
     const top=row.getBoundingClientRect().top;
     const bottom=stage.getBoundingClientRect().bottom;
+    const start=area.getBoundingClientRect().top;
     const end=area.querySelector('.ec-next').getBoundingClientRect().bottom;
     const heading=area.querySelector('.ec-head').getBoundingClientRect();
     const room=innerHeight-(end-top);
@@ -33,6 +34,8 @@
     else offset=Math.min(22,Math.max(12,room/2));
     // A short display prioritises the live example over the second row of tickets.
     if(bottom-top+8>innerHeight) offset=Math.max(innerHeight-(bottom-top)-12,-row.offsetHeight-2);
+    // Keep the entire paper edge in view on tall displays.
+    offset = Math.min(top - start, offset);
     if(Math.abs(top-offset)<5)return;
     window.scrollBy({top:top-offset, behavior:instant ? 'instant' : movement()});
   }

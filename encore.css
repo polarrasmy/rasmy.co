@@ -168,15 +168,9 @@
 .ec-next button:hover .ec-icon{transform:rotate(6deg) scale(1.1)}
 .ec-next button:focus-visible{outline:2px solid #901039;outline-offset:3px}
 .ec-next button .icon{display:inline-block!important}
-.ec-stage .ec-negative{--face:#ff9db4;background:var(--face);color:#20141a;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:ec-open 1.45s cubic-bezier(.51,.04,.23,1) both}
-.ec-stage .ec-negative .ec-etch{width:60%;transform:translateX(-8%);animation:ec-ink 1.4s var(--soft) both}
-.ec-stage [data-piece=morshedy] .ec-negative{animation-name:ec-light}
 .ec-stage.classic article[data-piece=haval] figure video{object-position:40% 50%}
-@keyframes ec-ink{from{transform:translateX(-8%) scale(.74)}to{transform:translateX(-8%) scale(1.6)}}
 @keyframes ec-open{0%,25%{clip-path:circle(115% at 38% 44%)}85%,100%{clip-path:circle(0% at 38% 44%);opacity:0}}
-@keyframes ec-light{0%,24%{clip-path:polygon(0% 0,100% 0,100% 100%,0% 100%)}83%,100%{clip-path:polygon(42% 0,42% 0,42% 100%,42% 100%);opacity:0}}
 @keyframes ec-in{from{opacity:.1}}
-html.no-motion .ec-negative{display:none}
 html.no-motion .ec *{animation:none!important;transition:none!important}
 @media(max-width:1080px){
  .ec .ec-paper{--die:22px}
@@ -195,7 +189,6 @@ html.no-motion .ec *{animation:none!important;transition:none!important}
  .ec .ec-etch{height:49%}
  .ec .ec-print{padding:0 4px 0 4px}
  .ec-next{padding-top:8px}
- .ec-stage .ec-negative .ec-etch{width:70%}
 }
 @media(max-width:374px){
  .ec .ec-paper{--die:19px}.ec .ec-row{gap:6px}
@@ -203,22 +196,11 @@ html.no-motion .ec *{animation:none!important;transition:none!important}
  .ec .ec-print bdi,.ec .ec-print bdi:lang(ar){font-size:11.5px}
  .ec .ec-row button{min-height:69px}
 }
-@media(prefers-reduced-motion:reduce){.ec .ec-negative,.v4-portal{display:none}}
 /* Let the images play. Interacting with the edit suite wakes the contact strip. */
-.index .g-hero .edit-strip{transition:opacity .76s ease,transform .84s var(--soft)}
-.index .g-hero.resting .edit-tools:not(:focus-within,:hover) .edit-strip{opacity:.22;transform:translateY(3px)}
 .index .g-hero .edit-links .icon.out{display:inline-block!important}
 .index .g-hero .edit-links a:last-child{display:inline-flex;gap:.65em}
 .index .g-hero .edit-links a:last-child:lang(ar) .icon.out{transform:rotate(-135deg)}
 @media(max-width:390px){.index .g-hero .edit-links{gap:14px}.index .g-hero .edit-links a{font-size:13px}.index .g-hero .edit-links a:first-child{padding:0 14px;gap:7px}}
-@media(max-height:480px) and (orientation:landscape){.index .edit-tools .edit-strip{display:none}}
-.v4-portal{position:fixed;inset:0;z-index:9999;pointer-events:none;background-color:#211916;overflow:hidden;animation:portal-life 1.14s ease both}
-.v4-portal i,.v4-portal b{position:absolute;inset:0;background:center/cover no-repeat;will-change:transform,clip-path}
-.v4-portal i{background-image:url("portal.jpg");animation:portal-push 1.14s cubic-bezier(.57,0,.15,1) both;transform-origin:49% 52%}
-.v4-portal b{background-image:url("the-ticket.jpg");background-position:27% 50%;animation:portal-open 1.14s cubic-bezier(.71,0,.17,1) both}
-@keyframes portal-life{0%,100%{opacity:0}18%,78%{opacity:1}}
-@keyframes portal-push{0%{transform:scale(1)}100%{transform:scale(1.95)}}
-@keyframes portal-open{0%,23%{clip-path:inset(38% 40% 0 37%);opacity:0;transform:scale(1.1)}49%{opacity:1}84%,100%{clip-path:inset(0);opacity:1;transform:scale(1)}}
 #siwa.g-cinema{background:#eee8dc;--dim:#605747;padding-block:clamp(55px,8vw,165px)}
 #siwa .v4-travel{display:flex;align-items:flex-end;justify-content:space-between;gap:23px;margin-bottom:clamp(24px,3.1vw,62px)}
 #siwa .v4-travel h2{font-size:clamp(80px,11.4vw,235px);letter-spacing:-.075em;font-weight:490;line-height:1}
@@ -261,3 +243,11 @@ html.no-motion .ec *{animation:none!important;transition:none!important}
  .ec .mx-phone-acts .mx-save{gap:4px}
 }
 
+
+@media(max-width:385px){
+ .ec .ec-head{gap:8px}
+ .ec .ec-head h2{font-size:clamp(21px,6vw,26px);line-height:1.45}
+ .ec .ec-head a{font-size:12px}
+ .ec .ec-stage .ms-switch button{font-size:13px;letter-spacing:0}
+ .ec .ec-stage .ms-copy>p{font-size:15px}
+}

@@ -69,7 +69,7 @@ const pages=new Set();
 function anticipate(event){
  const a=event.target.closest?.('a[href]');
  if(!a||a.origin!==location.origin||a.target||a.download||!a.pathname.endsWith('.html')||a.pathname===location.pathname||a.search||pages.has(a.href)||pages.size>=5||navigator.connection?.saveData||navigator.connection?.effectiveType==='2g')return;
- if(!a.closest('.g-casegrid,.g-directory,.endframe,.g-pair,#nav,.navend,.takes'))return;
+ if(!a.closest('.g-casegrid,.g-directory,.unit-list,.endframe,.g-pair,#nav,.navend,.takes'))return;
  const link=document.createElement('link');link.rel='prefetch';link.as='document';link.href=a.href;
  pages.add(a.href);document.head.appendChild(link);
 }
