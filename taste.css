@@ -119,9 +119,10 @@ body.unit-digital .frow .curtain{position:relative;z-index:1}
  body.about footer#contact .frow{background:#1c1a17}
 }
 @media(max-width:700px){
- body.case-morshedy footer#contact .frow,body.about footer#contact .frow{align-items:end}
+ body.case-morshedy footer#contact .frow,body.about footer#contact .frow{align-items:end;justify-content:flex-end}
+ body:is(.case-morshedy,.about) footer#contact .curtain{margin-block-start:auto}
  body.case-morshedy footer#contact .frow:before,body.about footer#contact .frow:before{background:linear-gradient(transparent 13%,#100c0845 46%,#100c08ee)}
- body.case-morshedy footer#contact .frow .return-shot{object-position:80% 15%}
+ body.case-morshedy footer#contact .frow .return-shot{object-position:78% 15%}
  body.about footer#contact .frow .return-shot{object-position:89% 50%}
  body.unit-digital footer#contact .frow .return-shot.reveal-print{inset:55% 9% auto;width:82%;height:100%;object-position:50% 0;animation-duration:1.4s}
 }
