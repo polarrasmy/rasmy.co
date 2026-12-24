@@ -25,31 +25,8 @@
         {duration:560,easing:'cubic-bezier(.22,.74,.12,1)'});
     }
     buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
-    select(0);
+    // Show the appropriate capture on first load without overriding a user choice on rotation.
+    select(scope.id === 'digital-work' && matchMedia('(max-width: 740px)').matches ? 1 : 0);
     controls.hidden = false;
   }
-  const splice = document.querySelector('.ru-splice');
-  if (!splice) return;
-  const video = splice.querySelector('video'), button = splice.querySelector('button');
-  const [start, pause] = button.querySelectorAll('span');
-  function reflect(playing) {
-    button.setAttribute('aria-pressed', String(playing));
-    start.hidden = playing;
-    pause.hidden = !playing;
-  }
-  video.addEventListener('playing', () => reflect(true));
-  video.addEventListener('pause', () => reflect(false));
-  video.addEventListener('error', () => { button.hidden = true; });
-  button.addEventListener('click', async () => {
-    if (!video.paused) { video.pause(); return; }
-    if (!video.hasAttribute('src')) {
-      button.disabled = true;
-      try { await window.rasmyMedia(video,video.dataset.file); }
-      catch { video.src = video.dataset.file; }
-      finally { button.disabled = false; }
-    }
-    video.play().catch(() => reflect(false));
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
-  button.hidden = false;
 })();

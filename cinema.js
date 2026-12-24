@@ -12,7 +12,6 @@
   const front = programme.dataset.front === '1';
   const modal = $('#cinema');
   const projection = $('.projection');
-  const lucky = $('.lucky');
   const strip = $('.billboard');
   const manual = $('.copymanual');
   const copying = $('#copy-link');
@@ -22,7 +21,7 @@
   const frames = all('.feature');
   const initial = new URL(location.href);
   let genre = 'all', view = 'tiles', slide = 0;
-  let active, queue, matches = tiles, restore, timer, lastRandom, expanded = false;
+  let active, queue, matches = tiles, restore, timer, expanded = false;
   function cycle(n) {
     slide = (n + frames.length) % frames.length;
     frames.forEach((frame, number) => {
@@ -112,7 +111,6 @@
     resetSearch.textContent = otherHits ? (showMore[language] || showMore.en)+' ('+otherHits+')' : resetLabel;
     $('.see-all').hidden = !preview;
     $('.up').hidden = preview || !matches.length;
-    lucky.disabled = !matches.length;
     kinds.forEach(b => b.setAttribute('aria-pressed',String(genre===b.dataset.kind)));
     all('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(view===b.dataset.view)));
     grid.classList.toggle('as-list',view==='list');
@@ -127,6 +125,8 @@
   });
   function restoreParams() {
     const params = new URL(location.href).searchParams;
+    // Collections have no visible filters. Their queue must stay complete.
+    if (programme.dataset.playlist) ['genre','q','view'].forEach(key => params.delete(key));
     genre = kinds.some(b => b.dataset.kind===params.get('genre')) ? params.get('genre') : 'all';
     view = params.get('view')==='list' ? 'list':'tiles';
     query.value = (params.get('q') || '').slice(0,96);
@@ -147,6 +147,12 @@
     filter();
   }));
   query.addEventListener('input', () => filter());
+  query.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    const first = matches.length ? $('.cue',matches[0]) : resetSearch;
+    first.focus();
+  });
   resetSearch.addEventListener('click', () => {
     if (!otherHits) query.value = '';
     expanded = true;
@@ -169,7 +175,11 @@
     story.hidden = !tile.dataset.story;
     if (!story.hidden) story.href = tile.dataset.story;
     $('#sequence').textContent = String(queue.indexOf(tile)+1).padStart(2,'0')+' / '+queue.length;
-    all('[data-nav]').forEach(b => b.disabled = queue.length<2);
+    $('.screen-foot .stepper').hidden = queue.length < 2;
+    all('[data-nav]').forEach(b => {
+      const next = queue[(queue.indexOf(tile)+Number(b.dataset.nav)+queue.length)%queue.length];
+      b.title = $('h3',next).textContent;
+    });
     label.textContent = copyText;
     clearTimeout(timer);
     manual.hidden = true;
@@ -188,7 +198,10 @@
       button.addEventListener('click',()=>{projection.replaceChildren(player);player.focus()},{once:true});
       projection.replaceChildren(...(poster?[poster]:[]),button);
     } else projection.replaceChildren(player);
-    if (first) modal.showModal();
+    if (first) {
+      modal.showModal();
+      modal.scrollTop = 0;
+    }
     document.dispatchEvent(new Event('rasmy:sync'));
     if (update) writeUrl(id,first);
   }
@@ -215,12 +228,6 @@
     screen(queue[(queue.indexOf(active)+n+queue.length)%queue.length]);
   }
   all('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>move(Number(btn.dataset.nav))));
-  lucky.addEventListener('click', () => {
-    const pool = matches.length>1 ? matches.filter(tile => tile!==lastRandom) : matches;
-    if (!pool.length) return;
-    lastRandom = pool[Math.floor(Math.random()*pool.length)];
-    screen(lastRandom, true, lucky);
-  });
   modal.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
   $('#exit').addEventListener('click',()=>dismiss());
   modal.addEventListener('keydown',e => {
@@ -241,6 +248,7 @@
       clearTimeout(timer);
       timer = setTimeout(()=>{label.textContent=copyText},1800);
     } catch {
+      if (active?.dataset.id !== id) return;
       manual.value = share;
       manual.hidden = false;
       manual.select();

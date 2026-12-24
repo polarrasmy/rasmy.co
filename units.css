@@ -14,11 +14,13 @@
 .ru h2 {font-size:clamp(28px,3.25vw,70px)}
 .ru h3 {font-size:clamp(22px,1.9vw,40px);line-height:1.25}
 .ru h3:lang(ar) {line-height:1.5}
-.ru-path a,.ru-link,.ru-kicker,.ru figcaption,.ru-choose,.ru .ru-attribution {
+.ru-path a,.ru-link,.ru-external,.ru-kicker,.ru figcaption,.ru-choose,.ru .ru-attribution {
   font-size:clamp(14px,1.05vw,19px);font-weight:510;line-height:1.55;
 }
 .ru-path a,.ru-kicker,.ru figcaption {color:var(--ru-sub)}
-.ru-path a,.ru-link {min-height:44px;display:inline-flex;align-items:center;width:fit-content}
+.ru-path a,.ru-link,.ru-external {min-height:44px;display:inline-flex;align-items:center;width:fit-content}
+.ru-external {gap:.54em}
+.ru-external span {font-size:1.15em}
 .ru-path a:before,.ru-link:after {
   content:"";width:.44em;height:.44em;flex:none;
   border-inline-end:1.5px solid;border-top:1.5px solid;
@@ -33,12 +35,6 @@
 .ru .ru-title h1:lang(ar) {font-weight:630;line-height:1.4}
 .ru .ru-title h1:lang(zh) {font-size:clamp(40px,5vw,100px);line-height:1.3}
 .ru .ru-title p {font-size:clamp(17px,1.4vw,26px);max-width:42ch}
-.ru-index,.ru-ai>div,.ru-line {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);align-items:baseline;gap:var(--ru-gap)}
-.ru-index,.ru-ai {margin-top:var(--space)}
-.ru-line+.ru-line {margin-top:clamp(22px,2.1vw,42px);padding-top:clamp(22px,2.1vw,42px);border-top:1px solid var(--ru-rule)}
-.ru-ai {padding-block:clamp(30px,4vw,74px);border-block:1px solid var(--ru-rule)}
-.ru-ai h2 {font-size:clamp(22px,1.9vw,38px);line-height:1.35}
-.ru-ai p {max-width:48ch;font-size:clamp(18px,1.62vw,34px);color:inherit}
 .ru-more,.ru-exit {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px 24px;margin-top:clamp(22px,2.6vw,54px)}
 .ru-exit {margin-top:clamp(36px,4.5vw,85px)}
 .ru-cta {display:inline-flex;align-items:center;justify-content:center;min-height:50px;border-radius:100px;background:var(--ivory);color:var(--ink);padding:14px 26px;font-size:clamp(16px,1.18vw,22px);font-weight:550}
@@ -48,20 +44,15 @@
 .ru-choose button:after {content:'';position:absolute;inset-inline:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transition:transform .42s var(--curve)}
 .ru-choose button[aria-pressed=true] {opacity:1;font-weight:650}
 .ru-choose button[aria-pressed=true]:after {transform:scaleX(1)}
-.ru-shot,.ru-film,.ru-splice,.ru-pan,.ru-calendar>*,.ru-product>* {min-width:0}
-.ru-film,.ru-splice,.ru-pan {position:relative;display:block;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/9;background:#1e1e20;border-radius:var(--r)}
-.ru-film video,.ru-splice video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--curve)}
+.ru-shot,.ru-film,.ru-calendar>*,.ru-product>* {min-width:0}
+.ru-film {position:relative;display:block;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/9;background:#1e1e20;border-radius:var(--r)}
+.ru-film video {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--curve)}
 .ru-films .ru-pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.6vw,60px);align-items:start}
 .ru-shot:nth-child(2) {margin-top:clamp(56px,6vw,146px)}
 .ru-shot h2 {margin-block:clamp(20px,2vw,46px) 10px}
 .ru-shot p {margin-bottom:10px;max-width:39ch}
-.ru .ru-attribution {margin-top:42px;max-width:76ch}
-.ru-films .ru-more {margin-top:20px;border-top:1px solid var(--ru-rule);padding-top:16px}
-.ru-films .ru-ai {display:grid;grid-template-columns:1fr 1.2fr;gap:var(--ru-gap);align-items:center}
-.ru-films .ru-ai>div {display:block}
-.ru-films .ru-ai h2 {font-size:clamp(31px,3.1vw,64px);margin-bottom:18px}
-.ru-splice button {position:absolute;bottom:16px;inset-inline-start:16px;border-radius:44px;display:flex;align-items:center;gap:12px;background:#070707db;color:#fff;padding:10px 18px;min-height:44px;font-size:15px;font-weight:540}
-.ru-splice small {font-weight:420;opacity:.85}
+.ru .ru-attribution {max-width:69ch}
+.ru-films .ru-more {border-top:1px solid var(--ru-rule);padding-top:16px}
 .ru-studio,.ru-products {--ru-sub:#52534f;--ru-rule:#19191832;background:#f5f2e9;color:#171715;color-scheme:light}
 .ru-studio .ru-title {grid-template-columns:1.36fr 1fr}
 .ru-studio .ru-title h1 {color:#7a2433}
@@ -72,48 +63,37 @@
 .ru-sheet li {padding-block:24px;border-top:1px solid var(--ru-rule)}
 .ru-sheet li h3 {margin-bottom:9px}
 .ru-sheet li p {max-width:36ch}
-.ru-sheet[data-switch] [data-panel]>span {font-size:14px}
+.ru-sheet [data-panel]>span {font-size:14px}
 .ru-calendar[data-active] [data-panel]>span {display:none}
 .ru-plans figcaption {margin-top:12px}
 .ru-comparison,.ru-site {aspect-ratio:16/9;border-radius:var(--r);display:grid;place-items:center;overflow:hidden;position:relative;background:#e6dfd2}
 .ru-comparison img,.ru-site img {width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-.ru-comparison img {object-position:center 56%}
-.ru-studio .ru-cta,.ru-products .ru-cta {background:#191919;color:white;outline-color:#171715}
-.ru-digital .ru-title {display:block}
-.ru-digital .ru-title h1 {font-size:clamp(62px,8.1vw,166px)}
-.ru-digital .ru-title p {margin-top:22px;max-width:56ch}
-.ru-digital-work>.ru-more:first-child,.ru-concept>.ru-more:first-child {margin:0 0 20px}
-.ru-screens {border-radius:var(--r);overflow:hidden;background:#c9d6e4;color:#14161b}
-.ru-screens figure {padding:clamp(20px,3.7vw,84px);display:grid;justify-items:center;gap:18px}
-.ru-screens a {display:block;max-width:100%}
-.ru-screens img {border-radius:clamp(6px,1vw,22px);margin:auto;box-shadow:0 8px 32px #06081f22;width:auto;height:auto;max-height:min(68svh,800px)}
+.ru-comparison img {object-position:center 72%}
+.ru-studio .ru-cta {background:#191919;color:white;outline-color:#171715}
+.ru-digital-work {scroll-margin-top:clamp(78px,7vw,125px)}
+.ru-digital-work>.ru-more:first-child {margin:0 0 20px}
+.ru-screens {
+ --stage:clamp(300px,min(51vw,65svh),765px);
+ border-radius:var(--r);overflow:hidden;background:#c9d6e4;color:#14161b;
+}
+.ru-screens figure {padding:clamp(18px,2.8vw,64px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+.ru-screens a {display:grid;grid-template-columns:minmax(0,1fr);place-items:center;height:var(--stage);width:100%;cursor:zoom-in}
+.ru-screens img {width:auto;height:auto;max-height:var(--stage);max-width:100%;border-radius:clamp(6px,1vw,22px);box-shadow:0 8px 32px #06081f22}
 .ru-screens figcaption {color:#21262d}
 .ru-digital-work>.ru-more:last-child {margin-top:12px}
 .ru-labs .ru-title {align-items:end}
 .ru-labs .ru-title h1 {color:#efc6a7}
-.ru-labs .ru-choose button[aria-pressed=true] {color:#efc6a7}
-.ru-pan {aspect-ratio:2.16}
-.ru-pan img {position:absolute;top:50%;left:50%;width:100%;height:auto;max-width:none;transform:translate(-50%,-50%) translateY(-6%);transition:transform .85s var(--curve)}
-.ru-concept[data-active="1"] img {transform:translate(-50%,-50%) scale(2.6) translate(16.5%,-24%)}
-.ru-concept[data-active="2"] img {transform:translate(-50%,-50%) scale(2.3) translate(9.5%,-17%)}
-.ru-concept>.ru-more:last-child {margin-top:13px}
+.ru-concept {display:flex;align-items:center;gap:clamp(16px,2.4vw,48px);padding-top:clamp(24px,3vw,58px);border-top:1px solid var(--ru-rule)}
+.ru-concept img {width:clamp(94px,16vw,240px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:clamp(8px,1vw,16px)}
+.ru-concept .ru-link {display:flex;font-size:clamp(17px,1.62vw,32px);line-height:1.35}
 .ru-products {background:#edf3ee;--ru-sub:#47594e}
 .ru-products .ru-title h1 {color:#164a40;font-size:clamp(46px,5.58vw,126px)}
-.ru-product {display:grid;grid-template-columns:1fr 1.2fr;gap:var(--ru-gap);border-top:1px solid var(--ru-rule);padding-block:clamp(35px,4.8vw,106px);align-items:center}
-.ru-product h2 {margin-block:10px 16px}
-.ru-product p {max-width:40ch;margin-bottom:16px}
-.ru-product-intro {justify-self:start}
+.ru-products .mv-visit[data-mv-mode=page] {margin-top:0}
+.ru-product {display:grid;grid-template-columns:1fr 1.65fr auto;gap:var(--ru-gap);border-top:1px solid var(--ru-rule);padding-top:clamp(24px,3.5vw,70px);align-items:center}
+.ru-product h2 {margin-top:10px;color:#164a40}
+.ru-product p {max-width:40ch}
 .ru-product h2:lang(ar) {text-align:right}
-.ru-products .ru-ai {margin-top:0}
-.ru-graphic {padding:clamp(24px,3vw,58px);background:#173f36;color:#f9faf9;border-radius:var(--r)}
-.ru-product:nth-child(2) .ru-graphic {background:#1a302d}
-.ru-flow .ru-kicker {color:#c0d6ce;margin-bottom:16px}
-.ru-flow ol {padding:0;margin:0;list-style:none}
-.ru-flow li {display:grid;grid-template-columns:auto 1fr;gap:7px 20px;align-items:baseline;padding-top:clamp(22px,2.2vw,48px);border-top:1px solid #ffffff33}
-.ru-flow li small {grid-row:1/3;align-self:center;font-size:clamp(46px,5.5vw,125px);line-height:1;letter-spacing:-.075em;color:#bfd8bb;font-variant-numeric:tabular-nums}
-.ru-flow li span {font-weight:540;font-size:clamp(20px,1.7vw,34px)}
-.ru-flow li span+span {font-size:clamp(15px,1.1vw,20px);font-weight:440;opacity:.92}
-.ru-product:nth-child(2) li small {color:#e9cfb1}
+.ru-product .ru-external {color:#164a40;font-weight:620}
 
 @keyframes ru-picture-in {from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference) {
@@ -121,70 +101,27 @@
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   html:not(.no-motion) .ru-shot:hover video {transform:scale(1.035)}
-  .ru-link:hover:after,.ru-shot:hover .ru-link:after,.ru-path a:lang(ar):hover:before {translate:4px 0}
-  .ru-link:lang(ar):hover:after,.ru-shot:hover .ru-link:lang(ar):after,.ru-path a:hover:before {translate:-4px 0}
+  .ru-link:hover:after,:is(.ru-shot,.ru-concept):hover .ru-link:after,.ru-path a:lang(ar):hover:before {translate:4px 0}
+  .ru-link:lang(ar):hover:after,:is(.ru-shot,.ru-concept):hover .ru-link:lang(ar):after,.ru-path a:hover:before {translate:-4px 0}
   .ru-choose button:hover,.ru-path a:hover {opacity:1}
   .ru-cta:hover {transform:translateY(-2px);opacity:.88}
 }
 html.no-motion .ru * {transition:none!important;animation:none!important}
+.ru-sheet li p {min-height:3.3em}
+.ru-plans figcaption {min-height:3.1em}
+.ru-choose button {min-width:44px}
 @media(max-width:1100px) {
- .ru-index,.ru-ai>div {grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}
  .ru-sheet li p {max-width:50ch}
 }
 @media(max-width:940px) {
- .ru .ru-title,.ru-index,.ru-ai>div,.ru-calendar,.ru-films .ru-ai {grid-template-columns:minmax(0,1fr)}
+ .ru .ru-title,.ru-calendar {grid-template-columns:minmax(0,1fr)}
  .ru .ru-title {gap:16px;margin-bottom:39px}
  .ru .ru-title h1 {font-size:clamp(42px,8.9vw,88px)}
  .ru .ru-title p {max-width:59ch}
- .ru-line {grid-template-columns:1fr 1.75fr}
- .ru-ai>div {gap:11px}
  .ru-calendar {align-items:start}
  .ru-sheet h2 {margin-bottom:14px}
  .ru-sheet li {padding-block:17px}
  .ru-sheet ol {margin-bottom:7px}
- .ru-product {grid-template-columns:1fr 1.3fr}
-}
-@media(max-width:740px){
- .ru {padding-inline:var(--pad);padding-top:14px}
- .ru .ru-title h1:lang(en) {font-size:9.5vw}
- .ru .ru-title h1:lang(zh) {font-size:8.2vw}
- .ru .ru-title h1:lang(ar) {font-size:11.7vw}
- .ru .ru-title {margin-top:15px;gap:12px}
- .ru .ru-title p {font-size:16px}
- .ru-films .ru-pair,.ru-product,.ru-line {grid-template-columns:minmax(0,1fr)}
- .ru-films .ru-pair {gap:41px}
- .ru-shot:nth-child(2) {margin-top:0}
- .ru-line {gap:9px}
- .ru .ru-attribution {margin-top:22px}
- .ru .ru-pair p {margin-bottom:7px}
- .ru-pan {aspect-ratio:1.34}
- .ru-pan img {width:125%;transform:translate(-50%,-50%)}
- .ru-concept[data-active="1"] img {transform:translate(-50%,-50%) scale(2.65) translate(16.5%,-24%)}
-
- .ru-screens figure {padding:14px;gap:12px;text-align:center}
-
- .ru-calendar {gap:16px}
- .ru-sheet li p {min-height:3.35em}
-
- .ru-product {gap:17px}
- .ru-graphic {padding:21px}
- .ru-flow li {gap:4px 14px;min-height:120px}
- .ru-flow .ru-choose {gap:13px}
- .ru .ru-choose button {font-size:14px}
- .ru-products .ru-choose button:lang(ar) {font-size:13px}
- .ru-cta {padding:13px 20px}
- .ru-splice button {inset-inline-start:10px;bottom:10px}
-}
-
-
-/* A common stage anchors the two viewports during the change of format. */
-.ru-screens {--stage:clamp(300px,min(54vw,62svh),765px)}
-.ru-screens a {display:grid;place-items:center;height:var(--stage);width:100%}
-.ru-screens img {width:auto;height:auto;max-height:var(--stage);max-width:100%}
-.ru-sheet li p {min-height:3.3em}
-.ru-plans figcaption {min-height:3.1em}
-.ru-choose button {min-width:44px}
-@media (max-width:940px) {
  .ru-calendar[data-active] .ru-sheet {display:contents}
  .ru-calendar[data-active] .ru-kicker {grid-row:1}
  .ru-calendar[data-active] h2 {grid-row:2;margin:0}
@@ -194,6 +131,28 @@ html.no-motion .ru * {transition:none!important;animation:none!important}
  .ru-calendar[data-active] .ru-link {grid-row:6}
  .ru-calendar[data-active] {row-gap:12px}
  .ru-plans figcaption {min-height:0}
- .ru-screens {--stage:clamp(260px,min(78vw,51svh),560px)}
+ .ru-screens {--stage:clamp(300px,min(95vw,55svh),560px)}
+}
+@media(max-width:740px){
+ .ru {padding-inline:var(--pad);padding-top:14px}
+ .ru .ru-title h1:lang(en) {font-size:9.5vw}
+ .ru .ru-title h1:lang(zh) {font-size:8.2vw}
+ .ru .ru-title h1:lang(ar) {font-size:11.7vw}
+ .ru .ru-title {margin:15px 0 28px;gap:12px}
+ .ru .ru-title p {font-size:16px}
+ .ru-films .ru-pair,.ru-product {grid-template-columns:minmax(0,1fr)}
+ .ru-films .ru-pair {gap:34px}
+ .ru-films .ru-more,.ru-digital-work .ru-more {row-gap:4px}
+ .ru-shot:nth-child(2) {margin-top:0}
+ .ru .ru-pair p {margin-bottom:3px}
+ .ru-screens figure {padding:14px;gap:12px;text-align:center}
+ .ru-calendar {gap:16px;padding-top:20px}
+ .ru-sheet li p {min-height:3.35em}
+ .ru-product {gap:13px}
+ .ru-concept img {width:27%;aspect-ratio:1.1}
+ .ru-concept .ru-kicker {font-size:13px}
+ .ru .ru-choose button {font-size:14px}
+ .ru-cta {padding:13px 20px}
+ .ru-exit {margin-top:28px}
 }
 @media(prefers-reduced-motion:reduce){.ru *,.ru *:after,.ru *:before {transition:none!important;animation:none!important}}

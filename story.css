@@ -316,3 +316,31 @@ html.no-motion::view-transition-group(*),html.no-motion::view-transition-old(*),
  .splice figcaption button{font-size:12px}
 }
 
+
+/* Two editorial beats. Portrait contact sheet and a hard cut across the room. */
+.rush .rush-credit>p{margin:0}
+.rush-car .rush-scale{margin-bottom:10px}
+.rush .holdframe[hidden]{display:none}
+.rush .rush-reel button:focus-visible{outline:2px solid var(--prime);outline-offset:4px}
+.rush-hall .hall-notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.rush-hall .hall-notes h2{font-size:clamp(30px,2.9vw,64px);text-wrap:balance}
+.rush-hall .hall-cut{grid-template-columns:minmax(0,1fr) minmax(25px,.4fr) minmax(0,1fr);align-items:center;gap:0}
+.rush-hall .hall-cut button{padding:10px 6px;border:1px solid #ffffff47;border-radius:14px;align-items:center;justify-content:center;gap:3px;transition:color .18s,background .18s,border-color .18s}
+.rush-hall .hall-cut span{margin:0;font-size:clamp(13px,1.08vw,19px);font-weight:480;letter-spacing:.035em}
+.rush-hall .hall-cut b{font-size:clamp(15px,1.18vw,22px);font-weight:520;text-align:center}
+.rush-hall .hall-cut button:hover{border-color:var(--prime)}
+.rush-hall .hall-cut [aria-pressed=true]{background:var(--prime);border-color:var(--prime);color:var(--light)}
+.rush-hall .hall-cut i{height:1px;background:#ffffff50;position:relative}
+.rush-hall .hall-cut i::after{content:"";position:absolute;inset:auto 3px -3px auto;border:solid currentColor;border-width:1px 1px 0 0;width:7px;height:7px;transform:rotate(45deg);color:#ffffffaa}
+.rush-hall .hall-cut:dir(rtl) i{transform:scaleX(-1)}
+.rush-hall .hall-cut[data-cut="1"] i::after{left:3px;right:auto;transform:rotate(-135deg)}
+@media(min-width:741px) and (max-width:950px){
+ .rush-hall .hall-notes{display:flex;gap:4vw}
+ .rush-hall .hall-notes>*{flex:1}
+ .rush-hall .hall-notes .rush-question{display:block}
+}
+@media(max-width:740px){
+ .rush-hall .hall-notes h2{font-size:clamp(23px,6.4vw,38px);max-width:none}
+ .rush-hall .hall-cut b:lang(ar){font-size:14px}
+ .rush-hall .hall-cut button{padding-block:8px}
+}

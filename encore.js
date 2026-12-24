@@ -114,30 +114,9 @@
     if(location.hash !== '#tickets') history.pushState(null,'','#tickets');
     select(0,'restore');
     document.querySelectorAll('[data-locale]').forEach(a => { a.hash = 'tickets'; });
-    if(quiet() || navigator.connection?.saveData) area.scrollIntoView({behavior:movement(),block:'start'});
-    else {
-      const layer=document.createElement('div');
-      layer.className='v4-portal';
-      layer.setAttribute('aria-hidden','true');
-      layer.innerHTML='<i></i><b></b>';
-      document.body.append(layer);
-      area.scrollIntoView({behavior:'smooth',block:'start'});
-      setTimeout(()=>layer.remove(),1170);
-    }
     tabs[0].focus({preventScroll:true});
+    scrollToSelection();
   });
-  const hero = document.querySelector('.g-hero');
-  let task;
-  function wake(){
-    hero.classList.remove('resting');clearTimeout(task);
-    if(!quiet())task=setTimeout(()=>hero.classList.add('resting'),3200);
-  }
-  ['pointermove','pointerdown','keydown','focusin'].forEach(k=>hero.addEventListener(k,wake,{passive:true}));
-  wake();
-  if(!quiet()&&!navigator.connection?.saveData) {
-    const heroStill=new Image();
-    heroStill.src=new URL('portal.jpg',document.currentScript.src);
-  }
   window.addEventListener('hashchange',restore);
   window.addEventListener('pageshow',e=>{
     if(!e.persisted && location.hash==='#'+tabs[current].id && tabs[current].getBoundingClientRect().top<10)

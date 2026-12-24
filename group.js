@@ -51,46 +51,6 @@ if(reel){
  reel.addEventListener('playing',()=>reel.classList.add('has-frames'));
  reel.addEventListener('error',()=>reel.classList.remove('has-frames'));
 }
-if(reel){
- const track=$('.edit-strip'),keys=many('.edit-strip button');
- let selected=-1,job=0;
- const mark=(time)=>{
-   let k=0;
-   keys.forEach((b,i)=>{if(time>=+b.dataset.time)k=i});
-   if(k!==selected){
-     keys.forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));
-     selected=k;
-   }
-   const start=+keys[k].dataset.time,end=keys[k+1]?+keys[k+1].dataset.time:10.25;
-   keys[k].style.setProperty('--at',Math.min(1,Math.max(0,(time-start)/(end-start))));
- };
- const jump=async k=>{
-   const file=tall.matches?reel.dataset.tall:reel.dataset.file;
-   const n=++job;
-   const target=+keys[k].dataset.time+.04;
-   mark(target);
-   await window.rasmyMedia(reel,file);
-   if(n!==job)return;
-   const cue=()=>{
-     if(n!==job)return;
-     reel.currentTime=target;
-     if(!off())sync();
-   };
-   if(reel.readyState<1){
-     reel.addEventListener('loadedmetadata',cue,{once:true});
-     reel.preload='auto';reel.load();
-   }else cue();
- };
- keys.forEach((b,k)=>b.addEventListener('click',()=>jump(k)));
- reel.addEventListener('timeupdate',()=>mark(reel.currentTime));
- reel.addEventListener('seeked',()=>{reel.classList.add('has-frames');mark(reel.currentTime)});
- track.addEventListener('keydown',e=>{
-    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-    const k=(keys.indexOf(e.target)+(e.key==='ArrowRight'?1:-1)+keys.length)%keys.length;
-    e.preventDefault();keys[k].focus();jump(k);
- });
- mark(0);track.hidden=false;
-}
 const compare=$('.g-compare'),cutBtn=$('.playcut');
 function splitter(element,controls,stop){
  const range=element.querySelector('input');
@@ -150,6 +110,7 @@ if(plan){
  const checked=()=>[...plan.querySelectorAll('input:checked')].map(n=>n.value);
  const refresh=()=>{
   $('#qty').textContent=checked().length;
+  $('#qty').hidden=!checked().length;
   many('[data-locale]').forEach(a=>a.search=checked().length?'?needs='+checked().join(','):'')
  };
  const list=(new URLSearchParams(location.search).get('needs')||'').split(',');

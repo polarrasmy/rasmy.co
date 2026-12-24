@@ -1,18 +1,5 @@
-/* A still from Siwa links the screen study to the work it came from. */
-.uf-digital {
- display:flex;align-items:center;gap:clamp(14px,2.1vw,42px);margin-bottom:clamp(42px,5vw,100px);
- border-block:1px solid var(--ru-rule);padding-block:clamp(14px,1.45vw,26px);
-}
-.uf-digital img{flex:none;width:clamp(95px,13vw,260px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:clamp(8px,1vw,20px)}
-.uf-digital span{display:grid;gap:4px;font-size:clamp(13px,1vw,20px);color:var(--ru-sub)}
-.uf-digital strong{font-size:clamp(17px,1.8vw,36px);font-weight:520;color:var(--ivory);line-height:1.36;text-wrap:pretty}
-.uf-digital svg{flex:none;margin-inline-start:auto;color:#ff91ac;transition:translate .35s var(--curve)}
-.uf-digital:lang(ar) svg{transform:scaleX(-1)}
-.uf-digital:hover svg{translate:4px 0}
-.uf-digital:lang(ar):hover svg{translate:-4px 0}
-
 /* Preview and contact prints share the same optical register. */
-.uf-lab{--lab-color:#ff84a3;margin-bottom:var(--space)}
+.uf-lab{--lab-color:#ff84a3;margin-bottom:clamp(30px,3.75vw,84px)}
 .uf-lab .ru-more{margin:0 0 20px;align-items:center}
 .uf-lab .ru-link{color:var(--lab-color)}
 .uf-process{display:grid;align-items:start;gap:clamp(19px,2.6vw,60px)}
@@ -42,7 +29,6 @@
 .uf-contact button[aria-pressed=true] img{outline:2px solid var(--lab-color);outline-offset:3px}
 .uf-contact button:hover img,.uf-contact button[aria-pressed=true] img{opacity:1}
 .uf-lab :focus-visible{outline-color:var(--lab-color)}
-.ru-products .mv-visit[data-mv-mode=page]{margin-block-start:0}
 @media(max-width:880px){
  .uf-lab[data-ready] .uf-process{grid-template-columns:1fr;gap:0}
  .uf-contact{grid-template-columns:repeat(3,1fr);gap:14px;margin-block:3px 18px}
@@ -51,14 +37,10 @@
  .uf-lab .ru-more{gap:13px;margin-bottom:13px}
 }
 @media(max-width:520px){
- .uf-digital{gap:11px}
- .uf-digital svg{width:18px}
- .uf-digital img{width:22%;aspect-ratio:1.05}
- .uf-digital strong{font-size:16px}
  .uf-lab .ru-more{gap:8px}
  .uf-lab .ru-link{font-size:14px}
  .uf-lab .ru-kicker{font-size:13px}
  .uf-contact{gap:11px}
 }
-@media(prefers-reduced-motion:reduce){.uf-digital svg,.uf-contact button,.uf-contact button img,.uf-plates[data-animate] img+img{transition:none}}
+@media(prefers-reduced-motion:reduce){.uf-contact button,.uf-contact button img,.uf-plates[data-animate] img+img{transition:none}}
 

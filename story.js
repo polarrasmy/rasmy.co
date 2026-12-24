@@ -5,17 +5,18 @@ const rail=document.querySelector('.rush-scene');
 const reduced=()=>root.classList.contains('no-motion');
 if(rail){
  const video=rail.querySelector('video'), handle=rail.querySelector('.hold'),meter=rail.querySelector('.rush-progress i'),still=rail.querySelector('.holdframe');
- const buttons=Array.from(rail.querySelectorAll('.rush-reel button')), notes=Array.from(rail.querySelectorAll('.rush-notes p'));
- let now=0;
+ const buttons=Array.from(rail.querySelectorAll('.rush-reel button'));
+ const twoShots=rail.querySelector('.hall-cut');
+ let now=-1;
  function choose(index){
    if(now===index)return;
    now=index;
-   buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(index===i));notes[i].hidden=index!==i});
-   if(!reduced()&&notes[index].animate)notes[index].animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'});
+   if(twoShots)twoShots.dataset.cut=String(index);
+   buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(index===i))});
  }
  function update(){
    if(!still.hidden)return;
-   let i=0;
+   let i=-1;
    buttons.forEach((b,j)=>{if(video.currentTime>=Number(b.dataset.start))i=j});
    choose(i);
    meter.style.transform='scaleX('+(video.duration?video.currentTime/video.duration:0)+')'
@@ -34,12 +35,14 @@ if(rail){
    video.dataset.hold='false';
    await window.rasmyMedia(video,video.dataset.file);
    if(video.dataset.hold==='true')return;
-   if(!still.hidden)video.currentTime=Number(buttons[now].dataset.start)+.03;
+   if(!still.hidden && buttons[now])video.currentTime=Number(buttons[now].dataset.start)+.03;
    try{await video.play();still.hidden=true;display(false)}catch{display(true)}
  }
  buttons.forEach((b,j)=>b.addEventListener('click',()=>{
     pause();choose(j);
-    still.src=b.dataset.still;still.hidden=false;
+    still.src=b.dataset.still;
+    still.alt=b.querySelector('b').textContent;
+    still.hidden=false;
     if(video.readyState>0)video.currentTime=Number(b.dataset.start)+.03;
     meter.style.transform='scaleX('+(video.duration?Number(b.dataset.start)/video.duration:j/buttons.length)+')';
     // The image and the chosen frame should share the viewport.

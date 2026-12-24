@@ -32,3 +32,27 @@
 #brief .alternatives+.brief-note{margin-top:19px}
 #brief input[type=email]:invalid{outline:1px solid #aa8888}
 
+body.contact .contactgrid{margin-block:clamp(36px,5vw,104px);grid-template-columns:minmax(0,.78fr) minmax(0,1.27fr);gap:5vw}
+body.contact .contactgrid aside{order:0;padding:0;border:0}
+body.contact .contactgrid h1{font-size:clamp(38px,4.7vw,92px);line-height:1.26;margin:0 0 14px}
+body.contact .contactgrid aside p{font-size:clamp(16px,1.3vw,24px);line-height:1.66;max-width:34ch;margin-bottom:16px}
+body.contact .brief-person{display:block;font-size:clamp(19px,1.8vw,34px);width:max-content;margin-bottom:12px;text-decoration:underline;text-decoration-color:#fff6;text-underline-offset:.22em}
+#brief{border-radius:var(--r);margin:0;padding:clamp(20px,2.6vw,54px);min-width:0}
+#brief .brief-needs legend{display:none}
+#brief summary{cursor:pointer;font-size:17px;font-weight:510;line-height:1.55;padding-block:8px;min-height:44px}
+#brief summary::marker{color:#ff94af}
+#brief .brief-more{margin:15px 0 0}
+#brief .brief-more summary{font-size:15px;color:#e3e3e4}
+#brief .chosen-services{border-bottom:1px solid #fff3;padding-bottom:9px}
+#brief textarea,#brief input:not([type=checkbox]){border-radius:10px}
+#brief textarea{min-height:128px}
+#brief .alternatives{margin-top:18px}
+@media(max-width:880px){
+ body.contact .contactgrid{grid-template-columns:minmax(0,1fr);gap:22px}
+ body.contact .contactgrid aside p{max-width:none;margin-bottom:9px}
+ body.contact .contactgrid aside .line{display:none}
+ #brief .brief-needs-list label{font-size:14px;gap:7px;padding:8px 10px}
+ #brief .alternatives{gap:7px 16px}
+ #brief .alternatives [data-send=email]{padding:13px 16px}
+}
+@media(max-width:400px){#brief .alternatives{flex-direction:column;align-items:stretch}}

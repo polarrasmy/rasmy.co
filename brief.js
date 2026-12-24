@@ -118,18 +118,32 @@
     }
     const requested = single('type');
     categories.value = validType(requested) ? requested : project?.[0] || 'other';
-    const initial = new Set(single('needs').split(',').map(key => key.trim()));
+    const initial = new Set(query.getAll('needs').flatMap(v=>v.split(',')).map(key => key.trim()));
     // Explicit choices override a default suggested by a film or team page.
     if (!boxes.some(box => initial.has(box.value))) initial.add(service(categories.value));
     boxes.forEach(box => {
       box.checked = initial.has(box.value);
       box.addEventListener('change', syncLocales);
     });
+    const edit = f.querySelector('.brief-needs');
+    const holder = document.createElement('details');
+    holder.className = 'chosen-services';
+    const summary = document.createElement('summary');
+    const describe = () => {
+      const labels = selected().map(box=>box.nextElementSibling.textContent);
+      summary.textContent = labels.length ? labels.join(zh ? '、' : ar ? '، ' : ', ') : t('Choose services','اختار الخدمات','选择服务');
+    };
+    holder.open = selected().length === 0;
+    edit.before(holder);
+    holder.append(summary,edit);
+    describe();
+    edit.addEventListener('change',describe);
     function choose(type) {
       if (!validType(type)) return;
       categories.value = type;
       const box = boxes.find(item => item.value === service(type));
       if (box) box.checked = true;
+      describe();
       syncLocales();
     }
     categories.addEventListener('change', () => choose(categories.value));
@@ -153,6 +167,16 @@
         value('details') && '\n' + value('details')].filter(Boolean).join('\n');
     }
     f.querySelectorAll('[data-send]').forEach(button => button.addEventListener('click', async () => {
+      if (!value('details') && !selected().length && !project) {
+        show(t('Describe the project or select a service.', 'اكتب سطر عن مشروعك أو اختار خدمة.', '请简单描述需求或选择服务。'));
+        field('details').focus();
+        return;
+      }
+      if (value('email') && !field('email').validity.valid) {
+        field('email').closest('details').open = true;
+        field('email').reportValidity();
+        return;
+      }
       const note = manualText();
       if (button.dataset.send === 'copy') {
         try {
