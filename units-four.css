@@ -1,11 +1,11 @@
 /* Preview and contact prints share the same optical register. */
-.uf-lab{--lab-color:#ff84a3;margin-bottom:clamp(30px,3.75vw,84px)}
+.uf-lab{--lab-color:var(--ivory);margin-bottom:clamp(30px,3.75vw,84px)}
 .uf-lab .ru-more{margin:0 0 20px;align-items:center}
 .uf-lab .ru-link{color:var(--lab-color)}
 .uf-process{display:grid;align-items:start;gap:clamp(19px,2.6vw,60px)}
 .uf-lab[data-ready] .uf-process{grid-template-columns:minmax(0,2.65fr) minmax(220px,1fr)}
 .uf-tracks{min-width:0}
-.uf-plates{position:relative;display:grid;gap:14px;isolation:isolate;border-radius:var(--r);overflow:hidden;background:#232221}
+.uf-plates{position:relative;display:grid;gap:14px;isolation:isolate;border-radius:var(--ru-frame);overflow:hidden;background:#221f1b}
 .uf-plates img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .uf-lab[data-ready] .uf-plates{display:block;aspect-ratio:16/9}
 .uf-lab[data-ready] .uf-plates img+img{position:absolute;inset:0}
@@ -13,26 +13,26 @@
 .uf-lab[data-ready] .uf-plates img:nth-child(3){clip-path:inset(0 var(--film) 0 0)}
 .uf-lab[data-ready]:lang(ar) .uf-plates img:nth-child(2){clip-path:inset(0 0 0 var(--model))}
 .uf-lab[data-ready]:lang(ar) .uf-plates img:nth-child(3){clip-path:inset(0 0 0 var(--film))}
-.uf-plates[data-animate] img+img{transition:clip-path .5s cubic-bezier(.2,.75,.22,1)}
+.uf-plates[data-animate] img+img{transition:clip-path .6s var(--ru-ease)}
 .uf-tracks input{
  appearance:none;-webkit-appearance:none;display:block;margin:0;padding:0;width:100%;height:48px;
  cursor:ew-resize;accent-color:var(--lab-color);border-radius:8px;
- background:linear-gradient(to right,transparent calc(50% - 1px),#f8eceb calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) center/100% 10px no-repeat,
- linear-gradient(#f8eceb7a,#f8eceb7a) center/100% 2px no-repeat
+ background:linear-gradient(to right,transparent calc(50% - 1px),var(--lab-color) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) center/100% 10px no-repeat,
+ linear-gradient(#f6f1e85c,#f6f1e85c) center/100% 2px no-repeat
 }
 .uf-tracks input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:25px;height:25px;border:3px solid var(--ink);border-radius:50%;background:var(--lab-color)}
 .uf-tracks input::-moz-range-thumb{width:19px;height:19px;border:3px solid var(--ink);border-radius:50%;background:var(--lab-color)}
-.uf-contact {display:grid;gap:clamp(5px,1.15vw,19px)}
-.uf-contact button{display:flex;align-items:center;gap:clamp(14px,1.35vw,26px);font-size:clamp(15px,1.3vw,24px);line-height:1.45;text-align:start;font-weight:510;min-height:44px;transition:color .26s}
-.uf-contact button img{display:block;width:49%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.76;border-radius:clamp(6px,.68vw,14px);transition:opacity .24s}
+.uf-contact {display:grid;align-self:center;gap:clamp(14px,1.65vw,28px)}
+.uf-contact button{display:flex;align-items:center;gap:clamp(14px,1.35vw,26px);font-size:clamp(15px,1.3vw,24px);line-height:1.45;text-align:start;font-weight:470;min-height:44px;color:var(--ru-sub);transition:color .26s}
+.uf-contact button img{display:block;width:48%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.69;border-radius:clamp(5px,.5vw,10px);transition:opacity .24s}
 .uf-contact button[aria-pressed=true],.uf-contact button:hover{color:var(--lab-color)}
-.uf-contact button[aria-pressed=true] img{outline:2px solid var(--lab-color);outline-offset:3px}
+.uf-contact button[aria-pressed=true] img{outline:1px solid var(--lab-color);outline-offset:4px}
 .uf-contact button:hover img,.uf-contact button[aria-pressed=true] img{opacity:1}
 .uf-lab :focus-visible{outline-color:var(--lab-color)}
 @media(max-width:880px){
  .uf-lab[data-ready] .uf-process{grid-template-columns:1fr;gap:0}
- .uf-contact{grid-template-columns:repeat(3,1fr);gap:14px;margin-block:3px 18px}
- .uf-contact button{display:grid;gap:8px;align-content:start;align-items:start;font-size:clamp(13px,2.4vw,17px);text-align:center}
+ .uf-contact{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-block:3px 18px}
+ .uf-contact button{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;align-items:start;font-size:clamp(13px,2.4vw,17px);text-align:center}
  .uf-contact button img{width:100%}
  .uf-lab .ru-more{gap:13px;margin-bottom:13px}
 }

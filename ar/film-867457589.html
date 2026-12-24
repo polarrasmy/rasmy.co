@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مستشفى شفا · ٠٢ — رسمي</title><meta name="description" content="مستشفى شفا · ٠٢ · إعلانات · 01:50 · 2023 · أرشيف أفلام بولا رسمي">
 <link rel="canonical" href="https://rasmy.co/ar/film-867457589.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="مستشفى شفا · ٠٢ — RASMY"><meta property="og:description" content="مستشفى شفا · ٠٢ · إعلانات · 01:50 · 2023 · أرشيف أفلام بولا رسمي"><meta property="og:url" content="https://rasmy.co/ar/film-867457589.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12110f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="مستشفى شفا · ٠٢ — RASMY"><meta property="og:description" content="مستشفى شفا · ٠٢ · إعلانات · 01:50 · 2023 · أرشيف أفلام بولا رسمي"><meta property="og:url" content="https://rasmy.co/ar/film-867457589.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="../fonts/inter-latin.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script>
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css"><script defer src="../motion.js"></script>
@@ -21,6 +21,7 @@
     const detail=all.find(s=>s.startsWith('case-'));
     const unit=all.find(s=>s.startsWith('unit-'));
     const film=all.find(s=>s.startsWith('film-'));
+    if(all.includes('contact'))return 'outro';
     if(detail&&all.some(s=>s==='projects'||s==='index'||s==='unit-films'))return detail.replace('case-','').replace('king-long','king');
     if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
     if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
@@ -38,6 +39,10 @@
     }
     const enabled=[];
     if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      if(match==='outro'){
+        const rect=node.getBoundingClientRect();
+        if(rect.top>innerHeight-40||rect.bottom<40)return;
+      }
       const name=node.style.viewTransitionName||node.dataset.shot;
       if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
         node.classList.add('on-track');
@@ -53,6 +58,7 @@
   addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
   addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
 })();</script><script defer src="../story.js"></script>
+<link rel="stylesheet" href="../edition.css">
 
 </head><body class="inside film-867457589"><a class="skip" href="#main">تخطَّ إلى المحتوى</a>
  <header class="head"><a class="brand" href="index.html" aria-label="رسمي الرئيسية"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"><span class="gr-micro" dir="ltr">GROUP</span></a>
@@ -62,6 +68,6 @@
 <div class="ftitle"><h1 dir="auto">مستشفى شفا · ٠٢</h1><a class="line" href="https://vimeo.com/867457589" target="_blank" rel="noopener">Vimeo</a></div>
 <div class="stage" style="view-transition-name:film-867457589"><button class="play" type="button" data-vimeo="867457589" aria-label="شغّل مستشفى شفا · ٠٢"><img src="https://i.vimeocdn.com/video/1728138459-e138e9b557993ea8f428e1932d766d55b073e641388931f03e757b49cb2753be-d_640x360?region=us" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="playcircle"><i></i></span></button></div>
 <div class="playhint"><span>أرشيف بولا رسمي · اترفع سنة 2023</span><a class="solid" href="contact.html?type=film&amp;ref=film-867457589">اختاره كمرجع <span class="icon out" aria-hidden="true"></span></a></div>
-<section class="wrap more"><div class="sectiontitle"><h2>أفلام تانية</h2><a class="line" href="works.html?genre=brands">إعلانات</a></div><div class="tiles"><a class="tile" href="rasha-pasha.html"><div class="tilepic" data-motion="1151604845"><img src="../rashapasha-card.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="tilecap"><h3 dir="auto">أزياء رشا باشا</h3><span dir="ltr">00:26</span></div></a><a class="tile" href="film-1151604665.html"><div class="tilepic" data-motion="1151604665"><img src="https://i.vimeocdn.com/video/2102854576-7c3b738fa86ff8880b3c6ae1cc28fdbe83f837b0a53a2d5b2dab75f38a638061-d_640x360?region=us" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="tilecap"><h3 dir="auto">JUST FIN</h3><span dir="ltr">00:46</span></div></a></div></section></main><footer id="contact"><div class="frow"><div><h2><a href="contact.html">احكيلنا عن مشروعك <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
- <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
+<section class="wrap more"><div class="sectiontitle"><h2>أفلام تانية</h2><a class="line" href="works.html?genre=brands">إعلانات</a></div><div class="tiles"><a class="tile" href="rasha-pasha.html"><div class="tilepic" data-motion="1151604845"><img src="../rashapasha-card.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="tilecap"><h3 dir="auto">أزياء رشا باشا</h3><span dir="ltr">00:26</span></div></a><a class="tile" href="film-1151604665.html"><div class="tilepic" data-motion="1151604665"><img src="https://i.vimeocdn.com/video/2102854576-7c3b738fa86ff8880b3c6ae1cc28fdbe83f837b0a53a2d5b2dab75f38a638061-d_640x360?region=us" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="tilecap"><h3 dir="auto">JUST FIN</h3><span dir="ltr">00:46</span></div></a></div></section></main><footer id="contact"><div class="frow"><img class="return-shot" style="view-transition-name:outro" src="../opening.jpg" width="1440" height="810" loading="lazy" alt=""><div class="curtain"><h2><a href="contact.html">احكي لنا عن مشروعك<svg width="36" height="36" class="endmark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 31 31 5H9M31 5v22"/></svg></a></h2>
+ <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div></div>
  <div class="fnav"><a href="projects.html">المشاريع</a><a href="group.html">الفرق</a><a href="works.html">الأفلام</a><a href="about.html">عن رسمي</a><a href="collections.html">المجموعات</a><a href="services.html">الإنتاج</a><a href="privacy.html">الخصوصية</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../Rasmy-AR.svg" alt="رسمي"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

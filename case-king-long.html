@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>King Long Egypt — RASMY</title><meta name="description" content="We designed and built King Long Egypt’s website in Arabic, English and Chinese. We also run the brand’s social channels.">
+<title>King Long Egypt — RASMY</title><meta name="description" content="We designed and built the website in Arabic, English and Chinese, and manage King Long Egypt’s social channels.">
 <link rel="canonical" href="https://rasmy.co/case-king-long.html">
-<meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="King Long Egypt — RASMY"><meta property="og:description" content="We designed and built King Long Egypt’s website in Arabic, English and Chinese. We also run the brand’s social channels."><meta property="og:url" content="https://rasmy.co/case-king-long.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12110f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="King Long Egypt — RASMY"><meta property="og:description" content="We designed and built the website in Arabic, English and Chinese, and manage King Long Egypt’s social channels."><meta property="og:url" content="https://rasmy.co/case-king-long.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="fonts/inter-latin.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="king.css"><script defer src="matchseat.js"></script>
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script>
@@ -21,6 +21,7 @@
     const detail=all.find(s=>s.startsWith('case-'));
     const unit=all.find(s=>s.startsWith('unit-'));
     const film=all.find(s=>s.startsWith('film-'));
+    if(all.includes('contact'))return 'outro';
     if(detail&&all.some(s=>s==='projects'||s==='index'||s==='unit-films'))return detail.replace('case-','').replace('king-long','king');
     if(detail&&a.startsWith('case-')&&b.startsWith('case-'))return b.replace('case-','').replace('king-long','king');
     if(unit&&all.some(s=>s==='group'||s==='index'))return unit;
@@ -38,6 +39,10 @@
     }
     const enabled=[];
     if(match)document.querySelectorAll('[style*="view-transition-name"],.kg-head h1,.kg-screen,.kg-cover,.kg-hero').forEach(node=>{
+      if(match==='outro'){
+        const rect=node.getBoundingClientRect();
+        if(rect.top>innerHeight-40||rect.bottom<40)return;
+      }
       const name=node.style.viewTransitionName||node.dataset.shot;
       if(name&&name!=='none'&&(name===match||name===match+'-cover'||name===match+'-title')){
         node.classList.add('on-track');
@@ -53,6 +58,7 @@
   addEventListener('pageswap',e=>prepare(e,location.href,e.activation?.entry?.url||location.href));
   addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
 })();</script><script defer src="story.js"></script>
+<link rel="stylesheet" href="edition.css">
 
 </head><body class="inside case-king-long"><a class="skip" href="#main">Skip to content</a>
  <header class="head"><a class="brand" href="index.html" aria-label="RASMY home"><img class="logo" src="RASMY.svg" alt="RASMY"><span class="gr-micro" dir="ltr">GROUP</span></a>
@@ -64,7 +70,7 @@
         <div class="kg-intro">
           <a class="kg-back" href="projects.html"><span class="icon left" aria-hidden="true"></span> All projects</a>
           <h1 data-shot="king-title">King Long Egypt</h1>
-          <p>We designed and built King Long Egypt’s website in Arabic, English and Chinese. We also run the brand’s social channels.</p>
+          <p>We designed and built the website in Arabic, English and Chinese, and manage King Long Egypt’s social channels.</p>
           <a class="kg-visit" href="https://kinglongegypt.com/v2?lang=en" target="_blank" rel="noopener noreferrer">Visit the website <span class="icon out" aria-hidden="true"></span></a>
         </div>
         <figure class="kg-cover" data-shot="king-cover">
@@ -76,7 +82,7 @@
       <section class="kg-compare" id="seats">
         <div class="kg-copy">
           <h2>15 seats or 15 passengers?</h2>
-          <p>The seat count includes the driver. We gave passengers a row of their own in the comparison table.</p>
+          <p>One of those seats belongs to the driver. We added a separate row to show how many passengers each van can carry.</p>
           <div class="kg-ticket">
             <fieldset>
               <legend class="kg-sr">Choose a model</legend>
@@ -103,17 +109,17 @@
         <div>
           <small>Interactive campaign concept</small>
           <h2>The Empty Seat</h2>
-          <span>Try it <span class="icon right" aria-hidden="true"></span></span>
+          <span>Enter the story <span class="icon right" aria-hidden="true"></span></span>
         </div>
       </a>
-      <nav class="kg-end" aria-label="Project links">
+      <div class="kg-end">
         <a class="noteline" href="contact.html?type=web&amp;needs=web,social&amp;ref=king">Plan a website <span class="icon out" aria-hidden="true"></span></a>
-        <a class="kg-next" href="case-haval.html">
-          <img src="blue.jpg" alt="" loading="lazy" decoding="async">
-          <span><small>Next project</small><strong dir="ltr">HAVAL Jolion Pro</strong></span>
-          <span class="icon right" aria-hidden="true"></span>
-        </a>
-      </nav>
-    </article></main><footer id="contact"><div class="frow"><div><h2><a href="contact.html">Tell us about your project <span class="arrow"><span class="icon out" aria-hidden="true"></span></span></a></h2></div>
- <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
+      </div>
+    </article>
+    <a class="endframe" href="case-haval.html">
+        <div><small>Next project</small><h2 style="view-transition-name:haval-title"><bdi>HAVAL Jolion Pro</bdi></h2></div>
+        <figure style="view-transition-name:haval-cover"><img class="" src="blue.jpg" alt="" loading="lazy" decoding="async"></figure>
+        <span class="nudge" aria-hidden="true"><span class="icon right" aria-hidden="true"></span></span>
+    </a></main><footer id="contact"><div class="frow"><img class="return-shot" style="view-transition-name:outro" src="opening.jpg" width="1440" height="810" loading="lazy" alt=""><div class="curtain"><h2><a href="contact.html">Tell us about your project<svg width="36" height="36" class="endmark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 31 31 5H9M31 5v22"/></svg></a></h2>
+ <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div></div>
  <div class="fnav"><a href="projects.html">Work</a><a href="group.html">Teams</a><a href="works.html">Films</a><a href="about.html">About</a><a href="collections.html">Collections</a><a href="services.html">Production</a><a href="privacy.html">Privacy</a></div><div class="bottom"><a href="index.html"><img class="logo" src="RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

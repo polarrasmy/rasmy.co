@@ -106,7 +106,7 @@
     otherHits = !matches.length && genre !== 'all' && norm(query.value)
       ? tiles.filter(tile => parts.every(w => searchMap.get(tile).includes(w))).length : 0;
     const emptyText = {ar:'مفيش نتائج في التصنيف ده',zh:'当前分类没有匹配的影片',en:'No matches in this category'};
-    const showMore = {ar:'شوف النتائج في باقي التصنيفات',zh:'查看其他分类的结果',en:'Show matches in other categories'};
+    const showMore = {ar:'كل التصنيفات',zh:'查看其他分类的结果',en:'Show matches in other categories'};
     emptyHeading.textContent = otherHits ? emptyText[language] || emptyText.en : noHits;
     resetSearch.textContent = otherHits ? (showMore[language] || showMore.en)+' ('+otherHits+')' : resetLabel;
     $('.see-all').hidden = !preview;
@@ -169,7 +169,10 @@
     document.dispatchEvent(new Event('rasmy:playing'));
     queue = matches.includes(tile) ? matches : tiles;
     $('#film-name').textContent = title;
-    $('#film-meta').textContent = [$('.genre',tile).textContent,$('.time',tile).textContent].join(' · ');
+    const runtime = document.createElement('bdi');
+    runtime.dir = 'ltr';
+    runtime.textContent = $('.time',tile).textContent;
+    $('#film-meta').replaceChildren($('.genre',tile).textContent+' · ',runtime);
     $('#external').href = $('.cue',tile).href;
     const story = $('#story');
     story.hidden = !tile.dataset.story;
