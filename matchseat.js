@@ -1,11 +1,53 @@
 (() => {
   'use strict';
   const scene = document.querySelector('.ms-scene');
+  const radios = [...document.querySelectorAll('.kg-ticket input[name="kg-model"]')];
+  if (!scene && !radios.length) return;
+
+  // A shared URL wins on first entry. A return trip should respect any model
+  // change made on the other page, even when the browser restores a cached DOM.
+  const modelKey = 'rasmy.kingLong.model.' + new URL('.', document.currentScript.src).pathname;
+  const validModel = n => n === '15' || n === '16' ? n : '';
+  function readModel(back) {
+    const param = validModel(new URL(location.href).searchParams.get('model'));
+    let saved = '';
+    try { saved = validModel(sessionStorage.getItem(modelKey)); } catch {}
+    return back ? saved || param : param || saved;
+  }
+  function syncModel(value) {
+    const url = new URL(location.href);
+    if (value) {
+      try { sessionStorage.setItem(modelKey, value); } catch {}
+      if (url.searchParams.get('model') !== value) {
+        url.searchParams.set('model', value);
+        try { history.replaceState(history.state, '', url); } catch {}
+      }
+      document.querySelectorAll('[data-locale]').forEach(a => { a.search = url.search; });
+    }
+    document.querySelectorAll('[data-ms-case],[data-kg-return]').forEach(a => {
+      a.search = '?model=' + (value || '15');
+    });
+  }
+  function restoreChoice(apply) {
+    function load(back) {
+      const value = readModel(back);
+      apply(value || '15');
+      syncModel(value);
+    }
+    load(performance.getEntriesByType('navigation')[0]?.type === 'back_forward');
+    window.addEventListener('pageshow', e => { if (e.persisted) load(true); });
+  }
+  if (radios.length) {
+    restoreChoice(value => radios.forEach(input => { input.checked = input.value === value; }));
+    radios.forEach(input => input.addEventListener('change', () => {
+      if (input.checked) syncModel(input.value);
+    }));
+  }
   if (!scene) return;
   const panel = scene.closest('[data-piece="king-long"]');
   const el = name => scene.querySelector('[data-ms="' + name + '"]');
   const stock = el('stock'), hall = el('hall'), bus = el('bus'), number = el('number');
-  const passenger = el('wait'), spare = el('vacancy'), chairs = el('chairs');
+  const passenger = el('wait'), chairs = el('chairs');
   const symbols = [...scene.querySelectorAll('[data-ms-chair]')];
   const buttons = [...scene.querySelectorAll('[data-ms-model]')];
   const results = [...scene.querySelectorAll('[data-ms-info]')];
@@ -41,7 +83,6 @@
     opacity(bus,ease(2540,3210,time));
     bus.setAttribute('transform','translate('+pt(-175*(1-busIn))+' 0)');
     opacity(passenger,1-ease(0,.34,capacity));
-    opacity(spare,ease(.45,1,capacity));
     for(let i=0;i<symbols.length;i++) {
       const col=i%5, row=Math.floor(i/5);
       const lag = row*49+col*23;
@@ -87,14 +128,14 @@
     }
     raf=requestAnimationFrame(update);
   }
-  function setModel(i) {
+  function setModel(i, instant = false) {
     const before=transfer;
     selected=i;
     buttons.forEach((button,j)=>{
       button.setAttribute('aria-pressed',String(i===j));
       results[j].hidden=i!==j;
     });
-    if(before===selected){finish();return;}
+    if(instant || before===selected){finish();return;}
     animate(660,t=>{
       transfer=mix(before,selected,ease(0,660,t));render(end,transfer);
     });
@@ -104,7 +145,11 @@
     render(0,selected);
     animate(end,t=>render(t,selected));
   }
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>setModel(i)));
+  restoreChoice(value => setModel(value === '16' ? 1 : 0, true));
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    setModel(i);
+    syncModel(i === 1 ? '16' : '15');
+  }));
   replay.addEventListener('click',run);
   function motion() {
     replay.hidden=quiet();

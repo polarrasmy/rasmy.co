@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://rasmy.co/case-king-long.html">
 <meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="King Long Egypt — RASMY"><meta property="og:description" content="We built King Long Egypt’s Arabic, English and Chinese website and manage its social content."><meta property="og:url" content="https://rasmy.co/case-king-long.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="king.css">
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="king.css"><script defer src="matchseat.js"></script>
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="motion.css"><script defer src="motion.js"></script>
 <link rel="stylesheet" href="group.css"><script defer src="group.js"></script>
 <link rel="stylesheet" href="story.css"><script>(()=>{
@@ -62,14 +62,18 @@
     <article class="kg">
       <header class="kg-head">
         <div class="kg-intro">
-          <a class="kg-back" href="projects.html"><span class="icon left" aria-hidden="true"></span> All projects</a>
+          <div class="kg-backs">
+            <a class="kg-back" href="projects.html"><span class="icon left" aria-hidden="true"></span> All projects</a>
+            <a class="kg-back" data-kg-return href="index.html#ticket-king-long">King Long ticket</a>
+          </div>
           <h1 data-shot="king-title">King Long Egypt</h1>
           <p class="kg-question">15 seats or 15 passengers?</p>
           <p>We built King Long Egypt’s Arabic, English and Chinese website and manage its social content.</p>
+          <a class="kg-play" href="last-seat.html">Try The Empty Seat <span class="icon out" aria-hidden="true"></span></a>
         </div>
         <figure class="kg-cover" data-shot="king-cover">
           <div class="kg-trace" dir="ltr">
-            <img src="king-site.jpg" alt="King Long Egypt website" width="1440" height="900" fetchpriority="high">
+            <img src="king-site.jpg" alt="King Long Egypt website" width="1366" height="810" fetchpriority="high">
             <img class="trace-sheet" src="site-lines.svg" alt="" width="720" height="450">
             <span aria-hidden="true"><i>‹ ›</i></span>
             <input type="range" min="0" max="100" value="67" aria-label="Slide between diagram and website">
@@ -87,23 +91,23 @@
         <div class="kg-copy">
           <span class="kg-kicker">01  /  A shift of 15</span>
           <h2>Will one van fit the whole shift?</h2>
-          <p>You need seats for 15 employees and a driver. Switch models and watch the last seat.</p>
+          <p>15 employees on one route, plus a driver. Switch models and watch the last seat.</p>
         </div>
         <div class="kg-ticket">
           <fieldset>
             <legend>Choose a model</legend>
             <input type="radio" name="kg-model" id="kg-15" value="15" checked>
         <label for="kg-15"><bdi>King Long 15</bdi><span class="kg-sr">. 14 passengers plus driver. One seat short.</span></label><input type="radio" name="kg-model" id="kg-16" value="16">
-        <label for="kg-16"><bdi>Kingo 16</bdi><span class="kg-sr">. 16 passengers plus driver. One seat spare.</span></label>
+        <label for="kg-16"><bdi>Kingo 16</bdi><span class="kg-sr">. 15 passengers plus driver. Exactly enough seats.</span></label>
             <div class="kg-count" aria-hidden="true">
-              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="kg-sum">
                 <span class="kg-short">14 passengers</span>
-                <span class="kg-long">16 passengers</span>
+                <span class="kg-long">15 passengers</span>
                 <span class="kg-plus">+ 1 driver</span>
               </div>
               <strong class="kg-short">One seat short.</strong>
-              <strong class="kg-long">One seat to spare.</strong>
+              <strong class="kg-long">Exactly enough seats.</strong>
             </div>
           </fieldset>
         </div>
@@ -113,39 +117,47 @@
         <div class="kg-copy">
           <span class="kg-kicker">02  /  The comparison table</span>
           <h2>The answer takes two rows.</h2>
-          <p>King Long counts the driver in the 15. Kingo counts only passengers in the 16.</p>
-          <ol>
-            <li>All seats, including the driver</li>
-            <li>Passenger seats only</li>
-          </ol>
-          <p>The selected model goes straight into the WhatsApp quote request.</p>
+          <p>Both model names count the driver’s seat. We gave passengers their own row so a dispatcher can spot the difference at a glance.</p>
         </div>
-        <figure class="kg-phone">
-          <a href="king-compare.jpg" target="_blank" rel="noopener">
-            <img src="king-compare.jpg" alt="The mobile comparison table shows 15 total and 14 passenger seats for the King Long 15, 17 total and 16 passenger seats for the Kingo 16" width="390" height="844" loading="lazy" decoding="async">
-            <span>Enlarge mobile comparison<b aria-hidden="true">＋</b></span>
-          </a>
-        </figure>
+        <table class="kg-matrix">
+          <caption class="kg-sr">Passenger capacities</caption>
+          <thead><tr>
+            <th scope="col">Seats</th>
+            <th scope="col"><bdi>King Long 15</bdi></th>
+            <th scope="col"><bdi>Kingo 16</bdi></th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Including driver</th>
+              <td>15</td><td>16</td>
+            </tr>
+            <tr>
+              <th scope="row">Passengers only</th>
+              <td>14</td><td>15</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <section class="kg-social" id="calendar">
         <div class="kg-brief">
           <div>
-            <span class="kg-kicker">03  /  Social media</span>
-            <h2>Film the last seat.</h2>
+            <span class="kg-kicker">03  /  Campaign concept</span>
+            <h2>The Empty Seat</h2>
           </div>
-          <p>One week, three proposed posts. Each tells the story from a passenger’s seat.</p>
+          <p>29 people leave work at once. 15 for Shubra, 14 for Giza. Two separate routes, one trip per van. Can everyone get home?</p>
         </div>
         <div class="kg-week"><details name="kg-week" open>
         <summary><span class="kg-day">Sunday</span><span class="kg-format">Short film</span>
-        <strong>15 seats or 15 passengers?</strong><i aria-hidden="true"></i></summary>
-        <p>The last seat fills. The driver turns the key. Cut wide to one employee still waiting outside.</p></details><details name="kg-week">
-        <summary><span class="kg-day">Tuesday</span><span class="kg-format">Carousel</span>
-        <strong>Where does the fifteenth employee sit?</strong><i aria-hidden="true"></i></summary>
-        <p>Same team, two vans. The King Long 15 leaves one outside. The Kingo 16 leaves a seat free.</p></details><details name="kg-week">
-        <summary><span class="kg-day">Thursday</span><span class="kg-format">Story</span>
-        <strong>How many people share your shift?</strong><i aria-hidden="true"></i></summary>
-        <p>Enter the shift size. Carry the calculated vehicle count into a quote request.</p></details></div>
+        <strong>Where’s that empty seat going?</strong><i aria-hidden="true"></i></summary>
+        <p>Two vans outside a factory. One seat short for Shubra. Through the window, a free seat on the van marked Giza.</p></details><details name="kg-week">
+        <summary><span class="kg-day">Tuesday</span><span class="kg-format">Interactive</span>
+        <strong>Swap the signs.</strong><i aria-hidden="true"></i></summary>
+        <p>Before boarding, put the Shubra sign on the Kingo 16 and Giza on the King Long 15. Everyone has a seat on their own route.</p></details><details name="kg-week">
+        <summary><span class="kg-day">Thursday</span><span class="kg-format">Route planner</span>
+        <strong>What if 16 go to Shubra?</strong><i aria-hidden="true"></i></summary>
+        <p>Same 29 people. Now 16 go to Shubra and 13 to Giza. Neither van seats 16 passengers on its own. Plan each route separately.</p></details></div>
+        <a class="kg-play" href="last-seat.html">Try The Empty Seat <span class="icon out" aria-hidden="true"></span></a>
       </section>
 
       <figure class="kg-reel">

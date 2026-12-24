@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://rasmy.co/zh/case-king-long.html">
 <meta name="theme-color" content="#10100f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="金龙汽车埃及 — RASMY"><meta property="og:description" content="我们设计开发了阿英中三语网站，并运营社交账号。"><meta property="og:url" content="https://rasmy.co/zh/case-king-long.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="../fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../king.css">
+<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../king.css"><script defer src="../matchseat.js"></script>
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css"><script defer src="../motion.js"></script>
 <link rel="stylesheet" href="../group.css"><script defer src="../group.js"></script>
 <link rel="stylesheet" href="../story.css"><script>(()=>{
@@ -62,14 +62,18 @@
     <article class="kg">
       <header class="kg-head">
         <div class="kg-intro">
-          <a class="kg-back" href="projects.html"><span class="icon left" aria-hidden="true"></span> 所有案例</a>
+          <div class="kg-backs">
+            <a class="kg-back" href="projects.html"><span class="icon left" aria-hidden="true"></span> 所有案例</a>
+            <a class="kg-back" data-kg-return href="index.html#ticket-king-long">金龙车票</a>
+          </div>
           <h1 data-shot="king-title">金龙汽车埃及</h1>
           <p class="kg-question">15 座能坐 15 名乘客吗？</p>
           <p>我们设计开发了阿英中三语网站，并运营社交账号。</p>
+          <a class="kg-play" href="last-seat.html">体验《空座》 <span class="icon out" aria-hidden="true"></span></a>
         </div>
         <figure class="kg-cover" data-shot="king-cover">
           <div class="kg-trace" dir="ltr">
-            <img src="../king-site.jpg" alt="金龙埃及网站" width="1440" height="900" fetchpriority="high">
+            <img src="../king-site.jpg" alt="金龙埃及网站" width="1366" height="810" fetchpriority="high">
             <img class="trace-sheet" src="../site-lines.svg" alt="" width="720" height="450">
             <span aria-hidden="true"><i>‹ ›</i></span>
             <input type="range" min="0" max="100" value="67" aria-label="滑动对比结构图和网站">
@@ -87,23 +91,23 @@
         <div class="kg-copy">
           <span class="kg-kicker">01  /  同班的 15 名员工</span>
           <h2>一辆车坐得下吗？</h2>
-          <p>15 名员工加一位司机。切换车型，看看最后一个座位。</p>
+          <p>同一条线路上有 15 名员工和一位司机。切换车型，看看最后一个座位。</p>
         </div>
         <div class="kg-ticket">
           <fieldset>
             <legend>选择车型</legend>
             <input type="radio" name="kg-model" id="kg-15" value="15" checked>
         <label for="kg-15"><bdi>金龙 15</bdi><span class="kg-sr">. 14 位乘客和司机。少一座。</span></label><input type="radio" name="kg-model" id="kg-16" value="16">
-        <label for="kg-16"><bdi>Kingo 16</bdi><span class="kg-sr">. 16 位乘客和司机。多一座。</span></label>
+        <label for="kg-16"><bdi>Kingo 16</bdi><span class="kg-sr">. 15 位乘客和司机。刚好坐满。</span></label>
             <div class="kg-count" aria-hidden="true">
-              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="kg-people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="kg-sum">
                 <span class="kg-short">14 位乘客</span>
-                <span class="kg-long">16 位乘客</span>
+                <span class="kg-long">15 位乘客</span>
                 <span class="kg-plus">+ 1 名司机</span>
               </div>
               <strong class="kg-short">少一个座位。</strong>
-              <strong class="kg-long">还剩一个座位。</strong>
+              <strong class="kg-long">刚好坐满。</strong>
             </div>
           </fieldset>
         </div>
@@ -113,39 +117,47 @@
         <div class="kg-copy">
           <span class="kg-kicker">02  /  车型对比表</span>
           <h2>两行就讲清楚了。</h2>
-          <p>金龙 15 包含司机，Kingo 16 只算乘客。</p>
-          <ol>
-            <li>总座位数，含司机</li>
-            <li>乘客座位数</li>
-          </ol>
-          <p>所选车型自动填入 WhatsApp 询价消息。</p>
+          <p>两款车的座位总数都含司机。我们把乘客席单列一行，方便调度员一眼看清区别。</p>
         </div>
-        <figure class="kg-phone">
-          <a href="../king-compare.jpg" target="_blank" rel="noopener">
-            <img src="../king-compare.jpg" alt="手机端对比表显示金龙 15 有 15 个座位、14 个乘客席，Kingo 16 有 17 个座位、16 个乘客席" width="390" height="844" loading="lazy" decoding="async">
-            <span>放大手机端对比表<b aria-hidden="true">＋</b></span>
-          </a>
-        </figure>
+        <table class="kg-matrix">
+          <caption class="kg-sr">载客量对比</caption>
+          <thead><tr>
+            <th scope="col">座位</th>
+            <th scope="col"><bdi>金龙 15</bdi></th>
+            <th scope="col"><bdi>Kingo 16</bdi></th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">含司机</th>
+              <td>15</td><td>16</td>
+            </tr>
+            <tr>
+              <th scope="row">仅乘客</th>
+              <td>14</td><td>15</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <section class="kg-social" id="calendar">
         <div class="kg-brief">
           <div>
-            <span class="kg-kicker">03  /  社交媒体</span>
-            <h2>拍下最后一个座位。</h2>
+            <span class="kg-kicker">03  /  推广提案</span>
+            <h2>空座</h2>
           </div>
-          <p>从乘客视角出发，一周三条内容提案。</p>
+          <p>29 人同时下班，15 人去舒卜拉，14 人去吉萨。两条独立线路，每辆车只跑一趟。所有人都能坐上车吗？</p>
         </div>
         <div class="kg-week"><details name="kg-week" open>
-        <summary><span class="kg-day">周日</span><span class="kg-format">短视频</span>
-        <strong>15 座能坐 15 名乘客吗？</strong><i aria-hidden="true"></i></summary>
-        <p>最后一人落座。司机点火。镜头拉远，车外还站着一名员工。</p></details><details name="kg-week">
-        <summary><span class="kg-day">周二</span><span class="kg-format">轮播图</span>
-        <strong>第 15 位员工坐哪儿？</strong><i aria-hidden="true"></i></summary>
-        <p>同一班组。金龙 15 少一个座，Kingo 16 还空一个座。</p></details><details name="kg-week">
-        <summary><span class="kg-day">周四</span><span class="kg-format">限时动态</span>
-        <strong>一班有多少人？</strong><i aria-hidden="true"></i></summary>
-        <p>输入人数，算出车辆数并带入询价单。</p></details></div>
+        <summary><span class="kg-day">周日</span><span class="kg-format">短片</span>
+        <strong>那个空座去哪儿？</strong><i aria-hidden="true"></i></summary>
+        <p>厂门口停着两辆车。舒卜拉线少一个座位。镜头穿过车窗，吉萨线刚好空了一座。</p></details><details name="kg-week">
+        <summary><span class="kg-day">周二</span><span class="kg-format">互动体验</span>
+        <strong>互换线路牌。</strong><i aria-hidden="true"></i></summary>
+        <p>上车前，把舒卜拉的牌子放到 Kingo 16 上，吉萨的放到金龙 15 上。大家在各自的线路上都有座。</p></details><details name="kg-week">
+        <summary><span class="kg-day">周四</span><span class="kg-format">线路规划</span>
+        <strong>如果有 16 人去舒卜拉呢？</strong><i aria-hidden="true"></i></summary>
+        <p>还是 29 人，16 人去舒卜拉，13 人去吉萨。两款车都无法单独坐下 16 位乘客。每条线路得分开算。</p></details></div>
+        <a class="kg-play" href="last-seat.html">体验《空座》 <span class="icon out" aria-hidden="true"></span></a>
       </section>
 
       <figure class="kg-reel">
