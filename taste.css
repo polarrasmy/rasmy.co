@@ -66,7 +66,7 @@ body.unit-digital footer .frow .return-shot{filter:brightness(.48)}
 }
 @keyframes stub-open{from{transform:translateY(14px);opacity:0}to{opacity:1;transform:none}}
 @keyframes exposed-print{0%,20%{opacity:1}100%{opacity:0}}
-@keyframes compare-print{from{clip-path:inset(0 100% 0 0);opacity:1}to{clip-path:inset(0);opacity:1}}
+
 @media(max-width:760px){
  body .proof-strip{grid-template-columns:1fr;gap:40px}
  body .proof-strip img{aspect-ratio:1.7}
@@ -98,3 +98,35 @@ body.contact .contactgrid aside .return-shot{object-position:50% 43%}
  body .head:has(.ticket-open:not([hidden])) #language{gap:5px}
  body .head:has(.ticket-open:not([hidden])) .ticket-open{min-width:42px;gap:6px}
 }
+/* Keep the subject and the invitation in opposite parts of the frame. */
+.kg .kg-end{gap:18px 38px;align-items:center;flex-wrap:wrap}
+body.case-morshedy footer#contact .frow .return-shot{object-position:63% 23%;filter:brightness(.9)}
+body.case-haval footer#contact .frow .return-shot{object-position:48% 46%;filter:brightness(.92)}
+body.unit-digital footer#contact .frow{background:#1a1816}
+body.unit-digital footer#contact .frow .return-shot:not(.reveal-print){filter:brightness(.24) blur(5px);transform:scale(1.03)}
+body.unit-digital footer#contact .frow .return-shot.reveal-print{
+ z-index:0;inset:9% auto auto 8%;height:113%;width:clamp(268px,30%,445px);
+ border-radius:clamp(20px,2.3vw,36px) clamp(20px,2.3vw,36px) 0 0;
+ border:5px solid #302f2d;object-fit:cover;object-position:center 15%;opacity:1;
+ box-shadow:0 0 0 1px #fff4,0 16px 38px #0005;filter:brightness(.94);
+}
+body.unit-digital .frow .curtain{position:relative;z-index:1}
+@keyframes compare-print{from{transform:translateY(18%);object-position:center 0%}to{transform:none;object-position:center 15%}}
+@media(min-width:701px){
+ body.case-morshedy .curtain{grid-column:1;max-width:95%}
+ body.case-morshedy footer#contact .frow:before{background:linear-gradient(90deg,#0b0a09db,#0b0a0994 34%,#0b0a0907 71%)}
+ body.about footer#contact .frow .return-shot{width:57%;object-position:50% 55%;mask-image:linear-gradient(90deg,black 72%,transparent)}
+ body.about footer#contact .frow{background:#1c1a17}
+}
+@media(max-width:700px){
+ body.case-morshedy footer#contact .frow,body.about footer#contact .frow{align-items:end}
+ body.case-morshedy footer#contact .frow:before,body.about footer#contact .frow:before{background:linear-gradient(transparent 13%,#100c0845 46%,#100c08ee)}
+ body.case-morshedy footer#contact .frow .return-shot{object-position:80% 15%}
+ body.about footer#contact .frow .return-shot{object-position:89% 50%}
+ body.unit-digital footer#contact .frow .return-shot.reveal-print{inset:55% 9% auto;width:82%;height:100%;object-position:50% 0;animation-duration:1.4s}
+}
+@media(max-width:460px){
+ body.case-morshedy footer#contact .frow{min-height:415px}
+ body.case-morshedy footer#contact .frow .return-shot{height:83%;mask-image:linear-gradient(black 58%,transparent)}
+}
+

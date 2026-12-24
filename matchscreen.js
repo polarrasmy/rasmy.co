@@ -12,11 +12,9 @@
   const video = art.querySelector('video');
   const chips = Array.from(root.querySelectorAll('[data-mx-step]'));
   const shells = [art.querySelector('.mx-web'), art.querySelector('.mx-phone')];
-  const save = root.querySelector('.mx-save');
   const timers = new Set();
   let canPlay = null;
   let pending = false, inFrame = false, active = false;
-  let starred = false;
   // The same ticket drives the in-app favourite and project picks.
   function setView(step) {
     root.dataset.view = step;

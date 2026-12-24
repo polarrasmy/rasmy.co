@@ -72,7 +72,7 @@
  close.setAttribute('aria-label',t('Close','إغلاق','关闭'));
  close.onclick=()=>modal.close();
  top.append(h,close);
- const help=make('p','ticket-hint',t('Saved in this tab. Pick a frame to revisit it.','اختياراتك محفوظة في التبويب ده. اضغط على لقطة عشان ترجع لها.','仅保存在当前标签页。点按画面重新查看。'));
+ const help=make('p','ticket-hint',t('Saved in this tab for two hours. Choose a frame to revisit it.','اختياراتك محفوظة في التبويب ده لمدة ساعتين. اختار لقطة عشان ترجع لها.','在当前标签页保存两小时。点按画面重新查看。'));
  const list=make('div','ticket-list');
  const compose=make('a','ticket-compose',t('Create my brief','جهّز طلب المشروع','整理项目需求'));
  compose.href=page('contact','?ticket=1');
