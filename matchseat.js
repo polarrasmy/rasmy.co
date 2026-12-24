@@ -24,6 +24,7 @@
       }
       document.querySelectorAll('[data-locale]').forEach(a => { a.search = url.search; });
     }
+    document.dispatchEvent(new Event('rasmy:model'));
     document.querySelectorAll('[data-ms-case],[data-kg-return]').forEach(a => {
       a.search = '?model=' + (value || '15');
     });

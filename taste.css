@@ -85,3 +85,16 @@ body.unit-digital footer .frow .return-shot{filter:brightness(.48)}
  body .head:has(.ticket-open:not([hidden])) .brand{max-width:26vw}
  body .head:has(.ticket-open:not([hidden])) .navend{gap:3px}
 }
+/* Paper sections need ink-coloured controls, including their saved state. */
+body :is(.ru-products,.ru-studio,.g-cinema) button.save-moment{color:#534032}
+body :is(.ru-products,.ru-studio,.g-cinema) button.save-moment:is(:hover,[aria-pressed=true]){color:#151311}
+body .kg-end .save-moment{margin:0}
+body.contact .contactgrid aside .return-shot{object-position:50% 43%}
+@media(min-width:881px){
+ body.contact .contactgrid aside{align-self:start;position:sticky;top:28px;min-height:min(77vh,690px)}
+}
+@media(max-width:440px){
+ body .navend:has(.ticket-open:not([hidden])){gap:9px}
+ body .head:has(.ticket-open:not([hidden])) #language{gap:5px}
+ body .head:has(.ticket-open:not([hidden])) .ticket-open{min-width:42px;gap:6px}
+}

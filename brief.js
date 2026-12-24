@@ -240,6 +240,7 @@
         t('Storage is disabled. Download before leaving.','التخزين مقفول. حمّل الملخص قبل ما تخرج.','存储已停用，请在离开前下载。');
       fresh();
     }
+    if(draft.details && (requested||query.has('needs')))save();
     f.addEventListener('input',save);
     f.addEventListener('change',save);
     document.querySelectorAll('[data-locale]').forEach(a=>a.addEventListener('click',save,{capture:true}));

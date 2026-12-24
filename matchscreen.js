@@ -17,21 +17,7 @@
   let canPlay = null;
   let pending = false, inFrame = false, active = false;
   let starred = false;
-  const key = 'rasmy.siwanote.v1';
-  function star(yes) {
-    starred = yes;
-    save.setAttribute('aria-pressed', String(yes));
-    save.querySelector('span').textContent = yes ? save.dataset.on : save.dataset.off;
-  }
-  try { star(localStorage.getItem(key) === '1'); } catch { star(false); }
-  save.addEventListener('click', () => {
-    star(!starred);
-    try {
-      if (starred) localStorage.setItem(key, '1');
-      else localStorage.removeItem(key);
-    } catch { /* The demo still works for this viewing. */ }
-  });
-
+  // The same ticket drives the in-app favourite and project picks.
   function setView(step) {
     root.dataset.view = step;
     chips.forEach((chip, i) => chip.setAttribute('aria-pressed', String(i === step)));

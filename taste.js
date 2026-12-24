@@ -32,6 +32,11 @@
  add('siwa-1','film-867574295','siwa-walls.jpg',t('Siwa · Earthen walls','سيوة · الجدران الطينية','锡瓦 · 土墙'));
  add('siwa-2','film-869741265','siwa-palms.jpg',t('Siwa · Light through palms','سيوة · النور بين النخيل','锡瓦 · 椰枣树下的光'));
  add('king-web','case-king-long','king-compare.jpg',t('King Long · Model comparison','King Long · مقارنة الموديلات','金龙 · 车型比较'));
+ for(const code of ['15','16']){
+   const model=code==='16'?'Kingo 16':'King Long 15';
+   add('king-'+code,'case-king-long','king-compare.jpg',model+' · '+t('Seat layout','توزيع المقاعد','座椅布局'),'','?model='+code+'#seats');
+ }
+ add('screen','index','siwa-detail.jpg',t('Siwa · Film, website and app','سيوة · الفيلم والموقع والتطبيق','锡瓦 · 影片、网站与应用'),'','#ticket-digital');
  add('king-app','unit-digital','king-site.jpg',t('King Long · Service app','King Long · تطبيق الصيانة','金龙 · 服务应用'));
  add('veltra','unit-products','portal.jpg',t('VELTRA · Check-in prototype','VELTRA · تجربة تسجيل الوصول','VELTRA · 签到原型'),'','#veltra');
  add('kenisty','unit-products','guest.jpg',t('Kenisty · Product','Kenisty · المنتج','Kenisty · 产品'),'','#kenisty');
@@ -139,7 +144,24 @@
  pin(found('#pass-haval .ec-type'),'film-1075680719');
  pin(found('#pass-morshedy .ec-type'),'film-937385349');
  pin(found('#pass-king-long .ms-copy'),'king-web');
- pin(found('#pass-digital .mx-copy'),'king-web');
+ pin(found('#pass-digital .mx-copy'),'screen');
+ const heart=found('.mx-save');
+ if(heart){
+   const syncStar=()=>{
+     const saved=pins.includes('screen');
+     heart.setAttribute('aria-pressed',String(saved));
+     found('span',heart).textContent=saved?heart.dataset.on:heart.dataset.off;
+   };
+   heart.addEventListener('click',()=>toggle('screen'));
+   document.addEventListener('rasmy:ticket',syncStar);
+ }
+ function syncModel(){
+    const value=new URLSearchParams(location.search).get('model');
+    const chip=found('#pass-king-long .save-moment')||found('.kg-end .save-moment');
+    if(chip)chip.dataset.moment=['15','16'].includes(value)?'king-'+value:'king-web';
+ }
+ syncModel();
+ document.addEventListener('rasmy:model',()=>{syncModel();update()});
  pin(found('#pass-products .mv-copy'),'veltra');
  pin(found('#siwa .v4-travel'),'siwa-2');
  const shots=many('.rush-reel button[data-start]');
