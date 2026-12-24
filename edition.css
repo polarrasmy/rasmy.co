@@ -14,7 +14,7 @@ body .head .ncta:hover{background:var(--ivory);color:var(--ink);border-color:var
 body.index .g-hero .edit-links a:first-child{background:var(--ivory);color:var(--ink);font-weight:500;padding-inline:21px;transition:background .4s var(--soft)}
 .index .g-hero .edit-links a:first-child:hover{opacity:1;background:var(--rose)}
 .edit-links .ec-icon,.ec-return .ec-icon{width:23px;transform:rotate(-12deg)}
-.index .g-hero .g-shade{background:linear-gradient(180deg,#100d0a99,transparent 34%,transparent 58%,#100d0aa6),#100e0c37}
+.index .g-hero .g-shade{background:linear-gradient(180deg,#100d0a99,transparent 34%,transparent 58%,#100d0aa6),#100e0c41}
 .index .g-herotext p{font-weight:420;letter-spacing:0}
 .index .g-herotext h1 span{font-weight:430}
 html:lang(en) body :is(.ec .ec-head h2,.unit-list h2,#siwa .v4-travel h2,.portfolio-cap h1,.g-mast h1,.intro h1,.profile h2,.splice-caption h2,.contactgrid h1,footer#contact .frow h2){
@@ -49,6 +49,26 @@ body .portfolio-cap .ec-return,body .ec .ec-head a{font-weight:450}
 .ec .ec-action:hover{background:var(--rose)}
 #tickets .mv-visit,.ru-products .mv-visit{--mv-rose:var(--rose)}
 #tickets .mv-visit{background:#1c2724}
+#tickets .mx-scene{--mx-pink:var(--rose)}
+#tickets .ms-result strong,#tickets .ms-links .ms-case:hover{color:var(--rose)}
+#tickets .ec-next button{color:var(--ivory);font-weight:460}
+#tickets .ec-next button:focus-visible{outline-color:var(--ivory)}
+#tickets .ec-stage.classic [data-piece=the-ticket]{--shade:#231d18}
+#tickets .ec-stage [data-piece=the-ticket] h3:lang(en){font-family:var(--display);font-weight:400;letter-spacing:-.04em}
+#tickets .ec-stage .ec-type h3:lang(ar),#tickets .ms-copy h3:lang(ar),#tickets .mx-copy h3:lang(ar){font-weight:505}
+@media(min-width:1001px) and (min-height:640px){
+  #tickets .ec-stage.classic article{min-height:clamp(350px,min(35vw,55svh),766px)}
+  #tickets .ec-head{margin-bottom:clamp(20px,2vw,46px)}
+}
+body.projects .g-work{background:var(--paper)}
+body.projects .splice{background:var(--ink);color:var(--ivory)}
+body.projects .playcut{background:var(--ivory);color:var(--ink)}
+body .g-plan label:has(input:checked){background:#29251f}
+body .g-plan input{border-radius:6px}
+body .g-plan input:checked{background:var(--ivory)}
+.head #languages,.head.open #nav{background:#1e1c19f5}
+body footer#contact .bottom>span{direction:ltr;unicode-bidi:isolate}
+html:lang(ar) body footer#contact .bottom>span{text-align:left}
 .qb .qb-picks button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:var(--ink)}
 .g-plan .qb .qb-works a:hover span{text-decoration-color:var(--rose)}
 @media(max-width:480px){
@@ -128,15 +148,20 @@ body.contact .contactgrid aside p{color:var(--ivory);max-width:32ch;font-weight:
 body.contact .contactgrid aside .line{display:none}
 body.contact #brief{background:none;padding:clamp(10px,1vw,24px) 0;border:0;align-self:center}
 body.contact #brief .brief-needs{margin:0 0 24px}
-body.contact #brief .brief-needs legend{display:block;font-size:clamp(18px,1.46vw,26px);font-weight:480}
+body.contact #brief .brief-needs legend{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 body.contact #brief .brief-needs-list{gap:8px 16px}
 body.contact #brief .brief-needs-list label{border-radius:0;border:0;padding:6px 0;gap:10px;font-weight:445;color:var(--dim);min-height:43px}
 body.contact #brief .brief-needs-list label:has(:checked),body.contact #brief .brief-needs-list label:hover{background:transparent;color:var(--ivory)}
-body.contact #brief .brief-needs-list input{appearance:none;display:grid;place-items:center;border-radius:50%;border:1px solid #d9cfbca6;height:18px;width:18px;padding:0}
-body.contact #brief .brief-needs-list input:checked{border-color:var(--rose)}
-body.contact #brief .brief-needs-list input:checked:after{content:'';width:10px;height:10px;border-radius:50%;background:var(--rose)}
+body.contact #brief .brief-needs-list input{appearance:none;display:grid;place-items:center;border-radius:4px;border:1px solid #d9cfbca6;height:18px;width:18px;padding:0}
+body.contact #brief .brief-needs-list input:checked{border-color:var(--rose);background:var(--rose)}
+body.contact #brief .brief-needs-list input:checked:after{content:'';width:5px;height:9px;border:solid var(--ink);border-width:0 1.8px 1.8px 0;transform:translateY(-1px) rotate(45deg)}
 body.contact #brief :is(input:not([type=checkbox]),textarea){border-radius:0;border-width:0 0 1px;padding:10px 1px;background:transparent;border-color:#f2e7d469;line-height:1.55}
 body.contact #brief textarea{min-height:99px}
+body.contact:lang(ar) #brief :is(textarea,input:not([type=email])):placeholder-shown{direction:rtl;text-align:right}
+body.contact #brief .chosen-services{margin-bottom:18px}
+body.contact #brief .chosen-services[open] summary{color:var(--ivory)}
+body.contact #brief .chosen-services #needs-hint{margin-bottom:8px}
+body.contact #brief .chosen-services .brief-needs{margin-bottom:12px}
 body.contact #brief :is(textarea,input:not([type=checkbox])):focus-visible{outline:0;border-color:var(--rose);box-shadow:0 1px 0 var(--rose)}
 body.contact #brief summary::marker{color:var(--rose)}
 body.contact #brief .alternatives [data-send=email]{background:var(--ivory);font-weight:500;color:var(--ink)}
