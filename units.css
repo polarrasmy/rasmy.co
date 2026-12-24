@@ -80,9 +80,9 @@
 .ru-sheet [data-panel]>span {font-size:14px}
 .ru-calendar[data-active] [data-panel]>span {display:none}
 .ru-plans figcaption {margin-top:13px}
-.ru-comparison,.ru-site {aspect-ratio:16/9;border-radius:var(--ru-frame);overflow:hidden;position:relative;background:#e0dbd1}
-.ru-comparison img,.ru-site img {width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
-.ru-comparison img {object-position:center 72%}
+.ru-still {aspect-ratio:16/9;border-radius:var(--ru-frame);overflow:hidden;position:relative;background:#e0dbd1}
+.ru-still img {width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.ru-still.ru-portrait img {object-fit:contain}
 
 /* Digital: keep the view switch in place as the shot changes size. */
 .ru-digital-work {
@@ -108,7 +108,7 @@
 .ru-concept img {width:clamp(94px,16vw,240px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--ru-frame)}
 .ru-concept .ru-link {display:flex;font-size:clamp(17px,1.62vw,32px);line-height:1.4}
 
-/* Products: let the simulated appointment slip be the only card. */
+/* Products share the same paper and type, with a distinct desk on each side. */
 .ru-products .mv-visit[data-mv-mode=page] {
   --mv-pine:#25372e;--mv-white:var(--ivory);--mv-rose:#c5b4a8;
   margin-top:0;padding-block:clamp(25px,3.3vw,72px);min-height:0;
@@ -116,8 +116,6 @@
 }
 .ru-products .mv-visit .mv-art {background:#d8d4c9;padding-block:clamp(42px,5.5vw,96px);border-radius:var(--ru-frame)}
 .ru-products .mv-art:before {content:none}
-.ru-products .mv-wrap {filter:drop-shadow(0 12px 15px #34271b19)}
-.ru-products .mv-pass {border-radius:clamp(10px,3.4cqi,16px)}
 .ru-products .mv-visit .mv-copy,.ru-products .mv-visit .mv-copy:lang(ar) {padding-block:0;padding-right:0;padding-left:clamp(28px,4vw,72px)}
 .ru-products .mv-visit .mv-copy h2 {color:var(--ru-type)}
 .ru-products .mv-visit .mv-copy :is(small,p) {color:var(--ru-sub)}
@@ -128,12 +126,68 @@
 .ru-products:lang(ar) .mv-art {grid-row:1;grid-column:2}
 .ru-products:lang(ar) .mv-visit[data-mv-mode=page] {grid-template-columns:minmax(0,1fr) 58%}
 .ru-products:lang(ar) .mv-visit .mv-copy:lang(ar) {padding-left:0;padding-right:clamp(28px,4vw,72px)}
-.ru-product {display:grid;grid-template-columns:1fr 1.65fr auto;gap:var(--ru-gap);border-top:1px solid var(--ru-rule);padding-top:clamp(24px,3.5vw,70px);align-items:center}
+.ru-product {display:grid;grid-template-columns:minmax(0,1fr) 56%;gap:var(--ru-gap);border-top:1px solid var(--ru-rule);padding-top:clamp(24px,3.5vw,70px);align-items:center}
 .ru-product h2 {margin-top:10px}
 .ru-product p {max-width:40ch}
 .ru-product h2:lang(ar) {text-align:right}
 .ru-product .ru-external {font-weight:520}
 
+.ru-actions,.ru-care {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.ru-care,.uf-caption {justify-content:space-between}
+.ru-actions .save-moment {max-width:100%}
+.ru-care {padding-block:clamp(26px,3vw,60px);border-bottom:1px solid var(--ru-rule)}
+.ru-care h3 {margin-top:6px}
+.ru-project-choices {justify-content:flex-start;gap:14px}
+.ru-project-choices .ru-cta {border:1px solid var(--ru-rule)}
+.ru-project-choices .ru-cta:nth-child(2) {background:none;color:var(--ru-type)}
+.ru-cut {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:var(--ru-gap);margin-block:clamp(28px,4vw,75px) 10px}
+.ru-cut-stills {display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.85vw,18px);border-radius:var(--ru-frame);overflow:hidden}
+.ru-cut-stills img {display:block;width:100%;height:auto;aspect-ratio:1/1.15;object-fit:cover;object-position:50% 43%;border-radius:4px}
+.ru-cut h2 {margin:8px 0;font:italic 400 clamp(48px,6vw,105px)/1.1 var(--display,Georgia,serif)}
+.ru-cut h2:not(:lang(en)) {font-family:inherit;font-style:normal;font-weight:500}
+.ru-archive {display:flex;justify-content:flex-end}
+.ru-sheet li .ru-link {margin-top:8px}
+.ru-screen-links .save-moment {margin-top:9px}
+.ru-enlarge {position:relative;isolation:isolate}
+.ru-enlarge:after {content:'+';position:absolute;bottom:8px;inset-inline-end:8px;width:36px;height:36px;display:grid;place-items:center;background:#241e17cf;color:#fff;border-radius:50%;font:400 24px/1 Inter,Arial,sans-serif}
+.ru-view {width:100%;height:100%;max-width:none;max-height:none;position:fixed;inset:0;margin:0;padding:clamp(10px,2vw,35px);background:#100f0ef5;color:var(--ivory);border:0}
+.ru-view[open] {display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.ru-view::backdrop {background:#100f0ebb}
+html:has(.ru-view[open]) {overflow:hidden}
+.ru-view form {display:flex;justify-content:flex-end}
+.ru-dismiss {display:flex;gap:12px;align-items:center;padding:8px 18px;min-height:44px;border-radius:30px;border:1px solid var(--ru-rule)}
+.ru-dismiss span {font-size:24px;line-height:1}
+.ru-view-inner {display:grid;grid-template-columns:minmax(0,1fr);place-items:center;overflow:auto;overscroll-behavior:contain}
+.ru-view-inner img {display:block;height:auto;width:auto;max-width:100%;max-height:100%;border-radius:8px}
+.ru-products .mv-copy .ru-actions {margin-top:clamp(18px,2vw,32px)}
+.ru-products .mv-copy .ru-actions a {margin:0}
+.ru-product .ru-kenisty-intro p {margin:16px 0 5px}
+.ru-product .ru-actions {margin-top:18px}
+.ru-check {padding-block:clamp(36px,5vw,90px);background:#d9cfc3;border-radius:var(--ru-frame);display:grid;place-items:center}
+.ru-register {width:min(86%,510px);background:var(--ivory);padding:clamp(16px,2vw,35px);border-radius:14px;box-shadow:0 12px 42px #34271b14}
+.ru-register h3 {margin:8px 0 20px;font-size:clamp(17px,1.5vw,26px)}
+.ru-learners {display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ru-learners button {padding:12px 2px;min-height:62px;border:1px solid #856d5980;color:#72422c;border-radius:10px;transition:background .28s,color .28s;font-size:clamp(12px,.96vw,17px)}
+.ru-learners button[aria-pressed=true] {background:#3d3934;color:var(--ivory);border-color:transparent}
+.ru-learners bdi {display:block;font:500 clamp(24px,2.8vw,42px)/1.24 Inter,Arial,sans-serif;margin-bottom:4px;letter-spacing:-.04em}
+.ru-learners [aria-pressed=true] span:last-child,.ru-learners [aria-pressed=false] span:first-of-type {display:none}
+.ru-summary {margin-top:20px;padding-top:16px;border-top:1px solid var(--ru-rule);display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:clamp(14px,1vw,18px)}
+.ru-products .ru-check :focus-visible {outline-color:var(--ru-type)}
+@media(max-width:760px) {
+ .ru-product {grid-template-columns:minmax(0,1fr);gap:24px}
+ .ru-register {width:min(90%,430px)}
+ .ru-learners {gap:6px}
+ .ru-cut {grid-template-columns:1fr;gap:18px}
+ .ru-cut-stills {grid-row:1}
+ .ru-cut-stills img {aspect-ratio:1/1.05}
+ .ru-cut h2 {font-size:clamp(40px,9vw,60px);margin-bottom:0}
+ .ru-archive {justify-content:flex-start}
+ .ru-check {padding-block:24px}
+ .ru-project-choices .ru-cta {font-size:14px;padding:10px 15px;gap:.8em}
+ .ru-project-choices {gap:10px}
+ .ru-project-choices:lang(ar) .ru-cta {width:100%}
+ .ru-view-inner img[width="1366"] {width:max(740px,100%);max-width:none;justify-self:start;max-height:none}
+}
 @keyframes ru-picture-in {from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference) {
   html:not(.no-motion) .ru [data-active] li[data-panel]:not([hidden]) {animation:ru-picture-in .44s var(--ru-ease) both}
@@ -164,7 +218,7 @@ html.no-motion .ru *,html.no-motion .ru *:before,html.no-motion .ru *:after {tra
  .ru-calendar[data-active] .ru-choose {grid-row:3}
  .ru-calendar[data-active] .ru-plans {grid-row:4}
  .ru-calendar[data-active] ol {grid-row:5}
- .ru-calendar[data-active] .ru-link {grid-row:6}
+ .ru-calendar[data-active] .save-moment {grid-row:6;justify-self:start}
  .ru-calendar[data-active] {row-gap:12px}
  .ru-digital-work {grid-template-rows:auto;row-gap:15px;padding-block:25px}
  .ru-screen-intro p {margin:10px 0 12px;max-width:52ch}

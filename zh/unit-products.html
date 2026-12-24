@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://rasmy.co/zh/unit-products.html">
 <meta name="theme-color" content="#12110f"><meta property="og:type" content="website"><meta property="og:site_name" content="RASMY"><meta property="og:title" content="RASMY 软件产品 — RASMY"><meta property="og:description" content="为教学和诊所团队开发日常工作软件。"><meta property="og:url" content="https://rasmy.co/zh/unit-products.html"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../signature.svg" type="image/svg+xml"><link rel="preload" as="font" href="../fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../units.css"><link rel="stylesheet" href="../matchvisit.css"><script defer src="../matchvisit.js"></script>
+<link rel="stylesheet" href="../studio.css"><script defer src="../studio.js"></script><link rel="stylesheet" href="../units.css"><script defer src="../units.js"></script><link rel="stylesheet" href="../matchvisit.css"><script defer src="../matchvisit.js"></script>
 <meta name="robots" content="noindex,nofollow,noarchive"><link rel="preconnect" href="https://player.vimeo.com"><link rel="stylesheet" href="../motion.css"><script defer src="../motion.js"></script>
 <link rel="stylesheet" href="../group.css"><script defer src="../group.js"></script>
 <link rel="stylesheet" href="../story.css"><script>(()=>{
@@ -59,6 +59,7 @@
   addEventListener('pagereveal',e=>prepare(e,window.navigation?.activation?.from?.url||document.referrer||location.href,location.href));
 })();</script><script defer src="../story.js"></script>
 <link rel="stylesheet" href="../edition.css">
+<link rel="stylesheet" href="../taste.css"><script defer src="../moment-data.js"></script><script defer src="../taste.js"></script>
 
 </head><body class="inside unit-products"><a class="skip" href="#main">跳至正文</a>
  <header class="head"><a class="brand" href="index.html" aria-label="RASMY 首页"><img class="logo" src="../RASMY.svg" alt="RASMY"><span class="gr-micro" dir="ltr">GROUP</span></a>
@@ -68,37 +69,69 @@
           <div class="ru-wrap">
             <div class="ru-path"><a href="group.html#teams">所有团队</a></div>
             <div class="ru-title"><h1 style="view-transition-name:unit-products">RASMY 软件产品</h1><p>为教学和诊所团队开发日常工作软件。</p></div>
-            <div class="mv-visit" data-mv-mode="page" data-mv-step="0">
-      <div class="mv-art" dir="ltr">
-        <div class="mv-wrap">
-          <div class="mv-pass" role="group" aria-label="模拟就诊" dir="ltr">
-            <div class="mv-top"><span>模拟就诊</span><span class="mv-track" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <div class="mv-body">
-              <div class="mv-number"><small>排队号</small><bdi dir="ltr">05</bdi></div>
-              <div class="mv-status" role="status" aria-atomic="true"><div class="mv-info"><span>预约时间</span><strong>今天 <bdi dir="ltr">11:30</bdi></strong></div><div class="mv-info" hidden><span>已签到</span><strong>已通知接待人员 </strong></div><div class="mv-info" hidden><span>选择时间</span><strong>下周二 </strong></div><div class="mv-info" hidden><span>已安排复诊</span><strong>下周二 <bdi dir="ltr" data-mv-time></bdi></strong></div></div>
+            <section id="veltra" class="mv-visit" data-mv-mode="page" data-mv-step="0">
+      <div class="mv-art">
+        <div class="mv-board" dir="ltr">
+          <div class="mv-desk" role="group" aria-label="诊所前台">
+            <div class="mv-top"><strong>诊所前台</strong><span>模拟</span></div>
+            <div role="status" aria-atomic="true">
+              <div class="mv-appt">
+                <bdi dir="ltr">05</bdi>
+                <div><small>今天 · <bdi dir="ltr">11:30</bdi></small>
+                  <strong data-pending>待签到</strong><strong data-arrived hidden>已签到</strong>
+                </div>
+              </div>
+              <div class="mv-next">
+                <span data-next>尚未安排复诊</span>
+                <span data-next hidden>选择复诊时间</span>
+                <span data-next hidden>复诊已确认</span>
+                <strong data-date hidden>下周二 <bdi dir="ltr" data-mv-time></bdi></strong>
+              </div>
             </div>
-            <div class="mv-bottom">
-              <button type="button" class="mv-action" data-arrive="模拟签到" data-follow="选择复诊时间" data-restart="重新体验">模拟签到</button>
+            <div class="mv-desk-controls" hidden>
+              <button class="mv-action" type="button"
+                  data-arrive="模拟 05 号签到"
+                  data-follow="安排复诊"
+                  data-restart="重置演示"></button>
               <div class="mv-options" role="group" aria-label="下周二" dir="ltr" hidden><button type="button" dir="ltr" data-mv-slot="09:30">09:30</button><button type="button" dir="ltr" data-mv-slot="13:00">13:00</button><button type="button" dir="ltr" data-mv-slot="16:15">16:15</button></div>
             </div>
-            <div class="mv-paper" aria-hidden="true"></div>
           </div>
         </div>
       </div>
       <div class="mv-copy" dir="ltr">
-        <small>交互演示 · 开发中</small><h2 dir="ltr">VELTRA</h2>
-        <p>取号后会发生什么？模拟在诊所签到，选择下次复诊时间。</p>
-        <a href="contact.html?type=product&amp;ref=unit-products">咨询 VELTRA</a>
+        <small>演示原型 · 开发中</small><h2 dir="ltr">VELTRA</h2>
+        <p>从签到到前台，跟随 05 号就诊单，查看到诊状态和复诊时间。</p>
+        <div class="ru-actions">
+          <a href="contact.html?type=product&amp;ref=veltra">咨询 VELTRA</a>
+          <button type="button" class="save-moment" data-moment="veltra"></button>
+        </div>
       </div>
-    </div>
-        <section class="ru-product">
-          <div>
+    </section>
+        <section class="ru-product" id="kenisty">
+          <div class="ru-kenisty-intro">
             <div class="ru-kicker">教会教育 · SaaS</div>
-            <h2 dir="auto">Kenisty</h2>
+            <h2 dir="ltr">Kenisty</h2>
+            <p>帮助老师备课、记录考勤和跟进缺席学生。</p>
+            <a class="ru-external" href="https://churchos-seven.vercel.app/" target="_blank" rel="noopener noreferrer">访问 Kenisty <span aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a>
+            <div class="ru-actions"><a class="ru-cta" href="contact.html?type=product&amp;ref=kenisty">咨询 Kenisty<span aria-hidden="true"><span class="icon right" aria-hidden="true"></span></span></a>
+            <button type="button" class="save-moment" data-moment="kenisty"></button></div>
           </div>
-          <p>帮助老师备课、考勤和跟进缺席学生。</p>
-          <a class="ru-external" href="https://churchos-seven.vercel.app/" target="_blank" rel="noopener noreferrer">访问 Kenisty <span aria-hidden="true"><span class="icon out" aria-hidden="true"></span></span></a>
+          <div class="ru-check" hidden>
+            <div class="ru-register">
+              <div class="ru-kicker">考勤 · 示意演示</div>
+              <h3>点按切换出勤状态</h3>
+              <div class="ru-learners"><button type="button" aria-pressed="true">
+       <bdi dir="ltr">01</bdi><span>出席</span><span>缺席</span></button><button type="button" aria-pressed="true">
+       <bdi dir="ltr">02</bdi><span>出席</span><span>缺席</span></button><button type="button" aria-pressed="false">
+       <bdi dir="ltr">03</bdi><span>出席</span><span>缺席</span></button></div>
+              <div class="ru-summary" role="status" aria-atomic="true">
+                <span>待跟进</span>
+                <bdi dir="ltr">03</bdi>
+                <span hidden>全员出席</span>
+              </div>
+            </div>
+          </div>
         </section>
-          </div></article></main><footer id="contact"><div class="frow"><img class="return-shot" style="view-transition-name:outro" src="../opening.jpg" width="1440" height="810" loading="lazy" alt=""><div class="curtain"><h2><a href="contact.html">聊聊您的项目<svg width="36" height="36" class="endmark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 31 31 5H9M31 5v22"/></svg></a></h2>
+          </div></article></main><footer id="contact"><div class="frow"><img class="return-shot" style="view-transition-name:outro" src="../portal.jpg" width="1440" height="810" loading="lazy" alt="" referrerpolicy="no-referrer"><div class="curtain"><h2><a href="contact.html">聊聊您的项目<svg width="36" height="36" class="endmark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 31 31 5H9M31 5v22"/></svg></a></h2>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div></div>
  <div class="fnav"><a href="projects.html">案例</a><a href="group.html">团队</a><a href="works.html">影片</a><a href="about.html">关于我们</a><a href="collections.html">影单</a><a href="services.html">制片</a><a href="privacy.html">隐私政策</a></div><div class="bottom"><a href="index.html"><img class="logo" src="../RASMY.svg" alt="RASMY"></a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo <span class="icon out" aria-hidden="true"></span></a><a href="https://www.instagram.com/polarasmy/">Instagram <span class="icon out" aria-hidden="true"></span></a><a href="https://www.behance.net/PolaRasmy">Behance <span class="icon out" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn <span class="icon out" aria-hidden="true"></span></a></div></footer></body></html>

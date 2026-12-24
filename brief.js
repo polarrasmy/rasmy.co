@@ -71,9 +71,11 @@
     const boxes = [...f.querySelectorAll('input[name="needs"]')];
     const aliases = { auto: 'film', place: 'film', services: 'film', ailab: 'labs' };
     const projects = {
-      king: ['web', t('King Long website', 'موقع كينج لونج', '金龙客车网站')],
+      king: ['web', t('King Long website', 'موقع King Long', '金龙客车网站')],
       haval: ['auto', t('HAVAL Jolion Pro', 'HAVAL Jolion Pro', '哈弗 Jolion Pro')],
-      morshedy: ['place', t(...films.morshedy)],
+      morshedy: ['film', t('Morshedy Live','حفلة المرشدي','Morshedy 现场')],
+      veltra: ['product', 'VELTRA'],
+      kenisty: ['product', 'Kenisty'],
       'unit-films': ['film', t('RASMY Films', 'رسمي فيلمز', 'RASMY 影业')],
       'unit-studio': ['social', t('RASMY Studio', 'استوديو رسمي', 'RASMY 创意工作室')],
       'unit-digital': ['web', t('RASMY Digital', 'رسمي ديجيتال', 'RASMY 数字体验')],
@@ -91,6 +93,17 @@
     const ref = single('ref');
     const project = known(projects, ref) ? projects[ref] :
       known(films, ref) ? ['film', t(...films[ref])] : null;
+    const ticket=window.RasmyTicket;
+    const store=ticket.storage;
+    const draft=store('brief')||{};
+    const inputs=['details','name','company','email','location','timeline'];
+    function fill(saved){
+      for(const key of inputs)field(key).value=typeof saved[key]==='string'?saved[key].slice(0,field(key).maxLength):'';
+      if(inputs.slice(1).some(value))f.querySelector('.brief-more').open=true;
+    }
+    fill(draft);
+    const moment=single('moment');
+    const frame=(ref==='haval'||ref==='morshedy') && moment.startsWith(ref+'-') && ticket.get(moment);
     const referenceLines = [];
     if (project) {
       const label = ref.startsWith('unit-') ? t('Team', 'الفريق', '团队') :
@@ -98,7 +111,7 @@
       const row = document.createElement('p');
       row.className = 'brief-note brief-reference';
       const name = document.createElement('bdi');
-      name.textContent = project[1];
+      name.textContent = frame?frame.line:project[1];
       row.append(label + ' · ', name);
       group.insertBefore(row, group.querySelector('.brief-needs'));
       referenceLines.push(row.textContent);
@@ -113,12 +126,15 @@
       const params = new URLSearchParams();
       if (selectedKeys.length || project) params.set('type', categories.value);
       if (project) params.set('ref', ref);
+      if(frame) params.set('moment',moment);
+      if(single('ticket')==='1')params.set('ticket','1');
       if (selectedKeys.length) params.set('needs', selectedKeys.join(','));
       document.querySelectorAll('[data-locale]').forEach(a => { a.search = params.toString(); });
     }
     const requested = single('type');
     categories.value = validType(requested) ? requested : project?.[0] || 'other';
     const initial = new Set(query.getAll('needs').flatMap(v=>v.split(',')).map(key => key.trim()));
+    if(!requested&&!query.has('needs')&&!project&&Array.isArray(draft.needs))draft.needs.forEach(key=>initial.add(key));
     // Explicit choices override a default suggested by a film or team page.
     if (!boxes.some(box => initial.has(box.value))) initial.add(service(categories.value));
     boxes.forEach(box => {
@@ -133,7 +149,7 @@
       const labels = selected().map(box=>box.nextElementSibling.textContent);
       summary.textContent = labels.length ? labels.join(zh ? '、' : ar ? '، ' : ', ') : t('Services (optional)','الخدمات (اختياري)','选择服务（可选）');
     };
-    holder.open = !selected().length && matchMedia('(min-width: 881px)').matches;
+    holder.open = ref==='unit-digital' || (!selected().length && matchMedia('(min-width: 881px)').matches);
     edit.before(holder);
     holder.append(summary,edit);
     describe();
@@ -156,60 +172,220 @@
       state.textContent = message;
       if (focus) state.focus();
     }
-    window.addEventListener('pageshow', () => {describe();syncLocales();});
-    const subject = t('Project brief', 'طلب مشروع', '项目需求');
-    function manualText() {
-      const services = selected().map(box => box.nextElementSibling.textContent);
-      const summary = services.length ? t('Services', 'الخدمات', '服务') + ' · ' +
-        services.join(zh ? '、' : ar ? '، ' : ', ') : '';
-      const subtype = known(aliases, categories.value) ? categories.selectedOptions[0].textContent : '';
-      return [subject, ...referenceLines, summary, subtype, value('name'), value('company'),
-        value('email'), value('location'), value('timeline'),
-        value('details') && '\n' + value('details')].filter(Boolean).join('\n');
+    const subject=t('Creative brief','ملخّص المشروع','项目需求');
+    const add=(tag,cl,text)=>{
+      const el=document.createElement(tag);el.className=cl;
+      el.textContent=text||'';
+      if(tag==='button')el.type='button';
+      return el;
+    };
+    const extras=f.querySelector('.brief-more');
+    const buttons=f.querySelector('.alternatives');
+    const mail=buttons.querySelector('[data-send=email]');
+    const saved=add('details','enquiry-refs');
+    const count=add('summary','');
+    const references=add('div','ticket-list');
+    saved.append(count,references);
+    holder.before(saved);
+    const sheet=add('details','enquiry-summary');
+    const preview=add('pre','brief-output');preview.dir='auto';
+    const download=add('button','text-action',t('Save as text','حمّل ملف نصّي','下载文本'));
+    const clear=add('button','text-action',t('Clear draft','امسح المسودة','清除草稿'));
+    sheet.append(add('summary','',t('Review creative brief','راجع ملخّص المشروع','查看项目需求')),preview,download,clear);
+    buttons.before(sheet);
+    const status=add('p','draft-notice');
+    buttons.after(status);
+    function snapshot(){
+      const data=Object.fromEntries(inputs.map(key=>[key,field(key).value]));
+      data.needs=selected().map(item=>item.value);
+      return data;
     }
-    f.querySelectorAll('[data-send]').forEach(button => button.addEventListener('click', async () => {
-      if (!value('details') && !selected().length && !project) {
-        show(t('Describe the project or select a service.', 'اكتب سطر عن مشروعك أو اختار خدمة.', '请简单描述需求或选择服务。'));
-        field('details').focus();
-        return;
+    const services=()=>selected().map(box=>box.nextElementSibling.textContent);
+    function projectText(){
+      const labels=services();
+      const serviceLine=labels.length?t('Services','الخدمات','服务')+' · '+labels.join(zh?'、':ar?'، ':', '):'';
+      const refs=ticket.picks().filter(item=>item!==frame).map(({line})=>'• '+line);
+      const order=[serviceLine,...referenceLines];
+      if(refs.length)order.push(t('My ticket','تذكرتي','我的票根')+'\n'+refs.join('\n'));
+      return [value('details'),...order].filter(Boolean).join('\n\n');
+    }
+    function manualText(){
+      return [subject,projectText(),[value('name'),value('company'),value('email')].filter(Boolean).join(' · '),
+        value('location')&&t('Market','السوق','市场')+' · '+value('location'),
+        value('timeline')&&t('Timeline','التوقيت','时间')+' · '+value('timeline')].filter(Boolean).join('\n\n');
+    }
+    const fresh=()=>{preview.textContent=manualText()};
+    function reflect(){
+      const picks=ticket.picks();
+      saved.hidden=!picks.length;
+      count.textContent=t('My ticket','تذكرتي','我的票根')+' · '+picks.length;
+      ticket.renderList(references);
+      const picture=document.querySelector('.contactgrid .return-shot');
+      if(picture){
+        if(!picture.dataset.default)picture.dataset.default=picture.src;
+        const focus=frame||picks.at(-1);
+        picture.src=focus?.src||picture.dataset.default;
+        picture.onerror=()=>{picture.onerror=null;picture.src=picture.dataset.default};
       }
-      if (value('email') && !field('email').validity.valid) {
-        field('email').closest('details').open = true;
-        field('email').reportValidity();
-        return;
+      fresh();
+    }
+    saved.open=single('ticket')==='1'||ticket.picks().length<=2;
+    document.addEventListener('rasmy:ticket',reflect);
+    reflect();
+    let accepted=false;
+    function save(){
+      if(accepted)return;
+      const ok=store('brief',snapshot());
+      status.textContent=ok?t('Draft saved in this tab.','المسودة محفوظة في التبويب ده.','草稿已保存在当前标签页。'):
+        t('Storage is disabled. Download before leaving.','التخزين مقفول. حمّل الملخص قبل ما تخرج.','存储已停用，请在离开前下载。');
+      fresh();
+    }
+    f.addEventListener('input',save);
+    f.addEventListener('change',save);
+    document.querySelectorAll('[data-locale]').forEach(a=>a.addEventListener('click',save,{capture:true}));
+    window.addEventListener('pageshow',e=>{
+      if(e.persisted&&!accepted){
+        const recent=store('brief');
+        if(recent!==false)fill(recent||{});
       }
-      const note = manualText();
-      if (button.dataset.send === 'copy') {
-        try {
-          await navigator.clipboard.writeText(note);
-          show(t('Brief copied. Send it to pola@rasmy.co.', 'نسخنا تفاصيل الطلب. ابعتها على pola@rasmy.co.', '已复制需求，请发送至 pola@rasmy.co。'));
-        } catch {
-          let draft = f.querySelector('#brief-copy');
-          if(!draft){draft = document.createElement('textarea');draft.id='brief-copy';draft.dir='auto';draft.readOnly=true;draft.rows=8;draft.setAttribute('aria-label',subject);state.before(draft)}
-          draft.value=note; draft.focus(); draft.select();
-          show(t('Select your text and copy it manually.', 'حدّد تفاصيل طلبك وانسخها يدويًا.', '请选中项目需求并手动复制。'));
-        }
-        return;
-      }
-      const line = [subject, ...selected().map(box=>box.nextElementSibling.textContent)].join(' · ');
-      const prefix = 'mailto:pola@rasmy.co?subject=' + encodeURIComponent(line) + '&body=';
-      const url = prefix + encodeURIComponent(note);
-      if (url.length > 1900) return show(t(
-        'This brief is long. Copy the text, then paste it in your email.',
-        'الطلب طويل. استخدم زر نسخ التفاصيل والصقها في البريد الإلكتروني.', '项目需求较长，请复制后粘贴到电子邮件 中。'), true);
-      show(t('Review your message in the app and press send there.', 'راجع الرسالة في التطبيق واضغط إرسال من هناك.', '请在相应应用中核对消息并点击发送。'));
-      window.location.href = url;
-    }));
-
-    // In this preview there is no intake endpoint or storage consent.
-    f.addEventListener('submit', event => {
-      event.preventDefault();
-      show(t('Review your draft in email. Nothing has been sent.',
-        'راجع مسودة الرسالة في البريد. مفيش بيانات اتبعتت.', '请在邮件 中核对草稿。尚未发送任何数据。'), true);
+      describe();syncLocales();reflect();
     });
-    group.disabled = false;
+    const started=performance.now();
+    const production=['https://rasmy.co','https://www.rasmy.co'].includes(location.origin);
+    const trial=location.origin==='https://preview.rasmy.co';
+    let consent,submit;
+    function reset(){
+      store('brief',null);store('attempt',null);fill({});
+      if(consent)consent.checked=false;
+      boxes.forEach(box=>box.checked=false);
+      describe();syncLocales();fresh();show('');status.textContent='';
+      f.querySelector('#brief-copy')?.remove();
+    }
+    clear.onclick=()=>{
+      if(confirm(t('Clear your draft? Your ticket will stay.','تمسح المسودة وتحتفظ بالتذكرة؟','清除草稿并保留票根？')))reset();
+    };
+    function file(data,type,name){
+      const url=URL.createObjectURL(new Blob([data],{type}));
+      const a=add('a','');a.href=url;a.download=name;document.body.append(a);
+      a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),45000);
+    }
+    download.onclick=()=>file('\uFEFF'+manualText(),'text/plain;charset=utf-8','RASMY-Brief.txt');
+    const base64=s=>btoa(Array.from(new TextEncoder().encode(s),v=>String.fromCharCode(v)).join(''));
+    function eml(){
+      const data=['X-Unsent: 1','To: pola@rasmy.co','Subject: =?UTF-8?B?'+base64(subject)+'?=','MIME-Version: 1.0',
+      'Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: base64','',base64(manualText().replace(/\n/g,'\r\n')).match(/.{1,76}/g).join('\r\n'),''].join('\r\n');
+      file(data,'message/rfc822','RASMY-Brief.eml');
+      show(t('Email draft saved. Open it in a compatible mail app, review and send.','حمّلنا مسودة بريد. افتحها في تطبيق بريد بيدعم ملف EML، وراجعها وابعتها.','邮件草稿已下载。在支持 EML 的邮件应用中打开，检查后发送。'));
+    }
+    const mailfile=add('button','text-action',t('Email file (.eml)','مسودة بريد (.eml)','邮件文件 (.eml)'));
+    mailfile.onclick=eml;sheet.insertBefore(mailfile,clear);
+    function valid(direct=false){
+      if(!projectText()){
+        show(t('Describe your project or choose a service.','اكتب عن مشروعك أو اختار خدمة.','请描述项目或选择服务。'));
+        field('details').focus();return false;
+      }
+      if(direct){
+        for(const key of ['name','email']){
+          if(!value(key)){
+            extras.open=true;field(key).focus();
+            show(t('Enter your name and email so we can reply.','اكتب اسمك وبريدك عشان نقدر نرد عليك.','请填写姓名和邮箱，方便我们回复。'));return false;
+          }
+        }
+        for(const key of ['name','company'])if(/^[=+@-]/.test(value(key))){
+          extras.open=true;field(key).focus();show(t('Start the name with a letter.','ابدأ الاسم بحرف.','请使用文字作为姓名或公司名的开头。'));return false;
+        }
+      }
+      if(value('email')&&!field('email').validity.valid){
+        extras.open=true;field('email').reportValidity();return false;
+      }
+      return true;
+    }
+    buttons.querySelector('[data-send=copy]').onclick=async()=>{
+      if(!valid())return;
+      try{
+        await navigator.clipboard.writeText(manualText());
+        show(t('Copied. Email your brief to pola@rasmy.co.','نسخنا الطلب. ابعته على pola@rasmy.co.','已复制，请发送到 pola@rasmy.co。'));
+      }catch{
+        const area=f.querySelector('#brief-copy')||add('textarea','');
+        area.id='brief-copy';area.readOnly=true;area.dir='auto';area.rows=8;area.setAttribute('aria-label',subject);
+        area.value=manualText();state.after(area);area.focus();area.select();
+      }
+    };
+    mail.onclick=async()=>{
+      if(!valid())return;
+      save();
+      const url='mailto:pola@rasmy.co?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(manualText());
+      if(url.length>1850){
+        if(typeof navigator.share==='function'){
+          try{
+            await navigator.share({title:subject,text:manualText()});
+            show(t('Send to pola@rasmy.co in your chosen app.','عنوان الإرسال في تطبيقك هو pola@rasmy.co.','请在所选应用中发送至 pola@rasmy.co。'));
+            return;
+          }catch(error){if(error.name==='AbortError')return}
+        }
+        return eml();
+      }
+      show(t('Review and send in your mail app.','راجع الرسالة وابعتها من تطبيق بريدك.','请在邮件应用中确认并发送。'));
+      location.href=url;
+    };
+    if(production||trial){
+      extras.open=true;
+      extras.querySelector('summary').textContent=t('Contact details','بيانات التواصل','联系方式');
+      const label=add('label','brief-permission');
+      consent=add('input','');consent.type='checkbox';
+      label.append(consent,add('span','',t('RASMY may store my brief and email me about it.','موافق إن رسمي تحفظ الطلب وتتواصل معايا بخصوصه بالإيميل.','我同意 RASMY 保存需求并通过邮件联系我。')));
+      buttons.before(label);
+      const sendLabel=t('Send to RASMY','ابعته لرسمي','提交给 RASMY');
+      submit=add('button','direct-request',sendLabel);
+      buttons.prepend(submit);
+      submit.onclick=async()=>{
+        if(submit.disabled||accepted||!valid(true))return;
+        if(!consent.checked){consent.focus();show(t('Please confirm we can contact you.','أكد موافقتك على التواصل.','请确认联系授权。'));return}
+        const details=projectText();
+        if(details.length>(trial?6500:1800)){
+          sheet.open=true;
+          show(t('The full brief exceeds the form limit. Use the email file to keep every selection.','الملخص أطول من الحد المسموح. اختار مسودة البريد عشان تحتفظ بكل التفاصيل.','需求超过长度限制，请使用邮件文件保留所有内容。'),true);return;
+        }
+        const type=categories.value;
+        const data={name:value('name'),email:value('email'),company:value('company'),phone:'',location:value('location'),
+          timeline:value('timeline'),consent:true,budget:'unsure',website:'',details,
+          type:trial?type:({web:'other',product:'other',labs:'ailab'}[type]||type)};
+        const prev=store('attempt');
+        const fingerprint=JSON.stringify(data);
+        const id=prev?.fingerprint===fingerprint?prev.id:crypto.randomUUID();
+        store('attempt',{id,fingerprint});
+        const controller=new AbortController();
+        submit.textContent=t('Sending…','جاري الإرسال…','正在发送…');
+        group.disabled=true;submit.disabled=true;show('');
+        let timer;
+        try{
+          const delay=2700-(performance.now()-started);
+          if(delay>0)await new Promise(resolve=>setTimeout(resolve,delay));
+          timer=setTimeout(()=>controller.abort(),15500);
+          const res=await fetch(trial?'/api/brief':'https://pola-j.vercel.app/api/intake/brief/v2',{
+            method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',
+            headers:{'Content-Type':'application/json'},signal:controller.signal,
+            body:JSON.stringify({...data,id,durationMs:Math.min(604800000,Math.floor(performance.now()-started))})
+          });
+          const result=await res.json();
+          if(![200,201].includes(res.status)||result.ok!==true||typeof result.reference!=='string'||(trial&&(res.status!==201||result.status!=='accepted'))||!/^RB-[A-F0-9]{16}$/.test(result.reference))throw Error();
+          accepted=true;reset();submit.textContent=t('Received','تم الاستلام','已收到');
+          show(t('Your project has been registered. Reference ','سجّلنا طلبك. رقم المتابعة ','已登记需求。编号 ')+result.reference,true);
+        }catch{
+          show(t('Receipt unconfirmed. Your draft is here. Retry or use email.','ما قدرناش نأكد الاستلام. المسودة موجودة، جرّب تاني أو استخدم البريد.','无法确认收到，草稿已保留，请重试或使用邮件。'),true);
+        }finally{
+          clearTimeout(timer);
+          if(!accepted){group.disabled=false;submit.disabled=false;submit.textContent=sendLabel}
+        }
+      };
+    }else{
+      const notice=add('p','trial-notice',t('Preview · Use sample details. You send from your mail app.','معاينة · جرّب ببيانات تجريبية. الإرسال من تطبيق البريد عندك.','预览 · 请用示例数据，在邮件应用里发送。'));
+      buttons.before(notice);
+    }
+    f.addEventListener('submit',event=>event.preventDefault());
+    group.disabled=false;
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, {once:true});
+  if (!window.RasmyTicket || document.readyState === 'loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
   else setup();
 })();
 

@@ -16,17 +16,48 @@
           matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const image = scope.querySelector('.ru-plans figure:not([hidden]) > div, .ru-screens figure:not([hidden]) img');
       if (!image?.animate) return;
-      const rtl = document.documentElement.dir === 'rtl';
-      const origin = rtl ? buttons.length-1-n : n;
-      const small = scope.matches('.ru-calendar');
-      const inset = small ? 'inset(46% '+ (90 - origin*40) +'% 46% '+ (origin*40) +'% round 6px)' :
-        n === 1 ? 'inset(30% 0 round 16px)' : 'inset(0 35% round 16px)';
-      image.animate([{clipPath:inset},{clipPath:'inset(0 0 0 0 round 0px)'}],
-        {duration:560,easing:'cubic-bezier(.22,.74,.12,1)'});
+      image.animate([{opacity:.5,transform:'scale(.985)'},{opacity:1,transform:'none'}],
+        {duration:460,easing:'cubic-bezier(.22,.74,.12,1)'});
     }
     buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
     // Show the appropriate capture on first load without overriding a user choice on rotation.
     select(scope.id === 'digital-work' && matchMedia('(max-width: 740px)').matches ? 1 : 0);
     controls.hidden = false;
+  }
+
+  const viewer = document.querySelector('.ru-view');
+  if (viewer?.showModal) {
+    const inner = viewer.querySelector('.ru-view-inner');
+    for (const link of document.querySelectorAll('.ru-enlarge')) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        const image = link.querySelector('img').cloneNode();
+        inner.replaceChildren(image);
+        viewer.showModal();
+        inner.scrollLeft = 0;
+        inner.scrollTop = 0;
+      });
+    }
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer || event.target === inner) viewer.close();
+    });
+    viewer.addEventListener('close', () => inner.replaceChildren());
+  }
+
+  // Only sample identifiers live in this demo. Nothing is submitted or stored.
+  const sheet = document.querySelector('.ru-check');
+  if (sheet) {
+    const learners = [...sheet.querySelectorAll('.ru-learners button')];
+    const [label, ids, done] = sheet.querySelector('.ru-summary').children;
+    learners.forEach(button => button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+      const missing = learners.filter(row => row.getAttribute('aria-pressed') === 'false');
+      ids.textContent = missing.map(row => row.querySelector('bdi').textContent).join(' · ');
+      label.hidden = ids.hidden = !missing.length;
+      done.hidden = !!missing.length;
+    }));
+    sheet.hidden = false;
   }
 })();

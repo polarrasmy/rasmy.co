@@ -169,6 +169,8 @@
     document.dispatchEvent(new Event('rasmy:playing'));
     queue = matches.includes(tile) ? matches : tiles;
     $('#film-name').textContent = title;
+    $('#keep-screen').dataset.moment = ({'867574295':'siwa-1', '869741265':'siwa-2'})[id] || 'film-'+id;
+    document.dispatchEvent(new Event('rasmy:moments'));
     const runtime = document.createElement('bdi');
     runtime.dir = 'ltr';
     runtime.textContent = $('.time',tile).textContent;
@@ -291,7 +293,7 @@
   });
   window.addEventListener('popstate',restoreParams);
   restoreParams();
-  if (front && !modal.open && !location.hash && (initial.searchParams.has('q') || initial.searchParams.has('genre'))) {
+  if ((front || $('.opening-sets')) && !modal.open && !location.hash && (initial.searchParams.has('q') || initial.searchParams.has('genre'))) {
     programme.scrollIntoView({behavior:'instant'});
   }
 })();
