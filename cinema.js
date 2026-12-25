@@ -105,6 +105,22 @@
     grid.classList.toggle('as-list',view==='list');
     if (update) writeUrl();
   }
+  // ?for=car|place|social|crew opens on that choice and its matching film, so an email can link to the right offer.
+  const FILM = {car:'1075680719', place:'1245760961', social:'1213769475'};
+  const pitch = all('input[name="pitch"]');
+  const wanted = pitch.find(input => input.value === initial.searchParams.get('for'));
+  if (wanted) {
+    wanted.checked = true;
+    const n = frames.findIndex(frame => $('[data-film]',frame)?.dataset.film === FILM[wanted.value]);
+    if (n > 0) cycle(n);
+    all('[data-locale]').forEach(link => { if (!link.dataset.preview) link.search = location.search; });
+  }
+  pitch.forEach(input => input.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('for', input.value);
+    try { history.replaceState(history.state, '', url); } catch {}
+    all('[data-locale]').forEach(link => { if (!link.dataset.preview) link.search = url.search; });
+  }));
   function restoreParams() {
     const params = new URL(location.href).searchParams;
     genre = kinds.some(b => b.dataset.kind===params.get('genre')) ? params.get('genre') : 'all';

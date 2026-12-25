@@ -30,13 +30,13 @@ FEATURES = [
 ]
 # The crop and shade rules in cinema.css (.f-0 to .f-4) belong to a film, not to its place in the order.
 SHAPE = {'894736178': 0, '1245760961': 1, '1075680719': 2, '1213769475': 3, '1245761454': 4}
-EXTRA = '<link rel="stylesheet" href="/cinema.css?v=2"><script defer src="/cinema.js?v=2"></script>'
+EXTRA = '<link rel="stylesheet" href="/cinema.css?v=2"><script defer src="/cinema.js?v=3"></script>'
 
 # The question a client arrives with, before the archive: pick a subject, see three films of that kind and what a
 # first job costs. Films show the subject only; roles vary by film (the note under the library says so).
 # (key, contact-form type, label, note, fee code, three films)
 PITCH = (
-    ('car', 'auto', ('A car or a product','عربية أو منتج','汽车或产品'), 'sprint', ('1075680719','1075681105','1151604845')),
+    ('car', 'film', ('A car or a product','عربية أو منتج','汽车或产品'), 'sprint', ('1075680719','1075681105','1151604845')),
     ('place', 'place', ('A property or a destination','عقار أو وجهة','地产或目的地'), 'sprint', ('1245760961','908109525','937385349')),
     ('social', 'social', ('Content every month','محتوى كل شهر','每月内容'), 'monthly', ('1213769475','1151604931','937094458')),
     ('crew', 'services', ('I need a crew in Egypt or China','محتاج فريق في مصر أو الصين','需要埃及或中国的团队'), 'service', ('1151608525','869741265','1151609417')),
@@ -159,7 +159,7 @@ def render(locale, posters, route, home):
             panels.append(f'''<div class="pitch-panel p-{key}"><div class="pitch-films">{shots}<p>{t('Selected work. Pola’s role varies by film. Fees are for new projects.','أعمال مختارة. دور بولا بيختلف من فيلم للتاني، والأسعار للمشروعات الجديدة.','作品选。Pola 在每部影片中担任的工作不同，报价适用于新项目。')}</p></div>
 <div class="pitch-offer"><ul>{''.join(f'<li>{x}</li>' for x in lines)}</ul>
 <p class="pitch-fee">{starts}<b dir="ltr">{fee(code)}</b>{tail} <span>{unit}</span>{first}</p>
-<p class="pitch-extra">{t('Crew, equipment, VAT and travel are extra.','الطاقم والمعدات والضريبة والسفر بيتحسبوا لوحدهم.','人员、器材、增值税及差旅另计。') if code == 'service' else t('VAT, travel and approved third-party costs are extra.','الضريبة والسفر وأي تكلفة خارجية متفق عليها بيتحسبوا لوحدهم.','增值税、差旅及经确认的第三方费用另计。')}</p>
+<p class="pitch-extra">{t('Crew, equipment, VAT and travel outside Greater Cairo or Shanghai are extra.','الطاقم والمعدات والضريبة والسفر برّه القاهرة الكبرى أو شنغهاي بيتحسبوا لوحدهم.','人员、器材、增值税及大开罗或上海以外的差旅另计。') if code == 'service' else t('VAT, travel outside Greater Cairo or Shanghai and approved third-party costs are extra.','الضريبة والسفر برّه القاهرة الكبرى أو شنغهاي وأي تكلفة خارجية متفق عليها بيتحسبوا لوحدهم.','增值税、大开罗或上海以外的差旅及经确认的第三方费用另计。')}</p>
 <div class="pitch-go"><a class="solid" href="{route('contact')}?type={kind}">{t('Send your brief','ابعت تفاصيل مشروعك','提交项目需求')}</a><a class="line" href="https://wa.me/201222207815?text={note}" target="_blank" rel="noopener noreferrer">{t('Ask on WhatsApp','اسأل على واتساب','WhatsApp 咨询')}</a></div></div></div>''')
         body += f'''<section class="pitch" id="start"><fieldset><legend>{t('What are you filming?','عايز تصوّر إيه؟','您想拍什么？')}</legend><div class="pitch-picks">{''.join(radios)}</div>
 {''.join(panels)}</fieldset><p class="pitch-note">{t('Indicative fees in USD. A written estimate confirms the scope, schedule and external costs.','أسعار استرشادية بالدولار. عرض السعر المكتوب بيأكد نطاق الشغل والمواعيد والتكاليف الخارجية.','美元参考价。具体范围、档期及外部费用以书面报价为准。')} <a href="{route('rates')}">{t('All fees and terms','كل الأسعار والشروط','全部报价与条款')}</a></p></section>'''
