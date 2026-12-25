@@ -34,7 +34,9 @@ class FilmPage(HTMLParser):
             assert expected[i]['category']==a['data-genre']
             assert bool(a['data-story'])==(i in legacy)
             self.movies.append(i)
-        if 'data-film' in a:
+        if 'data-film' in a and a['class']=='pitch-cue':
+            assert a['href']=='https://vimeo.com/'+a['data-film'] and a['data-film'] in expected
+        elif 'data-film' in a:
             i=a['data-film']
             assert a['href']=='https://vimeo.com/'+i
             (self.picks if a['class']=='ticket' else self.links).append(i)

@@ -215,3 +215,45 @@ body:has(#cinema[open]){overflow:hidden}
 @media(hover:none){.poster .cue-play{opacity:1;transform:none;width:32px;height:32px;left:10px;bottom:10px;background:#111b;color:white}.poster .cue-play svg{width:13px;height:13px}.as-list .poster .cue-play{display:none}}
 @media(max-width:370px){.head .logo{width:74px}.head .navend{gap:11px}.lucky{font-size:13px}.lucky svg{width:17px}.tools{gap:9px}.mode button{padding:6px}}
 @media(min-width:651px) and (max-height:680px){.billboard{min-height:570px}.feature h2[dir]{font-size:clamp(76px,10vw,137px)}.feature-info{margin-bottom:130px}}
+
+/* What are you filming? One choice, three films, one fee. Works without scripts (radio + :has). */
+.pitch{background:#efeee9;color:#111213;padding:clamp(48px,5.6vw,104px) var(--pad);--accent:#942349}
+.pitch fieldset{border:0;padding:0;margin:0;min-width:0}
+.pitch legend{padding:0;font-size:clamp(40px,5vw,96px);font-weight:540;letter-spacing:-.062em;line-height:1.1}
+.pitch legend:lang(ar),.pitch legend:lang(zh){letter-spacing:0;line-height:1.4;font-size:clamp(34px,4.2vw,84px)}
+.pitch-picks{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(22px,2.4vw,40px) 0}
+.pitch-picks label{position:relative;cursor:pointer;margin:0}
+.pitch-picks input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pitch-picks span{display:flex;align-items:center;min-height:52px;padding:10px 22px;border:1px solid #11121355;border-radius:4px;font-size:clamp(16px,1.15vw,20px);font-weight:530;transition:background .2s,color .2s,border-color .2s}
+.pitch-picks label:hover span{border-color:#111213}
+.pitch-picks input:checked+span{background:#111213;color:var(--paper);border-color:#111213}
+.pitch-picks input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.pitch-panel{display:none;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(28px,4vw,76px);align-items:start}
+.pitch:has([value=car]:checked) .p-car,.pitch:has([value=place]:checked) .p-place,.pitch:has([value=social]:checked) .p-social,.pitch:has([value=crew]:checked) .p-crew{display:grid}
+.pitch-films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(12px,1.3vw,26px)}
+.pitch-cue{display:block;font-size:clamp(15px,1.05vw,18px);font-weight:530}
+.pitch-cue:first-child{grid-column:1/-1}
+.pitch-cue .poster{margin-bottom:10px}
+.pitch-cue:is(:hover,:focus-visible) .cue-play{transform:none;opacity:1}
+.pitch-cue:is(:hover,:focus-visible) img{transform:scale(1.03)}
+.pitch-offer li{padding:14px 0;border-bottom:1px solid #1112132e;font-size:clamp(17px,1.2vw,21px);line-height:1.45}
+.pitch-offer ul{list-style:none;margin:0;padding:0;border-top:1px solid #1112132e}
+.pitch-fee{margin:26px 0 24px;font-size:18px}
+.pitch-fee b{color:#111213;margin-inline-end:4px;font-size:clamp(42px,4vw,74px);font-weight:560;letter-spacing:-.05em;line-height:1.1}
+.pitch-fee span{color:#4f504d}
+.pitch-go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.pitch-go .solid{background:var(--pink);color:#190e13;min-height:55px;padding:0 26px;border-radius:4px}
+.pitch-go .solid:hover{background:#ff91ae;color:#190e13}
+.pitch-go .line{min-height:44px}
+.pitch-note{margin-top:clamp(28px,3vw,52px);max-width:72ch;font-size:15px;color:#4f504d}
+.pitch-note a{text-decoration:underline;text-underline-offset:4px;color:#111213}
+.facets button{flex:none}
+@media(max-width:820px){
+ .jump.start{display:flex;position:absolute;bottom:100%;margin-bottom:12px}
+ .pitch-panel{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .pitch-picks{gap:8px}.pitch-picks span{padding:8px 15px;min-height:48px}
+ .pitch-films{gap:14px 10px}.pitch-cue{font-size:14px}.pitch-cue .poster{margin-bottom:6px}
+ .pitch-go>*{width:100%;justify-content:center}
+}

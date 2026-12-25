@@ -105,12 +105,6 @@
     grid.classList.toggle('as-list',view==='list');
     if (update) writeUrl();
   }
-  $('.jump')?.addEventListener('click', () => {
-    expanded=true;
-    query.value='';
-    genre='all';
-    filter();
-  });
   function restoreParams() {
     const params = new URL(location.href).searchParams;
     genre = kinds.some(b => b.dataset.kind===params.get('genre')) ? params.get('genre') : 'all';

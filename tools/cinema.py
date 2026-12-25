@@ -3,7 +3,9 @@ from html import escape
 from pathlib import Path
 import json
 import re
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
+
+from rates import fee
 
 HERE = Path(__file__).resolve().parent
 PROGRAMME = json.loads((HERE / 'pages/catalog.json').read_text(encoding='utf-8'))
@@ -27,6 +29,28 @@ FEATURES = [
     ('1245761454','TRUMP', ('Dar Global','دار جلوبال','Dar Global')),
 ]
 EXTRA = '<link rel="stylesheet" href="/cinema.css?v=1"><script defer src="/cinema.js?v=1"></script>'
+
+# The question a client arrives with, before the archive: pick a subject, see three films of that kind and what a
+# first job costs. Films show the subject only; roles vary by film (the note under the library says so).
+# (key, contact-form type, label, note, fee code, three films)
+PITCH = (
+    ('car', 'auto', ('A car or a product','عربية أو منتج','汽车或产品'), 'sprint', ('1075680719','1075681105','1151604845')),
+    ('place', 'place', ('A hotel or a property','فندق أو عقار','酒店或地产'), 'sprint', ('1245760961','908109525','937385349')),
+    ('social', 'social', ('Content every month','محتوى كل شهر','每月内容'), 'monthly', ('1213769475','1151604931','937094458')),
+    ('crew', 'services', ('A shoot in Egypt or China','تصوير في مصر أو الصين','在埃及或中国拍摄'), 'service', ('1151608525','869741265','1151609417')),
+)
+OFFER = {
+    'sprint': (('One shoot day, one location','A 30–45s film and three vertical cutdowns','Colour, sound and licensed music','Target delivery in seven working days'),
+        ('يوم تصوير في موقع واحد','فيلم من 30 لـ45 ثانية و3 نسخ رأسية','تلوين وصوت وموسيقى مرخّصة','بنستهدف التسليم في 7 أيام عمل'),
+        ('单一场地拍摄一天','一支 30–45 秒主片及三支竖版短片','调色、声音及授权音乐','预计 7 个工作日内交付'), ('for the film','للفيلم','每支')),
+    'monthly': (('One shoot day every month','Six ready-to-post reels','Content plan and scripts','Three-month term'),
+        ('يوم تصوير كل شهر','6 ريلز جاهزة للنشر','خطة محتوى وسكريبتات','التعاقد 3 شهور'),
+        ('每月拍摄一天','六支可直接发布的短视频','内容策划及脚本','合约期三个月'), ('per month','في الشهر','每月')),
+    'service': (('Locations and permits','Local crew and equipment, billed at cost','Translation','Logistics coordination'),
+        ('المواقع والتصاريح','طاقم ومعدات محلية بالتكلفة الفعلية','ترجمة','تنسيق النقل واللوجستيات'),
+        ('场地及许可','本地人员及器材，按实际成本计','翻译','后勤协调'), ('per day','في اليوم','每天')),
+}
+
 
 def validate(data):
     ids = set()
@@ -111,11 +135,26 @@ def render(locale, posters, route, home):
         body = f'''<section class="billboard" aria-label="{t('Featured films','اختياراتنا','精选作品')}"><h1 class="sr">RASMY · {t('Film studio in Egypt and China','استوديو أفلام في مصر والصين','埃及与中国影视工作室')}</h1>
 {''.join(panes)}
 <div class="programline">
-<a href="#work" class="jump">{icon("down")}{t("Browse all films","كل الأفلام","浏览全部影片")}</a>
+<a href="#start" class="jump start">{icon("down")}{t("What are you filming?","عايز تصوّر إيه؟","您想拍什么？")}</a>
 <div class="reel" dir="ltr">
 <div class="picks-row">{''.join(buttons)}</div>
 <div class="stepper"><button type="button" aria-label="{t('Previous feature','الاختيار السابق','上一部精选影片')}" data-step="-1">{icon('left')}</button><span class="counter" aria-live="polite"><b>01</b> / {len(FEATURES):02}</span><button type="button" aria-label="{t('Next feature','الاختيار التالي','下一部精选影片')}" data-step="1">{icon('right')}</button></div></div>
 </div></section>'''
+        radios,panels = [],[]
+        for j,(key,kind,name,code,films) in enumerate(PITCH):
+            label_ = t(*name)
+            lines,unit = OFFER[code][lang],OFFER[code][3][lang]
+            starts = t('From ','من ','') if code == 'service' else ''
+            tail = t('',' ','起') if code == 'service' and lang == 2 else ''
+            note = quote(t(f'Hello Pola, I want to film: {label_}.',f'أهلًا يا بولا، عايز أصوّر: {label_}.',f'您好 Pola，我想拍摄：{label_}。'))
+            radios.append(f'''<label><input type="radio" name="pitch" value="{key}" {'checked' if not j else ''}><span>{label_}</span></label>''')
+            shots = ''.join(f'''<a class="pitch-cue" href="{sid(k)}" data-film="{k}" aria-label="{play} · {escape(movies[k].get(locale,movies[k]['title']))}"><span class="poster">{cover(k)}<span class="cue-play">{icon('play')}</span><span class="time" dir="ltr">{escape(movies[k].get('duration',''))}</span></span><bdi>{escape(movies[k].get(locale,movies[k]['title']))}</bdi></a>''' for k in films)
+            panels.append(f'''<div class="pitch-panel p-{key}"><div class="pitch-films">{shots}</div>
+<div class="pitch-offer"><ul>{''.join(f'<li>{x}</li>' for x in lines)}</ul>
+<p class="pitch-fee">{starts}<b dir="ltr">{fee(code)}</b>{tail} <span>{unit}</span></p>
+<div class="pitch-go"><a class="solid" href="{route('contact')}?type={kind}">{t('Send your brief','ابعت تفاصيل مشروعك','提交项目需求')}</a><a class="line" href="https://wa.me/201222207815?text={note}" target="_blank" rel="noopener noreferrer">{t('Ask on WhatsApp','اسأل على واتساب','WhatsApp 咨询')}</a></div></div></div>''')
+        body += f'''<section class="pitch" id="start"><fieldset><legend>{t('What are you filming?','عايز تصوّر إيه؟','您想拍什么？')}</legend><div class="pitch-picks">{''.join(radios)}</div>
+{''.join(panels)}</fieldset><p class="pitch-note">{t('Indicative fees in USD. A written estimate confirms the scope, schedule and external costs.','أسعار استرشادية بالدولار. عرض السعر المكتوب بيأكد نطاق الشغل والمواعيد والتكاليف الخارجية.','美元参考价。具体范围、档期及外部费用以书面报价为准。')} <a href="{route('rates')}">{t('All fees and terms','كل الأسعار والشروط','全部报价与条款')}</a></p></section>'''
     h = 'h2' if home else 'h1'
     archiveTitle=t('Film library','مكتبة الأفلام','作品库')
     note=t('From Pola Rasmy’s archive. His role varies by film.','من أرشيف بولا رسمي. دوره بيختلف من فيلم للتاني.','Pola Rasmy 的作品档案。他在每部影片中担任的工作各不相同。')
