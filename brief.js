@@ -50,6 +50,16 @@
       link.addEventListener('click', () => choose(link.dataset.project));
     });
 
+    // A film page or a fee can name itself (?ref=fendi). Only names printed in this page are accepted, never free text.
+    let refLine = '';
+    try {
+      const refs = JSON.parse(document.getElementById('brief-refs').textContent);
+      const ref = new URLSearchParams(location.search).get('ref');
+      if (Object.hasOwn(refs, ref) && !value('details')) {
+        refLine = refs[ref];
+        field('details').value = refLine + '\n';
+      }
+    } catch {}
     const subject = t('Production brief', 'طلب إنتاج', '项目制作需求');
     function manualText() {
       const phone = normalPhone(value('phone')) || value('phone');
@@ -85,7 +95,7 @@
       event.preventDefault();
       if (busy) return;
       if (!value('name')) return report('name', t('Enter your name.', 'اكتب اسمك.', '请输入您的姓名。'));
-      if (!value('details')) return report('details', t('Describe the project.', 'اكتب تفاصيل المشروع.', '请介绍您的项目需求。'));
+      if (!value('details') || value('details') === refLine) return report('details', t('Describe the project.', 'اكتب تفاصيل المشروع.', '请介绍您的项目需求。'));
       const email = value('email');
       const phone = normalPhone(value('phone'));
       if (!email && !value('phone')) return report('email', t('Add your email or phone number.', 'اكتب بريدك الإلكتروني أو رقم تليفونك.', '请填写电子邮箱或电话号码。'));

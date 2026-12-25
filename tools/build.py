@@ -34,8 +34,8 @@ def route(name,code=None):
 def tag(text):return f'<span class="tag">{text}</span>'
 def link(name,label,cl='line',tail=''):
  return f'<a class="{cl}" href="{route(name)}{tail}">{label} <span class="arrow" aria-hidden="true">↗</span></a>'
-def brief(key='other',label=None,cl='solid'):
- return link('contact',label or L('Start a project','ابدأ مشروعك'),cl,'?type='+key)
+def brief(key='other',label=None,cl='solid',ref=None):
+ return link('contact',label or L('Start a project','ابدأ مشروعك'),cl,'?type='+key+('&ref='+ref if ref else ''))
 def img(name,alt='',cl='',eager=False):
  attr='fetchpriority="high"' if eager else 'loading="lazy"'
  return f'<img class="{cl}" src="/{name}" alt="{e(alt)}" {attr} decoding="async">'
@@ -106,7 +106,7 @@ def film(i):
  <div class="ftitle"><h1 dir="auto">{title}</h1><a class="line" href="https://vimeo.com/{id}" target="_blank" rel="noopener">{L('Watch on Vimeo','شاهد على Vimeo')} ↗</a></div>
  <div class="stage {'portrait' if port else ''}"><button class="play" type="button" data-vimeo="{id}" aria-label="{L('Play','شغّل')} {title}">{img(poster,d['frame_'+locale],'',True)}<span class="playcircle"><i></i></span></button></div>
  <div class="playhint"><span>{L('Playing here loads Vimeo.','التشغيل هنا بيحمّل مشغّل Vimeo.')}</span><a href="https://vimeo.com/{id}" target="_blank" rel="noopener">{L('Open directly on Vimeo','افتح الفيديو مباشرة على Vimeo')} ↗</a></div>
- <section class="manifest filmnote"><div>{tag(L("FRAME NOTES","عن الكادر"))}<p>{e(desc)}</p></div><div>{tag(L("POLA RASMY  /  ARCHIVE","أرشيف بولا رسمي"))}<p>{L('Planning a similar shoot? Include this title as a reference when you send your brief.','بتحضّر لتصوير شبيه؟ ضيف اسم الفيلم كمرجع في طلبك.')}</p>{brief(kind)}</div></section>
+ <section class="manifest filmnote"><div>{tag(L("FRAME NOTES","عن الكادر"))}<p>{e(desc)}</p></div><div>{tag(L("POLA RASMY  /  ARCHIVE","أرشيف بولا رسمي"))}<p>{L('Planning a similar shoot? This title goes into your brief as a reference.','بتحضّر لتصوير شبيه؟ اسم الفيلم هيتضاف لطلبك كمرجع.')}</p>{brief(kind,ref=slug)}</div></section>
  <section class="wrap more">{sectiontitle(L('More films','أفلام تانية'),('works',L('Film archive','الأرشيف')))}<div class="tiles">{grid(list(dict.fromkeys(more))[:2])}</div></section>'''
  page(slug,title+' · '+category(cat),desc,body,poster)
 def services():
@@ -162,7 +162,7 @@ def rates():
  body=intro('USD / '+L('Estimates','أسعار استرشادية','参考报价'),title,desc)+'<div class="rateslist">'
  for key,t,n,d,u in offers:
   start='' if key in ('sprint','monthly') else L('From','من','起价')
-  body+=f'<article><div><h2>{n}</h2><p>{d}</p></div><div><small>{start}</small><strong dir="ltr">{fee(key)}</strong><span>{u}</span></div>{brief(t,L("Request estimate","اطلب تقدير","获取估价"),"line")}</article>'
+  body+=f'<article><div><h2>{n}</h2><p>{d}</p></div><div><small>{start}</small><strong dir="ltr">{fee(key)}</strong><span>{u}</span></div>{brief(t,L("Request estimate","اطلب تقدير","获取估价"),"line",key)}</article>'
  body+='</div><section class="wrap detail custom"><div>'+tag(L('Custom estimate','عرض مخصّص','定制报价'))+'<h2>'+L('Planning a launch or a full year?','بتجهّز لإطلاق أو خطة سنوية؟','需要新品发布或全年推广方案？')+'</h2></div><div><p>'+L('Share the markets, timing and channels. We’ll estimate the total first, then show our management fee, production and media spend separately. Your plan can include a content calendar, approval dates and reporting.','ابعت لنا الأسواق والمواعيد والمنصات المستهدفة. هنقدّم إجمالي تقديري، وتحته أتعاب الإدارة وتكلفة الإنتاج وميزانية الإعلانات كل بند لوحده. ممكن نضمّن تقويم المحتوى ومواعيد الاعتماد وتقارير الأداء.','请告知目标市场、时间和渠道。我们会先列出预计总额，再分别列明管理服务费、制作成本和广告投放预算。还可按需提供内容日历、审核节点和效果报告。')+'</p>'+brief('other',L('Discuss a campaign','ناقش حملتك معانا','咨询整合营销方案'))+'</div></section>'
  body+='<section class="paper wrap detail"><div><h2>'+L('What’s included','شروط العرض','报价说明')+'</h2><p>'+L('Two revision rounds. Fees are paid 60% at signing, 20% before shooting and 20% before final delivery. Approved third-party costs are separate and paid in full upfront at cost. VAT and travel outside Greater Cairo or Shanghai are excluded. Final files and agreed usage rights follow full payment, subject to licences.','جولتان للتعديلات. الأتعاب ٦٠٪ عند التوقيع و٢٠٪ قبل التصوير و٢٠٪ قبل التسليم النهائي. تكاليف الغير المعتمدة منفصلة وتُدفع بالكامل مقدمًا بالتكلفة. الأسعار تستبعد ضريبة القيمة المضافة والسفر خارج القاهرة الكبرى أو شنغهاي. تسليم النسخ النهائية والحقوق المتفق عليها بعد السداد الكامل وفي حدود التراخيص.','含两轮修改。签约时支付服务费的 60%，拍摄前支付 20%，交付前支付 20%。已确认的第三方费用按成本单列，全额预付。不含增值税及大开罗或上海以外的差旅。付清后交付成片和约定使用权，具体以授权条款为准。')+'</p></div><div><h3>'+L('Download the rate card','حمّل ملف الأسعار','下载报价单')+'</h3><div class="downloads">'+''.join(f'<a class="line" href="/RASMY-Rate-Card{s}.pdf?v=3" download>{a} · PDF ↓</a>' for a,s in [('English',''),('العربية','-AR'),('简体中文','-ZH')])+'</div></div></section>'
  page('rates',title,desc,body)
@@ -171,7 +171,11 @@ def contact():
  desc=L('Tell us about the audience, the shoot and the release date. A rough budget is enough, or leave it undecided.','احكيلنا عن الجمهور والتصوير وموعد الإطلاق. تقدير مبدئي للميزانية كفاية، وممكن تسيبها غير محددة.','请告诉我们目标受众、拍摄计划和上线日期。可填写预算范围，也可以选择待定。')
  form=(DATA/('brief'+('' if locale=='en' else '-'+locale)+'.html')).read_text()
  body=intro('RASMY  /  '+L('Enquiries','استفسارات','咨询'),title,desc)+'<section class="contactgrid"><aside><h2 dir="ltr">Pola Rasmy</h2><p><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a><br><a dir="ltr" href="https://wa.me/201222207815">+20 122 220 7815 ↗</a></p>'+link('privacy',L('How we use your details','استخدام البيانات','隐私说明'))+'</aside>'+form+'</section>'
- page('contact',title,desc,body,extra='<script defer src="/brief.js?v=4"></script>')
+ refs={r[0]:L('Reference','مرجع','参考影片')+': '+films[r[1]]['title'] for r in posters}
+ offer=L('Offer','العرض','服务')+': '
+ refs.update(sprint=offer+L('Product film sprint','فيلم منتج','产品短片'),monthly=offer+L('Social production','إنتاج شهري','社交内容月度制作'),service=offer+L('Local production','تنسيق إنتاج محلي','本地制片'),concept=offer+L('AI concept','تصوّر بالذكاء الاصطناعي','AI 概念短片'),hero=offer+L('Campaign film','إعلان رئيسي','品牌广告片'))
+ body+='<script type="application/json" id="brief-refs">'+json.dumps(refs,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+ page('contact',title,desc,body,extra='<script defer src="/brief.js?v=5"></script>')
  title=L('Privacy','الخصوصية','隐私说明')
  desc=L('How RASMY handles your project brief.','إزاي رسمي بتتعامل مع بيانات مشروعك.','RASMY 如何处理项目需求信息。')
  paras=[
