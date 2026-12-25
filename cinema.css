@@ -43,9 +43,6 @@ body:has(#cinema[open]){overflow:hidden}
 .ticket:hover{background:#ff91ae;transform:rotate(-2deg) translateY(-3px)}
 .ticket:focus-visible{outline:3px solid white;outline-offset:-4px}
 .programline{inset:auto var(--pad) clamp(25px,4.4vh,62px);position:absolute;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.jump{display:flex;align-items:center;gap:11px;font-weight:500;font-size:15px}
-.jump svg{width:18px;transition:transform .22s}
-.jump:hover svg{transform:translateY(5px)}
 .reel,.picks-row,.stepper{display:flex;align-items:center}
 .reel{gap:clamp(26px,3.1vw,65px)}
 .picks-row{gap:7px}
@@ -137,11 +134,9 @@ body:has(#cinema[open]){overflow:hidden}
  #collection{grid-template-columns:repeat(2,minmax(0,1fr))}
  .shelf{flex-wrap:wrap}
  .picks-row{gap:5px}
- .jump{font-size:14px}
  .navbrief{color:var(--pink)}
 }
 @media(max-width:820px){
- .jump{display:none}
  .reel{width:100%;justify-content:space-between}
  .tools{width:100%;padding-top:0}
  .lookup{margin-inline-start:auto}
@@ -249,11 +244,44 @@ body:has(#cinema[open]){overflow:hidden}
 .pitch-note a{text-decoration:underline;text-underline-offset:4px;color:#111213}
 .facets button{flex:none}
 @media(max-width:820px){
- .jump.start{display:flex;position:absolute;bottom:100%;margin-bottom:12px}
  .pitch-panel{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:650px){
  .pitch-picks{gap:8px}.pitch-picks span{padding:8px 15px;min-height:48px}
  .pitch-films{gap:14px 10px}.pitch-cue{font-size:14px}.pitch-cue .poster{margin-bottom:6px}
  .pitch-go>*{width:100%;justify-content:center}
+}
+
+/* First screen: what RASMY does, then the film behind it. */
+.billboard{align-items:flex-end}
+.say{position:relative;z-index:3;margin:0 var(--pad) clamp(150px,19vh,230px);pointer-events:none}.say>*{pointer-events:auto}
+.say h1{font-size:clamp(38px,5.3vw,112px);font-weight:560;letter-spacing:-.055em;line-height:1.05;max-width:15ch;margin:0 0 clamp(22px,2.4vw,40px);color:#fff;text-wrap:balance}
+.say h1:lang(ar),.say h1:lang(zh){letter-spacing:0;line-height:1.32;font-size:clamp(33px,4.5vw,94px);max-width:17ch}
+.start-cta{display:inline-flex;align-items:center;gap:12px;min-height:55px;padding:0 24px;border-radius:4px;background:var(--pink);color:#190e13;font-size:17px;font-weight:620;transition:background .25s}
+.start-cta svg{width:18px}.start-cta:hover{background:#ff91ae}
+.start-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bleed:after,.f-0 .bleed:after{background:linear-gradient(0deg,#09090bf2 0%,#08080999 34%,transparent 72%,#070608ad 100%),linear-gradient(90deg,#080709cc,#08070966 45%,transparent 78%)}
+.programline{z-index:3;pointer-events:none;justify-content:flex-end}.programline>*{pointer-events:auto}
+.feature-info{position:absolute;inset-inline-start:var(--pad);bottom:clamp(25px,4.4vh,62px);margin:0;max-width:50%}
+.feature:not([aria-hidden]){z-index:2}
+.billboard .ticket{background:none;color:#fff;mask:none;height:46px;padding:0;font-weight:540;gap:10px}
+.billboard .ticket span{color:#d9d5cf}.billboard .ticket b{border:0;margin:0;padding:0;font-weight:500;color:#c7c3be}
+.billboard .ticket:hover{background:none;transform:none;color:var(--pink)}
+.billboard .ticket:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.pitch-fee{color:#4f504d}
+.pitch-fee strong{display:block;margin-top:10px;color:#111213;font-weight:560}.pitch-fee strong b{font-size:inherit;letter-spacing:0}
+.pitch-extra{font-size:15px;color:#4f504d;margin:-8px 0 22px}
+.pitch-films p{grid-column:1/-1;font-size:14px;color:#4f504d;margin:0}
+@media(max-width:820px){
+ .pitch-films{display:contents}
+ .pitch-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
+ .pitch-cue:first-child,.pitch-offer,.pitch-films p{grid-column:1/-1}
+ .pitch-offer{order:1;margin-bottom:14px}.pitch-cue:not(:first-child){order:2}.pitch-films p{order:3}
+}
+@media(max-width:650px){
+ .say{margin-bottom:148px}
+ .billboard .bleed img{height:100%}
+ .feature-info{bottom:84px;max-width:calc(100% - var(--pad)*2);margin:0}
+ .pitch-picks{display:grid;grid-template-columns:1fr 1fr}.pitch-picks label,.pitch-picks span{height:100%}.pitch-picks span{font-size:15px;line-height:1.3}
+ .pitch-offer li{padding:11px 0;font-size:16px}
 }

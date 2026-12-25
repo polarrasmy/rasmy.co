@@ -22,33 +22,42 @@ GENRES = {
 # Lead with different colours, subjects and formats. New uploads follow in Vimeo order.
 PRIORITY = '1245760961 1075680719 1213769475 894736178 1245761454 1151604931 1151608525 1151604845 908109525 937385349 1086692663 1075681105'.split()
 FEATURES = [
-    ('894736178','Shkoon', ('Live in concert','حفل غنائي','现场演出')),
-    ('1245760961','Fendi', ('Dar Global','دار جلوبال','Dar Global')),
-    ('1075680719','Jolion Pro', ('Haval','هافال','哈弗')),
-    ('1213769475','Cherry on Top', ('Marassi Pavilion','مراسي بافيليون','Marassi Pavilion')),
-    ('1245761454','TRUMP', ('Dar Global','دار جلوبال','Dar Global')),
+    ('1075680719', 'Jolion Pro', ('Haval', 'هافال', '哈弗')),
+    ('1245760961', 'Fendi', ('Dar Global', 'دار جلوبال', 'Dar Global')),
+    ('1213769475', 'Cherry on Top', ('Marassi Pavilion', 'مراسي بافيليون', 'Marassi Pavilion')),
+    ('894736178', 'Shkoon', ('Live in concert', 'حفل غنائي', '现场演出')),
+    ('1245761454', 'TRUMP', ('Dar Global', 'دار جلوبال', 'Dar Global')),
 ]
-EXTRA = '<link rel="stylesheet" href="/cinema.css?v=1"><script defer src="/cinema.js?v=1"></script>'
+# The crop and shade rules in cinema.css (.f-0 to .f-4) belong to a film, not to its place in the order.
+SHAPE = {'894736178': 0, '1245760961': 1, '1075680719': 2, '1213769475': 3, '1245761454': 4}
+EXTRA = '<link rel="stylesheet" href="/cinema.css?v=2"><script defer src="/cinema.js?v=2"></script>'
 
 # The question a client arrives with, before the archive: pick a subject, see three films of that kind and what a
 # first job costs. Films show the subject only; roles vary by film (the note under the library says so).
 # (key, contact-form type, label, note, fee code, three films)
 PITCH = (
     ('car', 'auto', ('A car or a product','عربية أو منتج','汽车或产品'), 'sprint', ('1075680719','1075681105','1151604845')),
-    ('place', 'place', ('A hotel or a property','فندق أو عقار','酒店或地产'), 'sprint', ('1245760961','908109525','937385349')),
+    ('place', 'place', ('A property or a destination','عقار أو وجهة','地产或目的地'), 'sprint', ('1245760961','908109525','937385349')),
     ('social', 'social', ('Content every month','محتوى كل شهر','每月内容'), 'monthly', ('1213769475','1151604931','937094458')),
-    ('crew', 'services', ('A shoot in Egypt or China','تصوير في مصر أو الصين','在埃及或中国拍摄'), 'service', ('1151608525','869741265','1151609417')),
+    ('crew', 'services', ('I need a crew in Egypt or China','محتاج فريق في مصر أو الصين','需要埃及或中国的团队'), 'service', ('1151608525','869741265','1151609417')),
 )
+# Whole sentences, so the message reads like a person wrote it.
+SAY = {
+    'car': ('Hello Pola, I need a film for a car or a product.','أهلًا يا بولا، محتاج فيلم لعربية أو منتج.','您好 Pola，我需要一支汽车或产品短片。'),
+    'place': ('Hello Pola, I need a film for a property or a destination.','أهلًا يا بولا، محتاج فيلم لعقار أو وجهة.','您好 Pola，我需要一支地产或目的地短片。'),
+    'social': ('Hello Pola, I need monthly video content.','أهلًا يا بولا، محتاج محتوى فيديو كل شهر.','您好 Pola，我需要每月视频内容。'),
+    'crew': ('Hello Pola, I need a crew in Egypt or China.','أهلًا يا بولا، محتاج فريق تصوير في مصر أو الصين.','您好 Pola，我需要埃及或中国的拍摄团队。'),
+}
 OFFER = {
-    'sprint': (('One shoot day, one location','A 30–45s film and three vertical cutdowns','Colour, sound and licensed music','Target delivery in seven working days'),
-        ('يوم تصوير في موقع واحد','فيلم من 30 لـ45 ثانية و3 نسخ رأسية','تلوين وصوت وموسيقى مرخّصة','بنستهدف التسليم في 7 أيام عمل'),
-        ('单一场地拍摄一天','一支 30–45 秒主片及三支竖版短片','调色、声音及授权音乐','预计 7 个工作日内交付'), ('for the film','للفيلم','每支')),
+    'sprint': (('One shoot day up to 10 hours, one location','A 30–45s film and three vertical cutdowns','Colour, sound and licensed music','Target delivery in seven working days, subject to schedule'),
+        ('يوم تصوير حتى 10 ساعات في موقع واحد','فيلم من 30 لـ45 ثانية و3 نسخ رأسية','تلوين وصوت وموسيقى مرخّصة','بنستهدف التسليم في 7 أيام عمل حسب الجدول'),
+        ('单一场地拍摄一天，最长 10 小时','一支 30–45 秒主片及三支竖版短片','调色、声音及授权音乐','预计 7 个工作日内交付，视档期而定'), ('per project','للمشروع','/ 项目')),
     'monthly': (('One shoot day every month','Six ready-to-post reels','Content plan and scripts','Three-month term'),
         ('يوم تصوير كل شهر','6 ريلز جاهزة للنشر','خطة محتوى وسكريبتات','التعاقد 3 شهور'),
-        ('每月拍摄一天','六支可直接发布的短视频','内容策划及脚本','合约期三个月'), ('per month','في الشهر','每月')),
-    'service': (('Locations and permits','Local crew and equipment, billed at cost','Translation','Logistics coordination'),
-        ('المواقع والتصاريح','طاقم ومعدات محلية بالتكلفة الفعلية','ترجمة','تنسيق النقل واللوجستيات'),
-        ('场地及许可','本地人员及器材，按实际成本计','翻译','后勤协调'), ('per day','في اليوم','每天')),
+        ('每月拍摄一天','六支可直接发布的短视频','内容策划及脚本','合约期三个月'), ('per month','في الشهر','/ 月')),
+    'service': (('Locations and permits','Crew and equipment coordination','Translation','Logistics coordination'),
+        ('المواقع والتصاريح','تنسيق الطاقم والمعدات','ترجمة','تنسيق النقل واللوجستيات'),
+        ('场地及许可','人员及器材协调','翻译','后勤协调'), ('per day','في اليوم','/ 天')),
 }
 
 
@@ -122,20 +131,17 @@ def render(locale, posters, route, home):
     body = ''
     if home:
         panes,buttons = [],[]
-        for j,(k,name,sub) in enumerate(FEATURES):
+        for j,(k,name,_) in enumerate(FEATURES):
             time = escape(movies[k].get('duration',''))
-            panes.append(f'''<article class="feature f-{j}" {'inert aria-hidden="true"' if j else ''}>
+            panes.append(f'''<article class="feature f-{SHAPE[k]}" {'inert aria-hidden="true"' if j else ''}>
 <div class="bleed">{cover(k, j==0)}</div>
-<div class="feature-info">
-<div class="bill">{label(movies[k]["category"])}<span></span>{t(*sub)}</div>
-<h2 dir="ltr">{name}</h2>
-<a href="{sid(k)}" class="ticket" data-film="{k}" aria-label="{play} · {name}">{icon('play')}{play}<b dir="ltr">{time}</b></a>
+<div class="feature-info"><a href="{sid(k)}" class="ticket" data-film="{k}" aria-label="{play} · {name}">{icon('play')}<span>{play}</span><bdi>{name}</bdi><b dir="ltr">{time}</b></a>
 </div></article>''')
             buttons.append(f'''<button class="slide-pick" aria-label="{t("Show","اعرض","查看")} {name}" aria-pressed="{str(j==0).lower()}">{cover(k)}</button>''')
-        body = f'''<section class="billboard" aria-label="{t('Featured films','اختياراتنا','精选作品')}"><h1 class="sr">RASMY · {t('Film studio in Egypt and China','استوديو أفلام في مصر والصين','埃及与中国影视工作室')}</h1>
-{''.join(panes)}
+        body = f'''<section class="billboard" aria-label="{t('Featured films','اختياراتنا','精选作品')}">{''.join(panes)}
+<div class="say"><h1>{t('RASMY films cars, places and brands in Egypt and China.','رسمي بيصوّر أفلام للسيارات والأماكن والبراندات في مصر والصين.','RASMY 在埃及与中国拍摄汽车、空间与品牌影片。')}</h1>
+<a href="#start" class="start-cta">{t("What are you filming?","عايز تصوّر إيه؟","您想拍什么？")} {icon("down")}</a></div>
 <div class="programline">
-<a href="#start" class="jump start">{icon("down")}{t("What are you filming?","عايز تصوّر إيه؟","您想拍什么？")}</a>
 <div class="reel" dir="ltr">
 <div class="picks-row">{''.join(buttons)}</div>
 <div class="stepper"><button type="button" aria-label="{t('Previous feature','الاختيار السابق','上一部精选影片')}" data-step="-1">{icon('left')}</button><span class="counter" aria-live="polite"><b>01</b> / {len(FEATURES):02}</span><button type="button" aria-label="{t('Next feature','الاختيار التالي','下一部精选影片')}" data-step="1">{icon('right')}</button></div></div>
@@ -145,13 +151,15 @@ def render(locale, posters, route, home):
             label_ = t(*name)
             lines,unit = OFFER[code][lang],OFFER[code][3][lang]
             starts = t('From ','من ','') if code == 'service' else ''
-            tail = t('',' ','起') if code == 'service' and lang == 2 else ''
-            note = quote(t(f'Hello Pola, I want to film: {label_}.',f'أهلًا يا بولا، عايز أصوّر: {label_}.',f'您好 Pola，我想拍摄：{label_}。'))
+            tail = ' 起' if code == 'service' and lang == 2 else ''
+            first = f'''<strong>{t('First collaboration','أول تعاون','首次合作')} <b dir="ltr">{fee('first')}</b></strong>''' if code == 'sprint' else ''
+            note = quote(t(*SAY[key]))
             radios.append(f'''<label><input type="radio" name="pitch" value="{key}" {'checked' if not j else ''}><span>{label_}</span></label>''')
             shots = ''.join(f'''<a class="pitch-cue" href="{sid(k)}" data-film="{k}" aria-label="{play} · {escape(movies[k].get(locale,movies[k]['title']))}"><span class="poster">{cover(k)}<span class="cue-play">{icon('play')}</span><span class="time" dir="ltr">{escape(movies[k].get('duration',''))}</span></span><bdi>{escape(movies[k].get(locale,movies[k]['title']))}</bdi></a>''' for k in films)
-            panels.append(f'''<div class="pitch-panel p-{key}"><div class="pitch-films">{shots}</div>
+            panels.append(f'''<div class="pitch-panel p-{key}"><div class="pitch-films">{shots}<p>{t('Selected work. Pola’s role varies by film. Fees are for new projects.','أعمال مختارة. دور بولا بيختلف من فيلم للتاني، والأسعار للمشروعات الجديدة.','作品选。Pola 在每部影片中担任的工作不同，报价适用于新项目。')}</p></div>
 <div class="pitch-offer"><ul>{''.join(f'<li>{x}</li>' for x in lines)}</ul>
-<p class="pitch-fee">{starts}<b dir="ltr">{fee(code)}</b>{tail} <span>{unit}</span></p>
+<p class="pitch-fee">{starts}<b dir="ltr">{fee(code)}</b>{tail} <span>{unit}</span>{first}</p>
+<p class="pitch-extra">{t('Crew, equipment, VAT and travel are extra.','الطاقم والمعدات والضريبة والسفر بيتحسبوا لوحدهم.','人员、器材、增值税及差旅另计。') if code == 'service' else t('VAT, travel and approved third-party costs are extra.','الضريبة والسفر وأي تكلفة خارجية متفق عليها بيتحسبوا لوحدهم.','增值税、差旅及经确认的第三方费用另计。')}</p>
 <div class="pitch-go"><a class="solid" href="{route('contact')}?type={kind}">{t('Send your brief','ابعت تفاصيل مشروعك','提交项目需求')}</a><a class="line" href="https://wa.me/201222207815?text={note}" target="_blank" rel="noopener noreferrer">{t('Ask on WhatsApp','اسأل على واتساب','WhatsApp 咨询')}</a></div></div></div>''')
         body += f'''<section class="pitch" id="start"><fieldset><legend>{t('What are you filming?','عايز تصوّر إيه؟','您想拍什么？')}</legend><div class="pitch-picks">{''.join(radios)}</div>
 {''.join(panels)}</fieldset><p class="pitch-note">{t('Indicative fees in USD. A written estimate confirms the scope, schedule and external costs.','أسعار استرشادية بالدولار. عرض السعر المكتوب بيأكد نطاق الشغل والمواعيد والتكاليف الخارجية.','美元参考价。具体范围、档期及外部费用以书面报价为准。')} <a href="{route('rates')}">{t('All fees and terms','كل الأسعار والشروط','全部报价与条款')}</a></p></section>'''
