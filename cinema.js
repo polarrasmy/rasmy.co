@@ -1,0 +1,234 @@
+(() => {
+  'use strict';
+  const $ = (q, parent = document) => parent.querySelector(q);
+  const all = (q, parent = document) => [...parent.querySelectorAll(q)];
+  const programme = $('#work.programme');
+  if (!programme) return;
+  const grid = $('#collection');
+  const tiles = all('.still', grid);
+  const byId = new Map(tiles.map(tile => [tile.dataset.id, tile]));
+  const query = $('#query');
+  const kinds = all('[data-kind]');
+  const front = programme.dataset.front === '1';
+  const modal = $('#cinema');
+  const projection = $('.projection');
+  const lucky = $('.lucky');
+  const strip = $('.billboard');
+  const manual = $('.copymanual');
+  const copying = $('#copy-link');
+  const label = $('span', copying);
+  const copyText = label.textContent;
+  const buttons = all('.slide-pick');
+  const frames = all('.feature');
+  const initial = new URL(location.href);
+  let genre = 'all', view = 'tiles', slide = 0;
+  let active, queue, matches = tiles, restore, timer, lastRandom, expanded = false;
+  function cycle(n) {
+    slide = (n + frames.length) % frames.length;
+    frames.forEach((frame, number) => {
+      frame.inert = slide !== number;
+      if (number === slide) frame.removeAttribute('aria-hidden');
+      else frame.setAttribute('aria-hidden','true');
+      buttons[number].setAttribute('aria-pressed',String(slide === number));
+    });
+    $('.counter b').textContent = String(slide+1).padStart(2,'0');
+  }
+  buttons.forEach((button,i) => button.addEventListener('click', () => cycle(i)));
+  all('[data-step]').forEach(button => button.addEventListener('click', () => cycle(slide + Number(button.dataset.step))));
+  if (strip) {
+    let start;
+    strip.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    strip.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 60 && Math.abs(dx)>2*Math.abs(dy)) cycle(slide+(dx<0?1:-1));
+      start = null;
+    }, {passive:true});
+  }
+  // A broken thumbnail must never disable a project. Keep its actual title as the fallback.
+  all('.poster img').forEach(img => {
+    const retry = () => {
+      const smaller = img.dataset.smaller;
+      if (smaller) {
+        delete img.dataset.smaller;
+        img.src = smaller;
+      } else img.hidden = true;
+    };
+    img.addEventListener('error',retry);
+    if (img.complete && !img.naturalWidth) retry();
+  });
+  const norm = str => str.normalize('NFKD').toLowerCase()
+    .replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g,'')
+    .replace(/[ىی]/g,'ي').replace(/ة/g,'ه')
+    .replace(/[٠-٩]/g,n => String(n.charCodeAt(0)-1632))
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const searchMap = new Map(tiles.map(tile => [tile, norm([
+    tile.dataset.keywords, tile.dataset.year, tile.dataset.id, $('.genre',tile).textContent
+  ].join(' '))]));
+  function writeUrl(id, push = false) {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries({
+      film:id, genre:genre === 'all'?'':genre, q:query.value.trim(), view:view === 'list'?view:''
+    })) value ? url.searchParams.set(key,value) : url.searchParams.delete(key);
+    if (url.href !== location.href) {
+      try {
+        if (push) history.pushState({screening:true}, '', url);
+        else history.replaceState(history.state, '', url);
+      } catch {} // Files opened locally can disallow history writes.
+    }
+    all('[data-locale]').forEach(link => {
+      if (link.dataset.preview) return;
+      link.search = url.search;
+      link.hash = url.hash;
+    });
+  }
+  function filter(update = true) {
+    const parts = norm(query.value).split(/\s+/);
+    matches = tiles.filter(tile => {
+      const visible = (genre === 'all' || tile.dataset.genre === genre)
+        && parts.every(w => searchMap.get(tile).includes(w));
+      if (!visible) tile.hidden = true;
+      return visible;
+    });
+    const preview = front && !expanded && genre === 'all' && !query.value.trim() && view !== 'list';
+    matches.forEach((tile,i) => { tile.hidden = preview && i >= 9; });
+    $('#found').textContent = matches.length;
+    $('.none').hidden = matches.length !== 0;
+    $('.see-all').hidden = !preview;
+    $('.up').hidden = preview || !matches.length;
+    lucky.disabled = !matches.length;
+    kinds.forEach(b => b.setAttribute('aria-pressed',String(genre===b.dataset.kind)));
+    all('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(view===b.dataset.view)));
+    grid.classList.toggle('as-list',view==='list');
+    if (update) writeUrl();
+  }
+  $('.jump')?.addEventListener('click', () => {
+    expanded=true;
+    query.value='';
+    genre='all';
+    filter();
+  });
+  function restoreParams() {
+    const params = new URL(location.href).searchParams;
+    genre = kinds.some(b => b.dataset.kind===params.get('genre')) ? params.get('genre') : 'all';
+    view = params.get('view')==='list' ? 'list':'tiles';
+    query.value = (params.get('q') || '').slice(0,96);
+    filter(false);
+    const selected = byId.get(params.get('film'));
+    if (selected) screen(selected, false);
+    else if (modal.open) dismiss(false);
+  }
+  kinds.forEach(b => b.addEventListener('click', () => {
+    genre = b.dataset.kind;
+    expanded = true;
+    filter();
+    b.scrollIntoView({block:'nearest',inline:'nearest'});
+  }));
+  all('[data-view]').forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.view;
+    filter();
+  }));
+  query.addEventListener('input', () => filter());
+  $('#reset').addEventListener('click', () => {
+    query.value = '';
+    expanded = true;
+    genre = 'all';
+    filter();
+    query.focus({preventScroll:true});
+  });
+  function screen(tile, update = true, origin) {
+    const id = tile.dataset.id;
+    const title = $('h3', tile).textContent;
+    const first = !modal.open;
+    if (first) restore = origin || document.activeElement;
+    active = tile;
+    queue = matches.includes(tile) ? matches : tiles;
+    $('#film-name').textContent = title;
+    $('#film-meta').textContent = [$('.genre',tile).textContent,$('.time',tile).textContent].join(' · ');
+    $('#external').href = $('.cue',tile).href;
+    const story = $('#story');
+    story.hidden = !tile.dataset.story;
+    if (!story.hidden) story.href = tile.dataset.story;
+    $('#sequence').textContent = String(queue.indexOf(tile)+1).padStart(2,'0')+' / '+queue.length;
+    all('[data-nav]').forEach(b => b.disabled = queue.length<2);
+    label.textContent = copyText;
+    clearTimeout(timer);
+    manual.hidden = true;
+    const player = document.createElement('iframe');
+    player.title = title;
+    player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';
+    player.allowFullscreen=true;
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    player.src='https://player.vimeo.com/video/'+id+'?autoplay=1&dnt=1&playsinline=1';
+    projection.classList.toggle('tall',tile.dataset.port==='1');
+    if (!update && first) {
+      // A shared URL opens a poster. Contact the Vimeo player only after a gesture.
+      const poster = $('.poster img',tile)?.cloneNode(true);
+      const button = $('#consent').content.firstElementChild.cloneNode(true);
+      button.addEventListener('click',()=>{projection.replaceChildren(player);player.focus()},{once:true});
+      projection.replaceChildren(...(poster?[poster]:[]),button);
+    } else projection.replaceChildren(player);
+    if (first) modal.showModal();
+    if (update) writeUrl(id,first);
+  }
+  function dismiss(update = true) {
+    projection.replaceChildren();
+    modal.close();
+    active = null;
+    if (update) {
+      if (history.state?.screening) history.back();
+      else writeUrl();
+    }
+    if (restore?.isConnected) restore.focus({preventScroll:true});
+  }
+  all('[data-film]').forEach(a => a.addEventListener('click',e => {
+    const item = byId.get(a.dataset.film);
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || !item || !modal.showModal) return;
+    e.preventDefault();
+    screen(item,true,a);
+  }));
+  function move(n) {
+    if (!active || queue.length<2) return;
+    screen(queue[(queue.indexOf(active)+n+queue.length)%queue.length]);
+  }
+  all('[data-nav]').forEach(btn=>btn.addEventListener('click',()=>move(Number(btn.dataset.nav))));
+  lucky.addEventListener('click', () => {
+    const pool = matches.length>1 ? matches.filter(tile => tile!==lastRandom) : matches;
+    if (!pool.length) return;
+    lastRandom = pool[Math.floor(Math.random()*pool.length)];
+    screen(lastRandom, true, lucky);
+  });
+  modal.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
+  $('#exit').addEventListener('click',()=>dismiss());
+  modal.addEventListener('keydown',e => {
+    if (e.target === manual || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key==='ArrowLeft' || e.key==='ArrowRight') {
+      e.preventDefault();
+      move(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  copying.addEventListener('click',async () => {
+    const id = active.dataset.id;
+    const share = location.protocol==='file:' ? 'https://vimeo.com/'+id :
+      new URL('./works.html?film='+id,location.href).href;
+    try {
+      await navigator.clipboard.writeText(share);
+      if (active?.dataset.id!==id) return;
+      label.textContent = copying.dataset.done;
+      clearTimeout(timer);
+      timer = setTimeout(()=>{label.textContent=copyText},1800);
+    } catch {
+      manual.value = share;
+      manual.hidden = false;
+      manual.select();
+    }
+  });
+  window.addEventListener('popstate',restoreParams);
+  restoreParams();
+  if (front && !modal.open && !location.hash && (initial.searchParams.has('q') || initial.searchParams.has('genre'))) {
+    programme.scrollIntoView({behavior:'instant'});
+  }
+})();
