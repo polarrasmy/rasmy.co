@@ -78,7 +78,14 @@
       'unit-studio': ['social', t('RASMY Studio', 'استوديو رسمي', 'RASMY 创意工作室')],
       'unit-digital': ['web', t('RASMY Digital', 'رسمي ديجيتال', 'RASMY 数字体验')],
       'unit-labs': ['labs', t('RASMY Labs', 'معمل رسمي', 'RASMY 实验室')],
-      'unit-products': ['product', t('RASMY Products', 'منتجات رسمي', 'RASMY 软件产品')]
+      'unit-products': ['product', t('RASMY Products', 'منتجات رسمي', 'RASMY 软件产品')],
+      automotive: ['auto', t('Films and pictures for vehicles', 'أفلام وصور للعربيات', '车辆影片与图片')],
+      agencies: ['other', t('Agency or production house', 'وكالة أو شركة إنتاج', '代理商或制作公司')],
+      pricing: ['other', t('Asked for a quote', 'طلب عرض سعر', '申请报价')],
+      'breakdown-light-cut': ['film', t('Headlamp to stage light', 'من الفانوس لكشّاف المسرح', '从车灯到舞台灯')],
+      'breakdown-haval': ['auto', t('HAVAL in five shots', 'HAVAL في ٥ لقطات', '哈弗的五个镜头')],
+      'breakdown-morshedy': ['film', t('Morshedy event film', 'فيلم حفل المرشدي', 'Morshedy 活动影片')],
+      'breakdown-ai-vehicle': ['ailab', t('AI vehicle check', 'مراجعة عربية بالذكاء الاصطناعي', 'AI 车辆检查')]
     };
     const query = new URLSearchParams(location.search);
     function single(key) {

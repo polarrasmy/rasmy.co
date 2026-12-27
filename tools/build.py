@@ -4,7 +4,7 @@ from pathlib import Path
 from html import escape as e
 import json, re
 import sys, group, king, units
-import cinema, motion
+import cinema, motion, making
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'tools'/'pages'
 ROOT=ROOT/'dist' if (ROOT/'dist'/'RASMY.svg').exists() else ROOT
@@ -50,7 +50,7 @@ def nav(name):
  <div class="navend">{motion.toggle(L) if name!='index' else ''}{languages(name)}
  {link('plan',L('Start a project','ابدأ مشروعك'),'ncta')}<button type="button" id="menu" aria-controls="nav" aria-expanded="false">{L('Menu','القائمة')} <i></i></button></div></header>'''
 def foot(name):
- links=''.join(f'<a href="{route(k)}">{v}</a>' for k,v in NAV+[('collections',L('Collections','المجموعات','影单')),('unit-products',L('Products','المنتجات','产品')),('services',L('Production','الإنتاج','制片')),('plan',L('Plan a project','خطّط لمشروعك','项目规划')),('contact',L('Project brief','طلب مشروع')),('privacy',L('Privacy','الخصوصية'))])
+ links=''.join(f'<a href="{route(k)}">{v}</a>' for k,v in NAV+[('collections',L('Collections','المجموعات','影单')),('unit-products',L('Products','المنتجات','产品')),('services',L('Production','الإنتاج','制片')),('automotive',L('Vehicles','العربيات','车辆')),('agencies',L('Agencies','الوكالات','代理商')),('pricing',L('Pricing','التسعير','报价')),('guides',L('Guides','أدلة','指南')),('plan',L('Plan a project','خطّط لمشروعك','项目规划')),('contact',L('Project brief','طلب مشروع')),('privacy',L('Privacy','الخصوصية'))])
  return f'''<footer id="contact"><div class="frow"><div>{tag(L('NEW PROJECTS','مشروعات جديدة'))}<h2><a href="{route('contact')}">{L('Talk to Pola','اتكلم مع بولا')} <span class="arrow">↗</span></a></h2></div>
  <div class="channels"><a dir="ltr" href="mailto:pola@rasmy.co">pola@rasmy.co</a></div></div>
  <div class="fnav">{links}</div><div class="bottom"><a href="{route('index')}">{mark()}</a><span>© 2026 RASMY</span><a href="https://vimeo.com/polarasmy">Vimeo ↗</a><a href="https://www.instagram.com/polarasmy/">Instagram ↗</a><a href="https://www.behance.net/PolaRasmy">Behance ↗</a><a href="https://www.linkedin.com/in/polarasmy">LinkedIn ↗</a></div></footer>'''
@@ -73,10 +73,10 @@ def page(name,title,desc,body,og='section1-image.webp',dark=False,extra=''):
 </head><body class="{'overlay' if dark else 'inside'} {name}">{nav(name)}<main id="main" tabindex="-1">{body}</main>{foot(name)}</body></html>'''
  for symbol,cls in [('↗','out'),('→','right'),('←','left'),('↓','down')]:
   doc=doc.replace(symbol,'<span class="icon '+cls+'" aria-hidden="true"></span>')
- doc=re.sub(r'((?:href|src)="/[a-z-]+\.(?:css|js))(?:\?v=[^"]*)?"',r'\1?v=rg26a"',doc)
- doc=doc.replace('/cinema.js?v=rg26a','/cinema.js?v=rg26b')
+ doc=re.sub(r'((?:href|src)="/[a-z-]+\.(?:css|js))(?:\?v=[^"]*)?"',r'\1?v=rg27a"',doc)
+ doc=doc.replace('/cinema.js?v=rg27a','/cinema.js?v=rg26b')
  if name in ('index','projects'):
-  doc=doc.replace('/group.css?v=rg26a','/group.css?v=light1').replace('/group.js?v=rg26a','/group.js?v=light1')
+  doc=doc.replace('/group.css?v=rg27a','/group.css?v=light1').replace('/group.js?v=rg27a','/group.js?v=light1')
  dest=ROOT/(locale if locale!='en' else '')/(name+'.html')
  dest.parent.mkdir(exist_ok=True);dest.write_text(doc);urls.append(url)
 def category(n):
@@ -173,11 +173,12 @@ def build():
  for locale in ('en','ar','zh'):
   arabic=locale=='ar'
   chinese=locale=='zh'
-  NAV=[('projects',L('Work','المشاريع','案例')),('group',L('Teams','الفرق','团队')),('works',L('Films','الأفلام','影片')),('about',L('About','عن رسمي','关于我们'))]
+  NAV=[('projects',L('Work','المشاريع','案例')),('group',L('Teams','الفرق','团队')),('works',L('Films','الأفلام','影片')),('breakdowns',L('How it’s made','إزاي اتعملت','制作解析')),('about',L('About','عن رسمي','关于我们'))]
   services()
   group.render(sys.modules[__name__])
   units.render(sys.modules[__name__])
   king.render(sys.modules[__name__])
+  making.render(sys.modules[__name__])
   archive()
   motion.collections(locale,posters,route,L,page)
   motion.newfilms(locale,posters,route,L,page,brief)

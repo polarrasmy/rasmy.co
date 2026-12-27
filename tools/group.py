@@ -1,5 +1,6 @@
 """RASMY Group."""
 import motion
+import making
 from html import escape as e
 
 def credit(L):
@@ -42,7 +43,7 @@ def render(b):
   return f'''<section class="g-match g-part"><div class="g-matchcopy">{title("03",L("Follow the light","امشي ورا النور","跟着光走"))}
   <p>{L('We cut from a headlamp to a stage light. Drag the line to compare the frames, then play the cut at full speed.','قصّينا من فانوس العربية لكشّاف المسرح والنور في نفس مكانه. حرّك الفاصل عشان تقارن الكادرين، وبعدها شوف النقلة بسرعتها.','摄影棚里的车灯与人群上方的聚光灯。拖动分界线对比画面，再播放剪辑片段。')}</p>
   <button class="g-play playcut" type="button"><i></i><span>{L("Play the cut","شغّل النقلة","播放转场")}</span> <small dir="ltr">00:03</small></button>
-  <div class="g-links">{A('case-haval',cases[1][1])}{A('case-morshedy',cases[2][1])}</div></div>
+  <div class="g-links">{A('breakdown-light-cut',L('See how it was cut','شوف القطع اتعمل إزاي','查看剪辑解析'))}{A('case-haval',cases[1][1])}{A('case-morshedy',cases[2][1])}</div></div>
   <figure class="g-compare" dir="ltr">{I('beam.jpg','HAVAL Jolion Pro')}{I('rig.jpg','Morshedy Group','g-first')}<i><b>‹ &nbsp; ›</b></i><input aria-label="{L("Compare the two shots","قارن بين اللقطتين","对比两个镜头")}" type="range" min="0" max="100" value="50"><figcaption><span>MORSHEDY</span><span>HAVAL</span></figcaption><video muted playsinline preload="none" aria-hidden="true" data-file="/match.mp4"></video></figure></section>'''
  archive=L('Film archive','أرشيف الأفلام','影片库')
  def programme():
@@ -61,8 +62,12 @@ def render(b):
   <div class="g-console">
   <a class="g-down" href="#teams">{L('Explore the teams','شوف الفرق','探索团队')} ↓</a>{motion.toggle(L)}</div>
   </section>'''
- home=key()+directory()+casegrid()+match()+programme()+cities()
- b.page('index',L('Group · Films, brands and digital products','مجموعة رسمي للأفلام والهويّات والمنتجات الرقمية','集团 · 影片、品牌与数字产品'),purpose,home,'opening.jpg?v=light1',True)
+ guides=making.guide_titles(b)
+ def reading():
+  rows=''.join(f'<a href="{R(k)}" class="g-team"><b>{t}</b><span>{d}</span><i>↗</i></a>' for k,(t,d) in guides.items())
+  return f'''<section class="g-read">{title("06",L('Before you ask for a quote','قبل ما تطلب عرض سعر','询价之前'))}<div class="g-directory">{rows}</div></section>'''
+ home=key()+directory()+casegrid()+match()+programme()+cities()+reading()
+ b.page('index',L('Group · Films, brands and digital products','مجموعة رسمي للأفلام والهويّات والمنتجات الرقمية','集团 · 影片、品牌与数字产品'),purpose,home,'opening.jpg?v=light1',True,making.CSS)
  b.page('group',L('Our teams','فرق رسمي','团队'),purpose,mast('01',tcopy,purpose)+directory(True)+cities(),'about.webp')
  projects=L('Three projects up close','تلات مشاريع عن قرب','深入三个项目')
  intro=L('A website and social channels for King Long Egypt, alongside two camera and editing assignments from Pola Rasmy’s portfolio.','شغل رسمي الرقمي والسوشيال لكينج لونج مصر، ومعاه مشروعين تصوير ومونتاج من أرشيف بولا رسمي.','RASMY 为金龙埃及制作的网站与社交内容，以及 Pola Rasmy 受托拍摄与剪辑的两部作品。')
