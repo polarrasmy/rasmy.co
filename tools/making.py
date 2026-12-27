@@ -14,6 +14,7 @@ CSS = '<link rel="stylesheet" href="/making.css">'
 JS = '<script defer src="/making.js"></script>'
 CHECKED = ('27 December 2026', '27 ديسمبر 2026', '2026 年 12 月 27 日')
 SRC = {
+    'egypt': 'https://aelaany.com/ar/blog/video-ad-cost-egypt/',
     'saudi': 'https://fastdigital.pages.dev/blog/video-production-cost-saudi-arabia/',
     'cgi': 'https://highendvfx.com/cgi-video-cost/',
     'gwm': 'https://cloud.google.com/customers/gwm',
@@ -33,6 +34,10 @@ def eastern(text):
     return ''.join(parts)
 
 
+def N(b, n):
+    return b.L(str(n), eastern(str(n)), str(n))
+
+
 def T(b, en, ar, zh):
     return b.L(en, eastern(ar), zh)
 
@@ -47,8 +52,8 @@ def guide_titles(b):
               '我们能查到的公开价格、影响报价的因素，以及应当写进合同的内容。')),
         'guide-shoot-cgi-ai': (
             L('Shoot it, build it in 3D or use AI?', 'تصوير ولا 3D ولا ذكاء اصطناعي؟', '实拍、三维还是 AI？'),
-            L('Three ways to put a vehicle on screen, and which shots each one is safe for.',
-              'تلات طرق تعرض بيها عربية، وكل طريقة آمنة لأنهي لقطات.',
+            L('Three ways to put a vehicle on screen, and which shots each one suits.',
+              'تلات طرق تعرض بيها عربية، وكل طريقة تنفع لأنهي لقطات.',
               '呈现车辆的三种方式，以及各自适合的镜头。')),
         'guide-30-second-car-film': (
             L('How a 30-second car film is made', 'فيلم عربية 30 ثانية بيتعمل إزاي', '30 秒汽车短片是怎样制作的'),
@@ -65,6 +70,18 @@ def render(b):
     home = 'https://rasmy.co'
     titles = guide_titles(b)
     checked = L(*CHECKED)
+
+    # Search titles and descriptions where the visible heading is too short to stand alone.
+    seo = {
+        'breakdowns': (L('Film breakdowns, shot by shot', 'تحليل أفلامنا لقطة بلقطة', '影片逐镜头解析'),
+                       L('Move through HAVAL, Morshedy and King Long clips frame by frame. See the brightness graph, the cut points and how an AI vehicle is checked.', 'اتحرك في لقطات HAVAL والمرشدي وكينج لونج كادر كادر. شوف رسم الإضاءة وأماكن القطع وإزاي بنراجع عربية معمولة بالذكاء الاصطناعي.', '逐帧浏览哈弗、Morshedy 和金龙片段，查看亮度曲线、剪辑点，以及如何检查 AI 生成的车辆。')),
+        'pricing': (L('Video production pricing in Egypt', 'تسعير إنتاج الفيديو في مصر', '埃及视频制作报价方式'),
+                    L('How RASMY quotes films, websites and social content: by project, month or day. Six things that change the price and what every quote states.', 'إزاي رسمي بتسعّر الأفلام والمواقع والسوشيال: بالمشروع أو بالشهر أو باليوم. ستة حاجات بتغيّر السعر، وإيه المكتوب في كل عرض.', 'RASMY 如何为影片、网站和社交内容报价：按项目、按月或按天。影响价格的六个因素，以及每份报价包含的内容。')),
+        'guides': (L('Car commercial guides: cost, CGI and AI', 'أدلة إعلانات العربيات: التكلفة والـCGI والذكاء الاصطناعي', '汽车广告指南：费用、CGI 与 AI'),
+                   L('Three guides for car and van marketers in Egypt: what a commercial costs, when to shoot or use CGI or AI, and how 30 seconds are made.', 'تلات أدلة لتسويق العربيات في مصر: الإعلان بيتكلف كام، وإمتى تصوّر أو تستخدم CGI أو ذكاء اصطناعي، والـ30 ثانية بتتعمل إزاي.', '面向埃及汽车营销的三份指南：广告费用，何时选择实拍、CGI 或 AI，以及 30 秒短片的制作过程。')),
+        'guide-shoot-cgi-ai': (L('Car films: shoot, CGI or AI?', 'إعلان العربية: تصوير ولا CGI ولا ذكاء اصطناعي؟', '汽车影片：实拍、CGI 还是 AI？'),
+                               L('Compare filming, 3D and AI for cars, vans and buses: what each needs, the main risk, and the shots it suits.', 'مقارنة بين التصوير والـ3D والذكاء الاصطناعي للملاكي والفان والأتوبيس: كل طريقة محتاجة إيه، وأكبر خطر فيها، وتنفع لأنهي لقطات.', '比较轿车、厢式车和客车的实拍、三维与 AI：各自所需资料、主要风险以及适合的镜头。')),
+    }
 
     # ---- small parts -------------------------------------------------------
     def out(key, text):
@@ -117,6 +134,7 @@ def render(b):
         return f'<div class="mk-end"><a class="mk-cta" href="{R("contact")}?{query}">{cta}</a>{extra}</div>'
 
     def page(name, title, desc, body, og, data=(), js=False):
+        title, desc = seo.get(name, (title, desc))
         trailing = CSS + (JS if js else '') + ld(*data)
         b.page(name, title, re.sub('<[^>]+>', '', desc), f'<article class="mk mk-{name}"><div class="mk-wrap">{body}</div></article>', og, extra=trailing)
 
@@ -132,16 +150,16 @@ def render(b):
         line = ' '.join(f'{px:.1f},{py:.1f}' for px, py in pts)
         cuts = ''.join(f'<path class="cut" d="M{f / (n - 1) * 1000:.1f} 0V100"/>' for f, _, _ in shots[1:])
         ends = [s[0] for s in shots[1:]] + [n]
-        buttons = ''.join(f'<button type="button" style="--n:{e - s[0]}" aria-pressed="false" aria-label="{escape(s[1])}, {e - s[0]} {L("frames", "كادر", "帧")}">{e - s[0]}'
+        buttons = ''.join(f'<button type="button" style="--n:{e - s[0]}" aria-pressed="false" aria-label="{escape(s[1])}, {e - s[0]} {L("frames", "كادر", "帧")}">{N(b, e - s[0])}'
                           f'<span> {L("frames", "كادر", "帧")}</span></button>' for s, e in zip(shots, ends))
         cur = max(i for i, s in enumerate(shots) if s[0] <= start)
         data = json.dumps({'fps': 25, 'y': y, 's': shots, 'start': start}, ensure_ascii=False).replace('</', '<\\/')
         return f'''<div class="mk-reader-box"><div class="mk-reader">
           <div class="mk-screen"><img src="/{poster}" alt="" width="1280" height="720"><video muted playsinline preload="none" data-src="/scrub-{clip}.mp4" aria-hidden="true"></video>{'<i class="mk-cross" aria-hidden="true"></i>' if cross else ''}</div>
-          <div class="mk-side"><div class="mk-now"><h3>{shots[cur][1]}</h3><p>{shots[cur][2]}</p></div>
-          <dl class="mk-dials"><div><dt>{L("Frame", "الكادر", "帧")}</dt><dd dir="ltr"><span data-f>{start + 1}</span><small> / {n}</small></dd></div>
-          <div><dt>{L("Time", "الوقت", "时间")}</dt><dd dir="ltr" data-t>{start // 25:02d}:{start % 25:02d}</dd></div>
-          <div><dt>{L("Brightness", "شدة النور", "亮度")}</dt><dd dir="ltr"><span data-y>{round(y[start])}</span><small>%</small></dd></div></dl></div></div>
+          <div class="mk-side"><div class="mk-now" aria-live="polite"><h3>{shots[cur][1]}</h3><p>{shots[cur][2]}</p></div>
+          <dl class="mk-dials"><div><dt>{L("Frame", "الكادر", "帧")}</dt><dd dir="ltr"><span data-f>{N(b, start + 1)}</span><small> / {N(b, n)}</small></dd></div>
+          <div><dt>{L("Time", "الوقت", "时间")}</dt><dd dir="ltr" data-t>{N(b, f"{start // 25:02d}")}:{N(b, f"{start % 25:02d}")}</dd></div>
+          <div><dt>{L("Brightness", "شدة النور", "亮度")}</dt><dd dir="ltr"><span data-y>{N(b, round(y[start]))}</span><small>%</small></dd></div></dl></div></div>
           <div class="mk-graph" style="--at:{start / (n - 1) * 100:.2f}%"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 100L{line.replace(' ', 'L')}L1000 100Z"/>{cuts}<polyline class="trace" points="{line}"/></svg>
           <i class="mk-head" aria-hidden="true"></i><input type="range" min="0" max="{n - 1}" value="{start}" disabled aria-label="{L("Move through the clip frame by frame", "اتحرك في اللقطة كادر كادر", "逐帧浏览片段")}"></div>
           <div class="mk-shots">{buttons}</div>
@@ -160,9 +178,9 @@ def render(b):
     cards = [
         ('breakdown-light-cut', 'match', 'beam.jpg',
          L('A headlamp becomes a stage light', 'فانوس عربية بقى كشّاف مسرح', '车灯变成舞台灯'),
-         L('91% bright to 34% bright in one frame, and the light never leaves the middle of the screen.',
-           'النور نزل من 91% لـ34% في كادر واحد، ومركزه فضل في نص الشاشة.',
-           '一帧之间，画面亮度从 91% 降到 34%，光点始终在画面中央。')),
+         L('91% bright to 34% in one frame, with the light in the same place on both sides of the cut.',
+           'النور نزل من 91% لـ34% في كادر واحد، وهو في نفس المكان قبل القطع وبعده.',
+           '一帧之间亮度从 91% 降到 34%，剪辑点前后光点位置相同。')),
         ('breakdown-haval', 'haval', 'blue.jpg',
          L('HAVAL Jolion Pro in five shots', 'HAVAL Jolion Pro في 5 لقطات', '哈弗 Jolion Pro 的五个镜头'),
          L('Six seconds of a studio film, shot by shot.', '6 ثواني من فيلم الاستوديو، لقطة لقطة.', '六秒棚拍短片，逐个镜头来看。')),
@@ -176,7 +194,7 @@ def render(b):
            '车灯、车门、车轮、保险杠。先逐个部件检查，再看整幅画面。')),
     ]
     lead = L('Four short clips, opened up. Move through them one frame at a time and see where the cut falls.',
-             'أربع لقطات قصيرة مفتوحين قدامك. اتحرك فيهم كادر كادر وشوف القطع حصل فين.',
+             'أربع لقطات قصيرة مفتوحة قدامك. اتحرك فيهم كادر كادر وشوف القطع حصل فين.',
              '拆开四段短片。逐帧浏览，看看剪辑点在哪里。')
     grid = ''.join(f'<a href="{R(s)}"{" class=lead" if not i else ""}><figure>{loop(v, p)}</figure><div><h2>{t}</h2><p>{c}</p></div></a>'
                    for i, (s, v, p, t, c) in enumerate(cards))
@@ -197,15 +215,15 @@ def render(b):
              'لقطة متصورة في استوديو والتانية من فوق جمهور بالليل. القطع بينهم ماشي لأن النور ثابت مكانه.',
              '一个镜头在摄影棚拍摄，另一个在夜晚的人群上空。剪辑成立，是因为光的位置没有变。')
     shots = [[0, L('HAVAL headlamp', 'فانوس HAVAL', '哈弗车灯'),
-              L('The flare grows for 33 frames until the car is gone. The screen reaches 91% brightness.', 'الوهج بيكبر على مدار 33 كادر لحد ما العربية تختفي. نور الشاشة بيوصل 91%.', '光晕在 33 帧里不断扩大，直到车身消失，画面亮度达到 91%。')],
+              L('The flare grows for 33 frames until it covers most of the lamp. The screen reaches 91% brightness.', 'الوهج بيكبر على مدار 33 كادر لحد ما يغطي أغلب الفانوس. نور الشاشة بيوصل 91%.', '光晕在 33 帧里不断扩大，盖住大半个车灯，画面亮度达到 91%。')],
              [33, L('Morshedy stage light', 'كشّاف مسرح المرشدي', 'Morshedy 舞台灯'),
               L('The next frame is a night shot at 34%. Your eye is already on the lamp, so it finds the stage first.', 'الكادر اللي بعده لقطة ليل بنسبة 34%. عينك أصلًا على النور، فأول حاجة بتشوفها المسرح.', '下一帧是亮度 34% 的夜景。视线已经停在光点上，最先看到的就是舞台。')]]
     body = head([('projects', L('Work', 'المشاريع', '案例')), first], title, lead)
     body += reader('match', 'cut-frame.jpg', shots, measured, 30, True)
     body += '<section class="mk-sec"><div class="mk-figures">' + ''.join(f'<div><b><span class="mk-num">{n}</span></b><p>{t}</p></div>' for n, t in [
-        ('<span dir="ltr">91% → 34%</span>', L('Average brightness on either side of the cut. It is the biggest jump in the clip.', 'متوسط النور قبل القطع وبعده. دي أكبر قفزة في اللقطة كلها.', '剪辑点前后的平均亮度，是整段中最大的一次跳变。')),
-        ('50.3%', L('Horizontal position of the light, in both frames.', 'مكان النور بالعرض في الكادرين.', '两帧中光点的水平位置。')),
-        ('1.1%', L('How far the light shifts vertically, as a share of the frame height.', 'مقدار حركة النور لفوق، من ارتفاع الكادر.', '光点垂直移动的幅度，按画面高度计算。'))]) + '</div></section>'
+        (L('91% → 34%', 'من 91% لـ34%', '91% → 34%'), L('Average brightness on either side of the cut. It is the biggest jump in the clip.', 'متوسط النور قبل القطع وبعده. دي أكبر قفزة في اللقطة كلها.', '剪辑点前后的平均亮度，是整段中最大的一次跳变。')),
+        (L('about 50%', 'حوالي 50%', '约 50%'), L('Horizontal position of the light, in both frames.', 'مكان النور بالعرض في الكادرين.', '两帧中光点的水平位置。')),
+        (L('about 1%', 'حوالي 1%', '约 1%'), L('How far the light shifts vertically, as a share of the frame height.', 'مقدار حركة النور لفوق، من ارتفاع الكادر.', '光点垂直移动的幅度，按画面高度计算。'))]) + '</div></section>'
     body += two(L('Lining up the two frames', 'إزاي الكادرين ركبوا على بعض', '让两帧对齐'),
                 L('Both lights are round, white and flaring, so the eye accepts one for the other. The stage light comes from an aerial shot of the Morshedy event.',
                   'النورين مدوّرين وبيض وفيهم وهج، فالعين بتقبل واحد مكان التاني. كشّاف المسرح من لقطة جوية لحفل المرشدي.',
@@ -227,21 +245,21 @@ def render(b):
              '完整影片为 17 秒竖屏。这段六秒节选包含其中五个镜头。')
     shots = [
         [0, L('The whole front', 'الوش كله', '完整车头'), L('Three-quarter angle. Grille, plate and side are readable before anything gets close.', 'زاوية تلات أرباع. الشبكة واللوحة والجنب واضحين قبل ما نقرّب من أي حاجة.', '斜前方视角。在推近之前，先看清格栅、车牌和侧面。')],
-        [33, L('The headlamp', 'الفانوس', '前灯'), L('Brightness climbs from 61% to 90% in 34 frames. By the end there is only light.', 'النور بيطلع من 61% لـ90% في 34 كادر. في الآخر مفيش غير النور.', '亮度在 34 帧内从 61% 升到 90%，最后只剩下光。')],
-        [67, L('The dial', 'العداد', '仪表'), L('Down to 15%. After the flare, the cabin feels dark and the red needle reads at once.', 'النور نزل لـ15%. بعد الوهج، الكابينة بتبان ضلمة والمؤشر الأحمر بيظهر على طول.', '亮度降到 15%。强光之后，车内显得很暗，红色指针立刻被看见。')],
+        [33, L('The headlamp', 'الفانوس', '前灯'), L('Brightness climbs from 54% to 91% in 34 frames, until the flare covers most of the lamp.', 'النور بيطلع من 54% لـ91% في 34 كادر، لحد ما الوهج يغطي أغلب الفانوس.', '亮度在 34 帧内从 54% 升到 91%，光晕盖住了大半个车灯。')],
+        [67, L('The dial', 'العداد', '仪表'), L('Down to 15%. After the flare the cabin feels dark, and the red dial stands out.', 'النور نزل لـ15%. بعد الوهج الكابينة بتبان ضلمة، والعداد الأحمر بيظهر على طول.', '亮度降到 15%。强光之后车内显得很暗，红色表盘格外醒目。')],
         [95, L('Inside the rear lamp', 'جوه الفانوس الخلفي', '尾灯内部'), L('A strip of amber fills the frame. You can’t tell what it is yet.', 'خط كهرماني مالي الكادر. لسه مش باين ده إيه.', '一条琥珀色光带占满画面，还看不出是什么。')],
-        [125, L('The back', 'ضهر العربية', '车尾'), L('Pull out and the strip becomes the rear lamp. The car leaves on its badge.', 'الكادر بيوسع والخط بيطلع الفانوس الخلفي. آخر حاجة بتشوفها اسم العربية.', '画面拉开，光带原来是尾灯。最后停在车标上。')],
+        [125, L('The back', 'ضهر العربية', '车尾'), L('Cut wide, and the strip turns out to be the rear lamp.', 'قطع على لقطة أوسع، والخط بيطلع الفانوس الخلفي.', '切到更宽的画面，原来那条光带是尾灯。')],
     ]
     body = head([('projects', L('Work', 'المشاريع', '案例')), first], title, lead) + reader('haval', 'blue.jpg', shots, measured)
     body += two(L('32 frames a shot', '32 كادر للقطة', '每个镜头 32 帧'),
                 L('The five shots last 33, 34, 28, 30 and 34 frames, so each gets a little over a second. That is long enough to recognise a part and too short to get used to it.',
-                  'اللقطات الخمسة طولهم 33 و34 و28 و30 و34 كادر، يعني كل لقطة ثانية وشوية. وقت يكفي تعرف الجزء ده إيه، ومش كفاية تزهق منه.',
+                  'الخمس لقطات طولهم 33 و34 و28 و30 و34 كادر، يعني كل لقطة ثانية وشوية. وقت يكفي تعرف الجزء ده إيه، ومش كفاية تزهق منه.',
                   '五个镜头分别为 33、34、28、30 和 34 帧，每个一秒多一点。足够认出部件，又不至于看腻。'),
-                L('Look at the graph and you’ll see the order was chosen for light as much as for the car. The brightest shot sits right before the darkest one.',
-                  'بص على الرسم هتلاقي ترتيب اللقطات معمول على النور زي ما هو معمول على العربية. أنور لقطة جاية قبل أضلم لقطة على طول.',
-                  '从曲线可以看出，镜头顺序既考虑了车，也考虑了光。最亮的镜头之后紧接着最暗的。'))
+                L('For this excerpt we put the brightest shot right before the darkest one. You can see the drop in the graph.',
+                  'في الجزء ده حطينا أنور لقطة قبل أضلم لقطة على طول. النزلة باينة في الرسم.',
+                  '在这段节选中，我们把最亮的镜头放在最暗的镜头之前，曲线上能看到骤降。'))
     body += sec(L('What you can see in the studio shots', 'اللي باين في لقطات الاستوديو', '从棚拍镜头中能看到什么'), rows([
-        (L('One warm wall', 'حيطة واحدة دافية', '一面暖色背景'), L('The car is dark blue. A peach backdrop separates its roofline without a rim light on every edge.', 'العربية أزرق غامق. الخلفية الخوخي بتفصل خط السقف من غير ما نحتاج إضاءة على كل حافة.', '车身是深蓝色。蜜桃色背景能勾勒出车顶线条，无需给每条边打轮廓光。')),
+        (L('One warm wall', 'حيطة واحدة دافية', '一面暖色背景'), L('The car is dark blue. A peach backdrop separates its roofline without a rim light on every edge.', 'العربية لونها أزرق غامق. الخلفية الخوخي بتفصل خط السقف من غير ما نحتاج إضاءة على كل حافة.', '车身是深蓝色。蜜桃色背景能勾勒出车顶线条，无需给每条边打轮廓光。')),
         (L('Lamps on camera', 'الفوانيس في الكادر', '车灯入镜'), L('The headlamp is a light source inside the shot, and it is allowed to burn out to white. That white frame is where the next cut can hide.', 'الفانوس مصدر نور جوه اللقطة، وسايبينه يحرق لحد الأبيض. الكادر الأبيض ده هو المكان اللي القطع يستخبى فيه.', '前灯是画面内的光源，任由它过曝到纯白。这一帧白色正好可以藏住下一个剪辑点。')),
         (L('Upright from the start', 'بالطول من الأول', '一开始就是竖屏'), L('It was framed 1080 by 1920. The wide version on this page is a crop, which is why you see parts of the car more than the whole.', 'متصوّر 1080 في 1920. النسخة العريضة هنا مقصوصة منه، عشان كده بتشوف أجزاء أكتر من العربية كلها.', '按 1080×1920 构图拍摄。本页的横幅版本是裁切而来，所以看到的多是局部。')),
     ]))
@@ -253,25 +271,25 @@ def render(b):
     s, _, _, title, _ = cards[2]
     shots = [
         [0, L('The building', 'المبنى', '建筑'), L('Only 11% bright. A few warm triangles tell you how large the place is.', 'نور بنسبة 11% بس. كام مثلث دافي بيعرّفك المكان كبير قد إيه.', '亮度只有 11%。几个暖色三角形就交代了场地的规模。')],
-        [26, L('The arch', 'البوابة', '拱门'), L('We drop to eye level. White curtains, people still small.', 'نزلنا لمستوى العين. ستاير بيضا والناس لسه صغيرة.', '镜头降到平视高度，白色帷幔前，人还很小。')],
+        [26, L('The arch', 'البوابة', '拱门'), L('Down on the ground, looking up through a white arch.', 'نزلنا على الأرض، والكاميرا باصة لفوق من بوابة بيضا.', '回到地面，镜头穿过白色拱门向上仰拍。')],
         [45, L('The guests', 'الضيوف', '来宾'), L('Same white, closer. Four people walk towards us.', 'نفس الأبيض، بس أقرب. أربعة ماشيين ناحيتنا.', '同样的白色，更近一些。四个人向我们走来。')],
-        [66, L('The stage', 'المسرح', '舞台'), L('Back up in the air. This is the longest shot, 42 frames, because the beams need time to sweep.', 'رجعنا فوق. دي أطول لقطة، 42 كادر، لأن خطوط النور محتاجة وقت تلف.', '再次升到空中。这是最长的镜头，42 帧，因为光束需要时间扫过。')],
-        [108, L('A smile', 'ابتسامة', '一个笑容'), L('Sixteen frames, about two thirds of a second.', '16 كادر، حوالي تلتين ثانية.', '16 帧，约三分之二秒。')],
-        [124, L('The drummer', 'الطبّال', '鼓手'), L('Out on the beat.', 'خرجنا مع الإيقاع.', '随着鼓点结束。')],
+        [66, L('The stage', 'المسرح', '舞台'), L('Back up in the air. This is the longest shot, at 41 frames.', 'رجعنا فوق. دي أطول لقطة، 41 كادر.', '再次升到空中。这是最长的镜头，共 41 帧。')],
+        [107, L('A smile', 'ابتسامة', '一个笑容'), L('Sixteen frames, about two thirds of a second.', '16 كادر، حوالي تلتين ثانية.', '16 帧，约三分之二秒。')],
+        [123, L('The drummer', 'الطبّال', '鼓手'), L('Out on the beat.', 'خرجنا مع الإيقاع.', '随着鼓点结束。')],
     ]
     lead = L('Six shots, from the air above the building to one face in the crowd. The excerpt runs five and a half seconds.',
-             '6 لقطات، من فوق المبنى لوش واحدة وسط الجمهور. الجزء كله خمس ثواني ونص.',
+             '6 لقطات، من فوق المبنى لوش واحد وسط الجمهور. الجزء كله خمس ثواني ونص.',
              '六个镜头，从建筑上空的航拍到人群中的一张脸。节选共五秒半。')
     body = head([('projects', L('Work', 'المشاريع', '案例')), first], title, lead) + reader('morshedy', 'gold.jpg', shots, measured)
     body += two(L('Far, near, far, near', 'بعيد وقريب، وبعيد وقريب', '远、近、远、近'),
-                L('Twice the film goes up to show how big the night is, and twice it comes down to show who was there. The aerials alone would feel empty. The faces alone could be any party.',
-                  'الفيلم بيطلع فوق مرتين عشان يورّيك الليلة كبيرة قد إيه، وبينزل مرتين عشان يورّيك مين كان موجود. اللقطات الجوية لوحدها هتبان فاضية، والوشوش لوحدها ممكن تبقى أي حفلة.',
-                  '影片两次升空展现场面之大，两次落下展现在场的人。只有航拍会显得空，只有人脸则可能是任何一场聚会。'),
+                L('We cut this excerpt for the website. It goes up twice to show the size of the night, and comes down twice to show who was there. Aerials alone would feel empty.',
+                  'الجزء ده قصّيناه للموقع. بيطلع فوق مرتين عشان تشوف حجم الليلة، وبينزل مرتين عشان تشوف مين كان موجود. اللقطات الجوية لوحدها هتبان فاضية.',
+                  '这段节选是为本网站剪辑的：两次升空展现场面，两次落下展现在场的人。只有航拍会显得空。'),
                 L('The graph shows the same pattern in light: dark roof, white arch, then the beam at frame 66.',
                   'نفس الحكاية باينة في رسم النور: سطح ضلمة، بوابة بيضا، وبعدها الكشّاف عند الكادر 66.',
                   '亮度曲线也是同样的节奏：暗的屋顶、白色拱门，然后是第 66 帧的光束。'))
     body += sec(L('For your own event', 'لو عندك حدث', '如果您有活动要拍'), rows([
-        (L('Send the running order', 'ابعت جدول الليلة', '提供流程表'), L('We mark the three or four moments that happen once and put a camera on each.', 'بنعلّم على التلات أو أربع لحظات اللي بيحصلوا مرة واحدة، ونحط كاميرا على كل واحدة.', '标出只发生一次的三四个时刻，每个时刻安排一台摄影机。')),
+        (L('Send the running order', 'ابعت جدول الليلة', '提供流程表'), L('We mark the three or four moments that happen once and put a camera on each.', 'بنعلّم على التلات أو الأربع لحظات اللي بتحصل مرة واحدة، ونحط كاميرا على كل واحدة.', '标出只发生一次的三四个时刻，每个时刻安排一台摄影机。')),
         (L('Ask about the drone early', 'اسأل عن الدرون بدري', '尽早确认航拍'), L('Aerial shots depend on permits and the venue. If they fall through, we need a high position on the ground instead.', 'التصوير الجوي مرتبط بالتصاريح والمكان. لو ما تمّش، محتاجين مكان عالي على الأرض بداله.', '航拍取决于许可和场地。如果无法进行，就需要一个地面高位。')),
     ]))
     body += two(L('Credits', 'مين عمل إيه', '制作信息'), group.credit(b.L))
@@ -285,14 +303,14 @@ def render(b):
              '这段金龙埃及的灯光测试由 AI 生成。买家会拿它与展厅里的实车比较，所以我们逐个部件检查。')
     parts = [
         (1, L('Lamp', 'الفانوس', '车灯'), L('Count the reflectors and follow the outline of the lens. AI tends to invent detail inside a lamp because it looks convincing when lit.', 'بنعدّ العواكس وبنمشي على حدود الزجاج. الذكاء الاصطناعي بيألّف تفاصيل جوه الفانوس لأنها بتبان مقنعة والنور شغال.', '数反光杯，核对灯罩轮廓。灯亮时看起来逼真，AI 常会在灯内编造细节。')),
-        (2, L('Door and stripes', 'الباب والخطوط', '车门与彩条'), L('Which side is the sliding door on? A mirrored frame puts it on the wrong side, and a driver will spot it straight away.', 'الباب الجرّار على أنهي جنب؟ لو الكادر معكوس هيبقى في الناحية الغلط، وأي سواق هياخد باله على طول.', '滑门在哪一侧？画面一旦镜像，门就在错误的一侧，司机一眼就能看出。')),
+        (2, L('Door and stripes', 'الباب والخطوط', '车门与彩条'), L('Follow the stripes across the door gap. They should line up on both sides.', 'امشي مع الخطوط عند فاصل الباب. لازم تكمّل مظبوط على الناحيتين.', '沿着彩条看过门缝，两侧应当对齐。')),
         (3, L('Wheels and floor', 'العجل والأرض', '车轮与地面'), L('The tyre has to touch the floor, and the reflection has to meet it. If there is a gap, the van floats.', 'العجلة لازم تلمس الأرض وانعكاسها يبدأ من نفس النقطة. لو فيه فراغ، العربية هتبان طايرة.', '轮胎必须接触地面，倒影也要与之相连。有空隙，车就像飘着。')),
         (4, L('Bumper and plate', 'الاكصدام ومكان اللوحة', '保险杠与车牌位'), L('The plate bracket is the part of this frame to question. Badges, plates and lettering are compared with a photograph of the real vehicle, and replaced if they differ.', 'مكان اللوحة هو اللي محتاج شك في الكادر ده. الشعار واللوحة والكتابة بنقارنهم بصورة للعربية الحقيقية، ولو مختلفين بنبدّلهم.', '这一帧最值得怀疑的是车牌支架。车标、车牌和文字都要与实车照片对照，不一致就替换。')),
     ]
     body = head([('projects', L('Work', 'المشاريع', '案例')), first], title, lead)
     body += '<div class="mk-check">' + ''.join(f'<figure><img src="/ai-check-{n}.jpg" alt="{escape(t)}" width="832" height="468" {"fetchpriority=high" if n == 1 else "loading=lazy"} decoding="async"><figcaption><h3>{t}</h3><p>{c}</p></figcaption></figure>' for n, t, c in parts) + '</div>'
-    body += two(L('Why parts, and why a score', 'ليه بنراجع بالجزء؟', '为什么按部件检查'),
-                L(f'Volkswagen Group and AWS published the same approach for marketing images. Their system finds each component, then scores it against a reference photo from 1 to 5. {out("vw", "Read how they do it")}.',
+    body += two(L('Why we check part by part', 'ليه بنراجع بالجزء؟', '为什么按部件检查'),
+                L(f'Volkswagen Group and AWS published a similar approach for marketing images. Their system finds each component, then scores it against a reference photo from 1 to 5. {out("vw", "Read how they do it")}.',
                   f'مجموعة فولكس فاجن وAWS نشروا طريقة شبهها لصور التسويق. النظام عندهم بيحدّد كل جزء في العربية ويديله درجة من 1 لـ5 مقارنة بصورة مرجعية. {out("vw", "اقرأ طريقتهم")}.',
                   f'大众汽车集团与 AWS 公布过类似的营销图片检查方法：系统识别每个部件，再与参考照片对比，按 1 到 5 分打分。{out("vw", "查看他们的做法")}。'),
                 L('A score for the whole picture hides the problem. A good background can carry a wrong grille.',
@@ -302,7 +320,7 @@ def render(b):
                 L('To agree on light, mood and framing before a shoot or a 3D build. When a picture has to show the exact specification a customer will receive, we use photographs or a 3D model made from factory data.',
                   'عشان نتفق على الإضاءة والجو والكادر قبل التصوير أو قبل بناء موديل 3D. ولما الصورة لازم توضّح المواصفات اللي العميل هيستلمها بالظبط، بنستخدم صور حقيقية أو موديل 3D مبني على ملفات المصنع.',
                   '用于在实拍或三维制作之前确定光线、氛围和构图。如果画面必须准确呈现客户将收到的配置，我们使用实拍照片或基于工厂数据的三维模型。'),
-                L('Generated pictures on this site are labelled.', 'أي صورة مولّدة على الموقع ده مكتوب عليها إنها مولّدة.', '本站的生成图像均有标注。'))
+                L('The four pictures on this page are AI-generated.', 'الأربع صور اللي في الصفحة دي مولّدة بالذكاء الاصطناعي.', '本页的四张图片均由 AI 生成。'))
     body += end(L('Test a shot', 'جرّب لقطة', '测试一个镜头'), f'type=ailab&amp;ref={s}', ('case-king-long', L('King Long Egypt case', 'مشروع كينج لونج مصر', '金龙埃及案例')), ('guide-shoot-cgi-ai', titles['guide-shoot-cgi-ai'][0]))
     page(s, title, lead, body, 'ai-check-3.jpg', [article(s, title, lead, 'ai-check-3.jpg'), crumbs([first, (s, title)])])
 
@@ -345,9 +363,9 @@ def render(b):
                 L('The exact version and model year, the approved specification sheet, and photos of all four sides. Add CAD or 3D files if the factory shares them.',
                   'النسخة وسنة الموديل بالظبط، وورقة المواصفات المعتمدة، وصور من الأربع نواحي. ولو المصنع بيدّي ملفات CAD أو 3D ابعتها.',
                   '准确的配置和年款、经批准的参数表，以及车辆四面的照片。如工厂提供 CAD 或三维文件，也请一并发送。'),
-                L('Then the date the vehicle arrives and the date you need the film. The gap between those two dates decides the method more often than taste does.',
-                  'وبعدها معاد وصول العربية ومعاد الإعلان. الفرق بين المعادين هو اللي بيحدّد الطريقة في أغلب الأحيان.',
-                  '再告诉我们车辆到达日期和影片交付日期。多数时候，决定制作方式的是这两个日期之间的间隔。'))
+                L('Then the date the vehicle arrives and the date you need the film. The gap between those two dates helps decide the method.',
+                  'وبعدها معاد وصول العربية ومعاد الإعلان. الفرق بين المعادين بيساعدنا نختار الطريقة.',
+                  '再告诉我们车辆到达日期和影片交付日期。两个日期之间的间隔有助于决定制作方式。'))
     body += sec(L('Questions', 'أسئلة', '常见问题'), qa)
     body += end(L('Send the vehicle details', 'ابعت تفاصيل العربية', '提交车辆资料'), 'type=auto&amp;ref=automotive', ('pricing', L('How we price', 'بنسعّر إزاي', '报价方式')), ('guide-car-ad-cost', titles['guide-car-ad-cost'][0]))
     service = {'@context': 'https://schema.org', '@type': 'Service', 'name': title, 'description': lead, 'serviceType': 'Automotive film, CGI and web production',
@@ -373,7 +391,7 @@ def render(b):
     ])
     body = head([('services', L('Services', 'الخدمات', '服务'))], title, lead)
     body += '<div class="mk-figures">' + ''.join(f'<div><h2 style="margin-bottom:14px">{t}</h2><p>{c}</p></div>' for t, c in [
-        (L('By project', 'بالمشروع', '按项目'), L('A film, a website or a launch with a clear end. Fixed scope and a fixed price, agreed before we start. Most first jobs work this way.', 'فيلم أو موقع أو إطلاق له نهاية واضحة. المطلوب ثابت والسعر ثابت، ومتفق عليهم قبل ما نبدأ. أغلب أول شغل بيبقى كده.', '影片、网站或有明确终点的发布项目。开工前确定范围与总价。首次合作多采用这种方式。')),
+        (L('By project', 'بالمشروع', '按项目'), L('A film, a website or a launch with a clear end. Fixed scope and a fixed price, agreed before we start. This suits most first jobs.', 'فيلم أو موقع أو إطلاق له نهاية واضحة. المطلوب ثابت والسعر ثابت، ومتفق عليهم قبل ما نبدأ. ده الأنسب لأغلب أول شغل بينا.', '影片、网站或有明确终点的发布项目。开工前确定范围与总价。首次合作通常适合这种方式。')),
         (L('By month', 'بالشهر', '按月'), L('Social channels, a content calendar or a website that keeps changing. We agree a monthly amount of work and review it with you.', 'سوشيال أو خطة محتوى أو موقع بيتغيّر باستمرار. بنتفق على كمية شغل كل شهر ونراجعها معاك.', '社交账号、内容日历或持续更新的网站。约定每月工作量并共同复盘。')),
         (L('By day', 'باليوم', '按天'), L('Camera, edit or production support for a team that already has its own plan.', 'تصوير أو مونتاج أو تنسيق إنتاج لفريق عنده خطته جاهزة.', '为已有方案的团队提供摄影、剪辑或制片支持。')),
     ]) + '</div>'
@@ -421,9 +439,9 @@ def render(b):
         (L('The campaign website', 'موقع الحملة', '活动网站'), L('Design and code, in Arabic, English and Chinese if you need them.', 'تصميم وبرمجة، بالعربي والإنجليزي والصيني لو محتاج.', '设计与开发，可提供阿语、英语和中文版本。')),
     ])
     body += two(L('We’ve been on your side of it', 'اشتغلنا من نفس المكان', '我们也做过这样的角色'),
-                L(f'Pola filmed and edited the {to("case-haval", "HAVAL")} and {to("case-morshedy", "Morshedy")} films on assignment for other companies. On this site we say so on every page where they appear.',
-                  f'بولا صوّر وعمل مونتاج فيلم {to("case-haval", "HAVAL")} وفيلم {to("case-morshedy", "المرشدي")} بتكليف من شركات تانية، ومكتوب كده في كل صفحة بيظهروا فيها هنا.',
-                  f'Pola 受其他公司委托拍摄并剪辑了{to("case-haval", "哈弗")}和 {to("case-morshedy", "Morshedy")} 影片。在本站，凡出现这两部作品的页面都如实注明。'),
+                L(f'Pola filmed and edited the {to("case-haval", "HAVAL")} and {to("case-morshedy", "Morshedy")} films on assignment for other companies. Each case page says so.',
+                  f'بولا صوّر وعمل مونتاج فيلم {to("case-haval", "HAVAL")} وفيلم {to("case-morshedy", "المرشدي")} بتكليف من شركات تانية، ومكتوب كده في صفحة كل مشروع.',
+                  f'Pola 受其他公司委托拍摄并剪辑了{to("case-haval", "哈弗")}和 {to("case-morshedy", "Morshedy")} 影片。每个案例页都已注明。'),
                 L('The same rule protects you. If your agency made the campaign, we won’t present it as ours.',
                   'نفس القاعدة بتحميك. لو الحملة بتاعة وكالتك، مش هنعرضها على إنها بتاعتنا.',
                   '同样的原则也保护您：如果活动由贵公司主导，我们不会当作自己的作品展示。'))
@@ -449,14 +467,15 @@ def render(b):
     g = GUIDES[0]
     title, lead = titles[g]
     body = head([groot], title, L(
-        f'We looked for an Egyptian production company that publishes its prices and didn’t find one, as of {checked}. Here are the nearest public numbers and how to read the quote you get.',
-        f'دوّرنا على شركة إنتاج مصرية ناشرة أسعارها وما لقيناش، لحد {checked}. دي أقرب أرقام منشورة، وإزاي تقرأ عرض السعر اللي هيوصلك.',
-        f'截至 {checked}，我们没有找到公开价格的埃及制作公司。以下是最接近的公开数据，以及如何看懂收到的报价。'))
+        f'In Egypt, one published estimate runs from EGP 15,000 for a simple social ad to 150,000 and up for TV-level work. Here is what moves the figure, checked {checked}.',
+        f'فيه تقدير منشور في مصر بيبدأ من 15,000 جنيه لإعلان سوشيال بسيط، وبيوصل لـ150,000 وأكتر لمستوى التلفزيون. وده اللي بيحرّك الرقم. راجعنا الأسعار يوم {checked}.',
+        f'在埃及，一份公开估算显示：简单的社交广告 1.5 万埃镑起，电视级制作 15 万埃镑以上。以下是影响价格的因素，核对日期 {checked}。'))
     body += '<div class="mk-figures">' + ''.join(f'<div><b><span class="mk-num">{n}</span></b><p>{t}</p></div>' for n, t in [
+        (L('EGP 150,000 and up', 'من 150,000 جنيه', '15 万埃镑起'), L(f'TV-level production in Egypt, several shoot days, from {out("egypt", "Aelaany’s market estimate")}, 2026. The same page puts a premium brand ad at 50,000–120,000 and a standard social ad at 15,000–35,000.', f'إنتاج بمستوى التلفزيون في مصر وأكتر من يوم تصوير، من {out("egypt", "تقدير وكالة إعلاني للسوق")}، 2026. نفس الصفحة حاطة الإعلان المميز بين 50,000 و120,000، وإعلان السوشيال العادي بين 15,000 و35,000.', f'埃及电视级制作，多个拍摄日，来自 {out("egypt", "Aelaany 的市场估算")}，2026 年。同一页面中，高端品牌广告为 5 万至 12 万，普通社交广告为 1.5 万至 3.5 万。')),
         (L('SAR 40,000–150,000', '40,000–150,000 ريال', '4 万–15 万里亚尔'), L(f'A 30-second TV commercial in Saudi Arabia, from {out("saudi", "Fast Digital’s price guide")}, updated January 2026.', f'إعلان تلفزيون 30 ثانية في السعودية، من {out("saudi", "دليل أسعار Fast Digital")}، محدّث في يناير 2026.', f'沙特一支 30 秒电视广告，来自 {out("saudi", "Fast Digital 价格指南")}，2026 年 1 月更新。')),
         (L('From $25,000', 'من 25,000 دولار', '2.5 万美元起'), L(f'A CGI brand film of 30 to 60 seconds, from {out("cgi", "High End VFX")}. Before tax.', f'فيلم CGI من 30 لـ60 ثانية، من {out("cgi", "High End VFX")}. قبل الضريبة.', f'30 至 60 秒 CGI 品牌短片，来自 {out("cgi", "High End VFX")}，不含税。')),
-        (L('Egypt: no public figure', 'مصر: مفيش رقم منشور', '埃及：无公开数字'), L('Foreign prices tell you the order of size. They aren’t what a Cairo crew charges.', 'أسعار بره بتدّيك فكرة عن الحجم بس. مش هي أسعار فريق في القاهرة.', '国外价格只能说明量级，并不等于开罗团队的收费。')),
     ]) + '</div>'
+    body += f'<p class="mk-note" style="margin-top:24px">{L("These are other companies’ figures. They aren’t RASMY prices.", "دي أرقام شركات تانية، مش أسعار رسمي.", "以上为其他公司的数据，并非 RASMY 的报价。")}</p>'
     body += two(L('Same van, two budgets', 'نفس العربية، ميزانيتين', '同一辆车，两种预算'),
                 L('Take one microbus and one thirty-second film. In the first version it stands in a hall, one person opens the door, and the crew goes home that evening.',
                   'خد ميكروباص واحد وفيلم 30 ثانية. في النسخة الأولى العربية واقفة في قاعة، وواحد بيفتح الباب، والفريق بيروّح في نفس اليوم.',
@@ -523,8 +542,8 @@ def render(b):
         '30 ثانية على 25 كادر في الثانية يعني 750 صورة. كل واحدة فيهم محتاجة تخطيط وإضاءة واختيار ومراجعة.',
         '30 秒、每秒 25 帧，就是 750 幅画面。每一幅都需要规划、布光、挑选和检查。'))
     body += '<div class="mk-figures">' + ''.join(f'<div><b><span class="mk-num">{n}</span></b><p>{t}</p></div>' for n, t in [
-        ('750', L('frames in the film', 'كادر في الفيلم', '帧组成整部影片')),
-        ('≈ 24', L(f'shots, if you cut at the pace of our {to("breakdown-haval", "HAVAL excerpt")}: 32 frames each', f'لقطة، لو قطعت بنفس إيقاع {to("breakdown-haval", "فيلم HAVAL")}: كل لقطة 32 كادر', f'个镜头，若按我们{to("breakdown-haval", "哈弗节选")}的节奏剪辑，每个约 32 帧')),
+        (N(b, 750), L('frames in the film', 'كادر في الفيلم', '帧组成整部影片')),
+        ('≈ ' + N(b, 24), L(f'shots, if you cut at the pace of our {to("breakdown-haval", "HAVAL excerpt")}: 32 frames each', f'لقطة، لو قطعت بنفس إيقاع {to("breakdown-haval", "فيلم HAVAL")}: كل لقطة 32 كادر', f'个镜头，若按我们{to("breakdown-haval", "哈弗节选")}的节奏剪辑，每个约 32 帧')),
         (L('125 h', '125 ساعة', '125 小时'), L('to render once on one machine, if a 3D frame takes ten minutes', 'ريندر على جهاز واحد، لو كادر الـ3D بياخد 10 دقايق', '单机渲染一遍，假设每帧三维画面需十分钟')),
     ]) + '</div>'
     body += sec(L('In order', 'بالترتيب', '制作顺序'), rows([
