@@ -27,9 +27,9 @@ def render(b):
             L("Carousel", "بوست صور", "多图帖子"),
             L("Fifteen people on one shift.", "وردية فيها ١٥ موظف.", "一个班次，15 名员工。"),
             L(
-                "Show the same team beside each model. One person still needs a lift in the King Long 15. The Kingo 16 has a seat to spare.",
-                "نحط نفس الفريق جنب كل موديل. في كينج لونج ١٥ لسه فيه موظف محتاج توصيلة. في كينجو ١٦ هيفضل كرسي فاضي.",
-                "让同一组员工分别试乘两款车。金龙 15 有一人坐不下，换成 Kingo 16 则还剩一个空位。",
+                "Show the same team beside each model. One person still needs a lift in the King Long 15. The Kingo 16 takes all fifteen.",
+                "نحط نفس الفريق جنب كل موديل. في كينج لونج ١٥ لسه فيه موظف محتاج توصيلة. في كينجو ١٦ الـ١٥ كلهم راكبين.",
+                "让同一组员工分别试乘两款车。金龙 15 有一人坐不下，换成 Kingo 16 则 15 人正好坐满。",
             ),
         ),
         (
@@ -52,7 +52,7 @@ def render(b):
     )
     # Show capacity, not a physical seat map. Each label includes the result
     # for assistive technology even when the pictogram is out of view.
-    people = '<i></i>' * 16
+    people = '<i></i>' * 15
     body = f'''
     <article class="kg">
       <header class="kg-head">
@@ -90,11 +90,11 @@ def render(b):
             <input id="kg-15" name="kg-model" type="radio" checked>
             <label for="kg-15">{kl15}<span class="kg-sr">{L("14 passengers and a driver", "١٤ راكب وسواق", "14 位乘客和 1 名司机")}</span></label>
             <input id="kg-16" name="kg-model" type="radio">
-            <label for="kg-16">{ko16}<span class="kg-sr">{L("16 passengers and a driver", "١٦ راكب وسواق", "16 位乘客和 1 名司机")}</span></label>
+            <label for="kg-16">{ko16}<span class="kg-sr">{L("15 passengers and a driver", "١٥ راكب وسواق", "15 位乘客和 1 名司机")}</span></label>
             <div class="kg-count" aria-hidden="true">
               <div class="kg-people">{people}<i class="kg-driver"></i></div>
               <span class="kg-short">{L("14 passengers", "١٤ راكب", "14 位乘客")}</span>
-              <span class="kg-long">{L("16 passengers", "١٦ راكب", "16 位乘客")}</span>
+              <span class="kg-long">{L("15 passengers", "١٥ راكب", "15 位乘客")}</span>
               <span class="kg-plus">{L("+ 1 driver", "+ سواق", "+ 1 名司机")}</span>
             </div>
           </fieldset>

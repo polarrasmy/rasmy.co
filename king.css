@@ -39,7 +39,7 @@
 .kg .kg-people i{display:block;flex:1;aspect-ratio:1/1;border-radius:50%;background:#1a1a1d;transition:flex-grow .46s var(--curve),transform .46s var(--curve),opacity .34s}
 .kg .kg-people .kg-driver{margin-inline-start:3%;background:var(--kg-red)}
 .kg .kg-plus{color:var(--kg-red);margin-inline-start:.3em}
-.kg #kg-15:checked~.kg-count i:is(:nth-child(15),:nth-child(16)){flex-grow:0;opacity:0;transform:scale(.35)}
+.kg #kg-15:checked~.kg-count i:nth-child(15){flex-grow:0;opacity:0;transform:scale(.35)}
 .kg #kg-15:checked~.kg-count .kg-long,.kg #kg-16:checked~.kg-count .kg-short{display:none}
 .kg .kg-social{padding:var(--kg-space) var(--pad) 0}
 .kg .kg-brief{margin-bottom:clamp(30px,4.5vw,78px);grid-template-columns:1fr 1fr}
