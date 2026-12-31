@@ -107,3 +107,11 @@
 .kg .kg-site{padding-top:clamp(12px,2vw,40px)}
 .kg .kg-reel{margin-top:var(--kg-space)}
 
+.kg .kg-numbers{padding:0 var(--pad) clamp(20px,2vw,40px);display:grid;gap:18px}
+.kg .kg-numbers ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--kg-rule)}
+.kg .kg-numbers li{padding-top:clamp(16px,1.8vw,30px);display:grid;gap:8px;align-content:start}
+.kg .kg-numbers b{font-size:clamp(42px,5vw,104px);font-weight:560;letter-spacing:-.045em;line-height:.95;font-variant-numeric:tabular-nums}
+.kg .kg-numbers span{color:var(--dim);font-size:clamp(14px,1.05vw,19px);line-height:1.45;max-width:22ch}
+.kg .kg-live{width:fit-content;font-weight:540;text-decoration:underline;text-underline-offset:4px}
+.kg:lang(ar) .kg-numbers span{line-height:1.8}
+@media(max-width:760px){.kg .kg-numbers ul{grid-template-columns:repeat(2,1fr);row-gap:24px}}

@@ -63,6 +63,17 @@ def render(b):
         <p>{L("Can a team of 15 take one van?", "وردية فيها ١٥ موظف. يركبوا عربية واحدة؟", "15 名员工能同乘一辆车吗？")}</p>
       </header>
 
+      <section class="kg-numbers" aria-label="{L("Project by the numbers", "المشروع بالأرقام", "项目数据")}">
+        <span class="kg-kicker">{L("By the numbers", "المشروع بالأرقام", "项目数据")}</span>
+        <ul>
+          <li><b dir="ltr">38</b><span>{L("pages in each language", "صفحة في كل لغة", "每种语言的页面数")}</span></li>
+          <li><b dir="ltr">3</b><span>{L("languages: Arabic, English, Chinese", "لغات: عربي وإنجليزي وصيني", "种语言：阿拉伯语、英语、中文")}</span></li>
+          <li><b dir="ltr">114</b><span>{L("page addresses in the sitemap", "عنوان صفحة في خريطة الموقع", "站点地图中的页面地址")}</span></li>
+          <li><b dir="ltr">2</b><span>{L("models compared seat by seat", "موديل متقارنين كرسي بكرسي", "款车型逐座对比")}</span></li>
+        </ul>
+        <a class="kg-live" href="https://kinglongegypt.com/v2" rel="noopener">{L("Visit the live site", "شوف الموقع شغّال", "访问上线网站")} <span dir="ltr">kinglongegypt.com</span> ↗</a>
+      </section>
+
 
 
       <section class="kg-site">
