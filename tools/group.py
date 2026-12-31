@@ -39,18 +39,38 @@ def render(b):
   cards=''.join(f'''<a class="g-case g-lift" href="{R('case-'+s)}"><figure>{site if v=="king" else video(v,p)}<span class="g-circ" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{L('M5 19 19 5M6 5h13v13','M19 19 5 5M18 5H5v13','M5 19 19 5M6 5h13v13')}"/></svg></span></figure><small>{lab}</small><h3><bdi>{nm}</bdi></h3><p>{line}</p></a>''' for s,nm,line,lab,v,p in cases)
   return f'''<section class="g-part g-work" id="work">{"" if full else title("02",L("Selected projects","مشاريع مختارة","精选案例"))}<div class="g-casegrid">{cards}</div></section>'''
  def match():
-  return f'''<section class="g-match g-part"><div class="g-matchcopy">{title("03",L("Follow the light","امشي ورا النور","跟着光走"))}
+  return f'''<section class="g-match g-part"><div class="g-matchcopy">{title("04",L("Follow the light","امشي ورا النور","跟着光走"))}
   <p>{L('We cut from a headlamp to a stage light. Drag the line to compare the frames, then play the cut at full speed.','قصّينا من فانوس العربية لكشّاف المسرح والنور في نفس مكانه. حرّك الفاصل عشان تقارن الكادرين، وبعدها شوف النقلة بسرعتها.','摄影棚里的车灯与人群上方的聚光灯。拖动分界线对比画面，再播放剪辑片段。')}</p>
   <button class="g-play playcut" type="button"><i></i><span>{L("Play the cut","شغّل النقلة","播放转场")}</span> <small dir="ltr">00:03</small></button>
   <div class="g-links">{A('case-haval',cases[1][1])}{A('case-morshedy',cases[2][1])}</div></div>
   <figure class="g-compare" dir="ltr">{I('beam.jpg','HAVAL Jolion Pro')}{I('rig.jpg','Morshedy Group','g-first')}<i><b>‹ &nbsp; ›</b></i><input aria-label="{L("Compare the two shots","قارن بين اللقطتين","对比两个镜头")}" type="range" min="0" max="100" value="50"><figcaption><span>MORSHEDY</span><span>HAVAL</span></figcaption><video muted playsinline preload="none" aria-hidden="true" data-file="/match.mp4"></video></figure></section>'''
+
+ def proof():
+  stats=[('2018',L('the year Pola started filming','السنة اللي بولا بدأ يصوّر فيها','Pola 开始拍摄的年份')),
+   ('49',L('films in the archive','فيلم في الأرشيف','部影片收录在影片库')),
+   ('3',L('languages on every page: Arabic, English, Chinese','لغات في كل صفحة: عربي وإنجليزي وصيني','种语言：阿拉伯语、英语、中文')),
+   ('2',L('production bases: Cairo and Shanghai','قاعدتين للتصوير: القاهرة وشنغهاي','个制作基地：开罗与上海'))]
+  cells=''.join(f'<div class="g-stat"><b dir="ltr">{n}</b><span>{t}</span></div>' for n,t in stats)
+  names=['King Long Egypt','HAVAL','SODIC','DAR Global','Morshedy Group','Shkoon']
+  row=''.join(f'<li dir="ltr">{e(n)}</li>' for n in names)
+  apple=f'<a class="g-apple" href="{R("fountain-of-youth")}">{L("Camera department, Egypt unit · Fountain of Youth · Apple TV+","قسم الكاميرا، وحدة مصر · <bdi>Fountain of Youth · Apple TV+</bdi>","摄影组，埃及单元 · Fountain of Youth · Apple TV+")} ↗</a>'
+  note=L('King Long Egypt is a direct client. Some films were made on assignment for production companies.','كينج لونج مصر عميل مباشر. بعض الأفلام اتعملت بتكليف من شركات إنتاج.','金龙汽车埃及为直接客户。部分影片受制作公司委托完成。')
+  return f'''<section class="g-proof" aria-label="{L('RASMY in numbers','رسمي بالأرقام','RASMY 数据')}"><div class="g-stats">{cells}</div>
+  <div class="g-brands"><small>{L('Brands in our films','براندات في أفلامنا','影片中的品牌')}</small><ul>{row}</ul>{apple}<p>{note}</p></div></section>'''
+ def process():
+  steps=[(L('Send one brief','ابعت التفاصيل مرة واحدة','提交一次需求'),L('Pick the services you need on one form. No calls needed to start.','اختار الخدمات اللي محتاجها في فورم واحد. مش لازم مكالمة عشان نبدأ.','在一张表单里选择所需服务，无需先通话。')),
+   (L('One estimate','عرض سعر واحد','一份报价'),L('We confirm the details that change the cost, then send one estimate that covers every team.','بنتفق على التفاصيل اللي بتفرق في التكلفة، وبعدين نبعت عرض واحد لكل الفرق.','确认影响成本的细节后，发送一份涵盖所有团队的报价。')),
+   (L('Make it','التنفيذ','制作'),L('Filming, design and development run side by side, with Pola as your single contact.','التصوير والتصميم والبرمجة ماشيين مع بعض، وبولا هو الشخص الوحيد اللي بتتواصل معاه.','拍摄、设计与开发同步推进，Pola 是您唯一的对接人。')),
+   (L('Hand over','التسليم','交付'),L('You receive the final files, and access to the sites and accounts we set up for you.','بتستلم الملفات النهائية، والدخول على المواقع والحسابات اللي عملناها لك.','交付最终文件，以及我们为您搭建的网站和账号的访问权限。'))]
+  li=''.join(f'<li><small dir="ltr">0{i}</small><h3>{t}</h3><p>{d}</p></li>' for i,(t,d) in enumerate(steps,1))
+  return f'''<section class="g-part g-process">{title("03",L("How a project runs","المشروع بيمشي إزاي","项目如何推进"))}<ol class="g-steps">{li}</ol><div class="g-below"><p>{purpose}</p>{go("plan",make_label)}</div></section>'''
  archive=L('Film archive','أرشيف الأفلام','影片库')
  def programme():
   siwa=[('867574295',L('Let’s Go to Siwa · 01','يلا نروح سيوة · ٠١','去锡瓦吧 · 01')),('869741265',L('Let’s Go to Siwa · 02','يلا نروح سيوة · ٠٢','去锡瓦吧 · 02'))]
   cards=''.join(f'''<a href="{R(motion.route_name(k,b.posters))}" class="g-set g-lift"><figure data-motion="{k}">{motion.box(k,b.posters)}<span class="g-circ"><i></i></span></figure><div><h3>{label}</h3><small dir="ltr">{motion.time([k])}</small></div></a>''' for k,label in siwa)
-  return f'''<section class="g-part g-cinema">{title("04",L('Two films from Siwa','فيلمين من سيوة','锡瓦的两部短片'))}<div class="g-pair">{cards}</div><div class="g-below">{A("collections",L("All four collections","المجموعات الأربعة","四组影单"))}{go("works",archive+' · 49')}</div></section>'''
+  return f'''<section class="g-part g-cinema">{title("05",L('Two films from Siwa','فيلمين من سيوة','锡瓦的两部短片'))}<div class="g-pair">{cards}</div><div class="g-below">{A("collections",L("All four collections","المجموعات الأربعة","四组影单"))}{go("works",archive+' · 49')}</div></section>'''
  def cities():
-  return f'''<section class="g-part g-cities">{title("05",L('Egypt and China','مصر والصين','埃及与中国'))}<a href="{R('production')}" class="g-city"><figure>{I('cairo.webp')}<span>{L('Cairo','القاهرة','开罗')}</span></figure><figure>{I('shangai.webp')}<span>{L('Shanghai','شنغهاي','上海')}</span></figure></a><div class="g-below"><p>{L('Location scouting, crews, equipment and translation across two markets.','بننسّق مواقع التصوير والطاقم والمعدات والترجمة في السوقين.','跨市场协调勘景、团队、设备与翻译。')}</p>{go("production",L("Plan a shoot","حضّر للتصوير","筹备拍摄"))}</div></section>'''
+  return f'''<section class="g-part g-cities">{title("06",L('Egypt and China','مصر والصين','埃及与中国'))}<a href="{R('production')}" class="g-city"><figure>{I('cairo.webp')}<span>{L('Cairo','القاهرة','开罗')}</span></figure><figure>{I('shangai.webp')}<span>{L('Shanghai','شنغهاي','上海')}</span></figure></a><div class="g-below"><p>{L('Location scouting, crews, equipment and translation across two markets.','بننسّق مواقع التصوير والطاقم والمعدات والترجمة في السوقين.','跨市场协调勘景、团队、设备与翻译。')}</p>{go("production",L("Plan a shoot","حضّر للتصوير","筹备拍摄"))}</div></section>'''
  def key():
   return f'''<section class="g-hero">
   <picture class="g-poster" aria-hidden="true"><source media="(max-aspect-ratio: 4/5)" srcset="/opening-tall.jpg?v=light1"><img src="/opening.jpg?v=light1" width="1440" height="810" alt="" fetchpriority="high"></picture>
@@ -61,7 +81,8 @@ def render(b):
   <div class="g-console">
   <a class="g-down" href="#teams">{L('Explore the teams','شوف الفرق','探索团队')} ↓</a>{motion.toggle(L)}</div>
   </section>'''
- home=key()+directory()+casegrid()+match()+programme()+cities()
+ make_label=L('Plan a project','خطط لمشروعك','规划项目')
+ home=key()+proof()+directory()+casegrid()+process()+match()+programme()+cities()
  b.page('index',L('Group · Films, brands and digital products','مجموعة رسمي للأفلام والهويّات والمنتجات الرقمية','集团 · 影片、品牌与数字产品'),purpose,home,'opening.jpg?v=light1',True)
  b.page('group',L('Our teams','فرق رسمي','团队'),purpose,mast('01',tcopy,purpose)+directory(True)+cities(),'about.webp')
  projects=L('Three projects up close','تلات مشاريع عن قرب','深入三个项目')
